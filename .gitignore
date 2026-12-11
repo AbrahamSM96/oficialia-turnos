@@ -1,0 +1,32 @@
+# Legacy Access data: contains citizens' personal data. NEVER commit.
+legacy/
+*.accdb
+*.mdb
+*.laccdb
+
+# Data exports and migration reports may contain personal data.
+exports/
+reports/
+*.csv
+*.bak
+*.dump
+
+# Local secrets
+.env
+appsettings.*.local.json
+
+# Build output
+bin/
+obj/
+artifacts/
+TestResults/
+*.user
+*.suo
+.vs/
+.idea/
+.vscode/
+*.DotSettings.user
+
+# OS
+.DS_Store
+Thumbs.db

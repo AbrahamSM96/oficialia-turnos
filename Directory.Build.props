@@ -1,0 +1,18 @@
+<!-- MSBuild imports this file automatically into every .csproj below this folder,
+     so these settings are written once instead of repeated in each project. -->
+<Project>
+  <PropertyGroup>
+    <!-- Use the newest C# language features (works even when targeting old runtimes like net48). -->
+    <LangVersion>latest</LangVersion>
+    <!-- The compiler warns when a value might be null and you use it without checking. -->
+    <Nullable>enable</Nullable>
+    <!-- Any warning fails the build, so problems cannot pile up unnoticed. -->
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <!-- Apply the .editorconfig style rules during build, not only in the editor. -->
+    <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
+    <!-- Same source code always produces the same binary. -->
+    <Deterministic>true</Deterministic>
+    <!-- Lets the Windows-only Desktop project build on macOS/Linux dev machines. -->
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+  </PropertyGroup>
+</Project>

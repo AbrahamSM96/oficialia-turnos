@@ -1,0 +1,9 @@
+<!-- The WPF application object: created first when Oficialia.exe starts.
+     StartupUri = the first window to open. Application.Resources is where the theme
+     (Themes/Colors.xaml with the design-system colors) will be loaded in phase 4. -->
+<Application x:Class="Oficialia.Desktop.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             StartupUri="MainWindow.xaml">
+    <Application.Resources />
+</Application>

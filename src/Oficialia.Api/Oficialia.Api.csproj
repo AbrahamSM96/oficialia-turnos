@@ -1,0 +1,16 @@
+<!-- Project file: tells the .NET SDK how to build the API. "Sdk.Web" adds the ASP.NET Core libraries. -->
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <!-- Runs on the server (Windows or Linux) with .NET 10, the current LTS version. -->
+    <TargetFramework>net10.0</TargetFramework>
+    <!-- Adds common "using" lines (System, System.Linq...) automatically to every .cs file. -->
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- The API reuses the DTOs and validation rules defined once in Shared. -->
+    <ProjectReference Include="..\Oficialia.Shared\Oficialia.Shared.csproj" />
+  </ItemGroup>
+
+</Project>

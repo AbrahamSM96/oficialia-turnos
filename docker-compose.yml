@@ -1,0 +1,18 @@
+# Local development database only. Production PostgreSQL is installed on the server.
+services:
+  db:
+    image: postgres:17
+    container_name: oficialia-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: oficialia
+      POSTGRES_USER: oficialia
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-oficialia_dev}
+      TZ: UTC
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata:

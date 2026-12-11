@@ -1,0 +1,17 @@
+﻿<!-- Project file for the migration console app. -->
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <!-- Exe = produces a runnable program (not a library). -->
+    <OutputType>Exe</OutputType>
+    <!-- Plain net10.0 (not net10.0-windows) so it also runs on the macOS dev machine. -->
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Reuses the shared enums/validation so migrated data follows the same rules as the API. -->
+    <ProjectReference Include="..\Oficialia.Shared\Oficialia.Shared.csproj" />
+  </ItemGroup>
+
+</Project>

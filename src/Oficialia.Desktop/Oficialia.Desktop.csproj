@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Must run on Windows 7 SP1: .NET Framework 4.8 is the last runtime supported there. -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <RootNamespace>Oficialia.Desktop</RootNamespace>
+    <AssemblyName>Oficialia</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Provides net48 reference assemblies so the project also builds on macOS/Linux. -->
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Oficialia.Shared\Oficialia.Shared.csproj" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,31 @@
+﻿<!-- Automated tests for the API (endpoints, folio generation, permissions). Run them with: dotnet test -->
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <!-- Test projects are never published as NuGet packages. -->
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Code coverage collector (which lines the tests exercised). -->
+    <PackageReference Include="coverlet.collector" Version="6.0.4" />
+    <!-- Test host that "dotnet test" uses to discover and run tests. -->
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
+    <!-- xUnit: the test framework ([Fact], [Theory], Assert.Equal...). -->
+    <PackageReference Include="xunit" Version="2.9.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="3.1.4" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Makes "using Xunit;" implicit in every test file. -->
+    <Using Include="Xunit" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- The code under test. -->
+    <ProjectReference Include="..\..\src\Oficialia.Api\Oficialia.Api.csproj" />
+  </ItemGroup>
+
+</Project>
