@@ -14,6 +14,13 @@ public static class NameAliases
     {
         // User decision 2026-12-14: keep "Jurídicos".
         ["Unidad de Asunto Jurídicos"] = "Unidad de Asuntos Jurídicos",
+        // User decisions 2026-12-14 (names-review): same area, different wording.
+        ["UAJ"] = "Unidad de Asuntos Jurídicos",
+        ["Apoyo para el Bienestar de las Niñas y Niños Hijos de Madres Trabajadoras"] =
+            "Apoyo a Niñas y Niños Hijos de Madres Trabajadoras",
+        ["Programa de Pensión para el Bienestar de las Personas con Discapacidad Permanente"] =
+            "Pensión para el Bienestar de las Personas con Discapacidad Permanente",
+        ["Pensión Mujeres Bienestar"] = "Pensión para el Bienestar de las Mujeres Adultas Mayores",
         // Typos.
         ["Despacho de la Delgación"] = "Despacho de la Delegación",
         ["La Esuela es Nuestra"] = "La Escuela es Nuestra",
