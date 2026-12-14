@@ -25,8 +25,10 @@ for the analysis of the legacy database.
 1. Install the .NET 10 SDK (version pinned in `global.json`).
    - macOS without admin rights: `curl -sSL https://dot.net/v1/dotnet-install.sh | bash -s -- --channel 10.0`,
      then add `~/.dotnet` to `PATH`.
-2. Install Docker and start the database: `docker compose up -d`.
-3. Build and test: `dotnet build && dotnet test`.
+2. Install Docker and start the database: `docker compose up -d`
+   (PostgreSQL 17 on `localhost:5435`, database/user `oficialia`, password `oficialia_dev`).
+3. Create the schema and seed catalogs: `./db/reset-dev.sh` (wipes the local DB, dev only).
+4. Build and test: `dotnet build && dotnet test`.
 
 The Desktop project **builds** on any OS, but the WPF client only **runs** on Windows
 (a Windows VM or PC is needed to try it).

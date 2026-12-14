@@ -10,7 +10,8 @@ services:
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-oficialia_dev}
       TZ: UTC
     ports:
-      - "5432:5432"
+      # Host port 5435: 5432-5434 are used by other local projects.
+      - "5435:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data
 
