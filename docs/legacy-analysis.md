@@ -107,8 +107,12 @@ Lookup tables referenced by form combo boxes but **missing** from the file:
 - Trim all strings; collapse repeated spaces; convert placeholders (`S/D`, `S/A`, `*`, `.`, empty)
   to NULL.
 - Map text IDs to new catalog FKs; log any ID with no match.
-- Normalize folio: uppercase suffix; keep original value in `legacy_folio`. Duplicates and empty
-  folios are migrated but flagged for human review (never silently dropped or renumbered).
+- Turn/folio: `turn_number` comes from legacy `Turno` (it matched the folio number in 1,313 of
+  1,320 valid folios; the 7 mismatches are exactly the 7 duplicated folios, i.e. folio typos).
+  Year comes from the folio when present. Keep originals in `legacy_folio` / `legacy_turn`.
+  Flag for human review (never silently drop): rows whose folio was empty, duplicated or differs
+  from `Turno`, and rows whose `Turno` is repeated within the year (1 case; second one gets
+  `turn_number` NULL).
 - Deduplicate senders by normalized (surname, surname, name, position) — accent/case-insensitive —
   and external entities by normalized name. Keep a mapping report.
 - Build `organizational_unit` from distinct `Remitido a` values after normalization; produce a

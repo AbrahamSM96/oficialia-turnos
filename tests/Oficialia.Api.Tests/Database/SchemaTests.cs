@@ -3,7 +3,7 @@ using Npgsql;
 
 namespace Oficialia.Api.Tests.Database;
 
-// Verifies the rules written in db/migrations: seed data, folio generation,
+// Verifies the rules written in db/migrations: seed data, turn/folio generation,
 // uniqueness constraints and triggers. Each test follows Arrange / Act / Assert.
 [Collection(DatabaseCollection.Name)]
 public sealed class SchemaTests(PostgresFixture db)
@@ -90,60 +90,60 @@ public sealed class SchemaTests(PostgresFixture db)
     }
 
     [Fact]
-    public async Task Folio_is_generated_as_number_dash_year()
+    public async Task Folio_is_the_turn_number_plus_the_year()
     {
         var (conn, tx) = await db.OpenTransactionAsync();
         await using (conn)
         await using (tx)
         {
             var folio = await conn.ExecuteScalarAsync<string>(
-                "INSERT INTO document (year, folio_number) VALUES (2027, 37) RETURNING folio", transaction: tx);
+                "INSERT INTO document (year, turn_number) VALUES (2027, 37) RETURNING folio", transaction: tx);
 
             Assert.Equal("0037-2027", folio);
         }
     }
 
     [Fact]
-    public async Task Folio_cannot_repeat_in_the_same_year()
+    public async Task Turn_and_folio_cannot_repeat_in_the_same_year()
     {
         var (conn, tx) = await db.OpenTransactionAsync();
         await using (conn)
         await using (tx)
         {
-            await conn.ExecuteAsync("INSERT INTO document (year, folio_number) VALUES (2027, 1)", transaction: tx);
+            await conn.ExecuteAsync("INSERT INTO document (year, turn_number) VALUES (2027, 1)", transaction: tx);
 
             var error = await Assert.ThrowsAsync<PostgresException>(() =>
-                conn.ExecuteAsync("INSERT INTO document (year, folio_number) VALUES (2027, 1)", transaction: tx));
+                conn.ExecuteAsync("INSERT INTO document (year, turn_number) VALUES (2027, 1)", transaction: tx));
 
             Assert.Equal(UniqueViolation, error.SqlState);
         }
     }
 
     [Fact]
-    public async Task Same_folio_number_is_allowed_in_different_years()
+    public async Task Same_turn_number_is_allowed_in_different_years()
     {
         var (conn, tx) = await db.OpenTransactionAsync();
         await using (conn)
         await using (tx)
         {
             var inserted = await conn.ExecuteAsync(
-                "INSERT INTO document (year, folio_number) VALUES (2026, 1), (2027, 1)", transaction: tx);
+                "INSERT INTO document (year, turn_number) VALUES (2026, 1), (2027, 1)", transaction: tx);
 
             Assert.Equal(2, inserted);
         }
     }
 
     [Fact]
-    public async Task Legacy_rows_without_folio_are_allowed_and_can_be_flagged()
+    public async Task Legacy_rows_without_turn_are_allowed_and_can_be_flagged()
     {
         var (conn, tx) = await db.OpenTransactionAsync();
         await using (conn)
         await using (tx)
         {
-            // Empty or duplicated legacy folios are migrated with folio_number = NULL.
+            // Legacy rows that cannot be numbered (e.g. a repeated Turno) get turn_number = NULL.
             await conn.ExecuteAsync(
                 """
-                INSERT INTO document (year, folio_number, legacy_folio, needs_review, review_note)
+                INSERT INTO document (year, turn_number, legacy_folio, needs_review, review_note)
                 VALUES (2026, NULL, '0011-2026O', true, 'Duplicate folio'),
                        (2026, NULL, NULL,         true, 'Empty folio')
                 """,
@@ -157,16 +157,16 @@ public sealed class SchemaTests(PostgresFixture db)
     }
 
     [Fact]
-    public async Task Folio_counter_returns_consecutive_numbers_per_year()
+    public async Task Turn_counter_returns_consecutive_numbers_per_year()
     {
         var (conn, tx) = await db.OpenTransactionAsync();
         await using (conn)
         await using (tx)
         {
-            // The exact statement the API will use to get the next folio number.
+            // The exact statement the API will use to get the next turn number.
             const string next = """
-                INSERT INTO folio_counter (year, last_value) VALUES (@year, 1)
-                ON CONFLICT (year) DO UPDATE SET last_value = folio_counter.last_value + 1
+                INSERT INTO turn_counter (year, last_value) VALUES (@year, 1)
+                ON CONFLICT (year) DO UPDATE SET last_value = turn_counter.last_value + 1
                 RETURNING last_value
                 """;
 

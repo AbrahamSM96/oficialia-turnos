@@ -11,9 +11,11 @@ DB=oficialia
 USER=oficialia
 MIGRATIONS_DIR="$(cd "$(dirname "$0")/migrations" && pwd)"
 
-# psql inside the container; ON_ERROR_STOP makes it abort on the first SQL error.
+# psql inside the container. ON_ERROR_STOP aborts on the first SQL error; query output
+# and NOTICE messages are hidden so only progress lines and real errors are shown.
 run_psql() {
-    docker exec -i "$CONTAINER" psql -q -v ON_ERROR_STOP=1 -U "$USER" -d "$DB" "$@"
+    docker exec -i -e PGOPTIONS="-c client_min_messages=warning" "$CONTAINER" \
+        psql -q -v ON_ERROR_STOP=1 -U "$USER" -d "$DB" "$@" > /dev/null
 }
 
 echo "Resetting schema 'public' in $DB..."
