@@ -53,7 +53,7 @@ Why an API instead of the client connecting straight to PostgreSQL:
 | Auth | JWT bearer, users/roles in DB | Passwords hashed (PBKDF2/BCrypt) |
 | Shared contracts | `netstandard2.0` class library | DTOs + enums + validation shared by API and client |
 | Desktop client | WPF, .NET Framework 4.8, MVVM | `CommunityToolkit.Mvvm` |
-| Migrator | Console app, `net10.0` | Cross-platform (dev is on macOS). Reads `.accdb` without OleDb (reader chosen in phase 2), writes via Npgsql |
+| Migrator | Console app, `net10.0` | Cross-platform (dev is on macOS). Reads `.accdb` by streaming `mdb-export` (mdbtools) output, writes via Npgsql + Dapper |
 | Tests | xUnit | API + migrator cleaning rules |
 
 Verify each NuGet package still supports `netstandard2.0`/`net48` before adding it to

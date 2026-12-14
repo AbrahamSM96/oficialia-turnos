@@ -14,4 +14,11 @@
     <ProjectReference Include="..\Oficialia.Shared\Oficialia.Shared.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <!-- Runs SQL and maps rows to C# objects (same library as the API). -->
+    <PackageReference Include="Dapper" Version="2.1.100" />
+    <!-- PostgreSQL driver. -->
+    <PackageReference Include="Npgsql" Version="11.0.0" />
+  </ItemGroup>
+
 </Project>

@@ -30,6 +30,21 @@ for the analysis of the legacy database.
 3. Create the schema and seed catalogs: `./db/reset-dev.sh` (wipes the local DB, dev only).
 4. Build and test: `dotnet build && dotnet test`.
 
+## Migrating the Access data
+
+Needs mdbtools (`brew install mdbtools`) and an **empty** database (run `./db/reset-dev.sh` first).
+
+```
+dotnet run --project src/Oficialia.Migrator -- \
+    --accdb legacy/oficialiaBienestar-2026.accdb --year 2026 \
+    --connection "Host=localhost;Port=5435;Database=oficialia;Username=oficialia;Password=oficialia_dev" \
+    --dry-run
+```
+
+`--dry-run` only writes the review report to `reports/` (gitignored: it contains personal data).
+Remove it to load the data; everything is inserted in one transaction. Names typed in different
+ways are unified in `src/Oficialia.Migrator/Cleaning/NameAliases.cs`.
+
 The Desktop project **builds** on any OS, but the WPF client only **runs** on Windows
 (a Windows VM or PC is needed to try it).
 
