@@ -1,12 +1,17 @@
+using Dapper;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.Extensions.Logging.Abstractions;
 using Npgsql;
+using Oficialia.Api.Features.Users;
+using Oficialia.Api.Infrastructure;
 using Testcontainers.PostgreSql;
 
 namespace Oficialia.Api.Tests.Database;
 
 // A "fixture" is setup shared by many tests. This one starts ONE PostgreSQL 17
-// container in Docker, applies every migration from db/migrations, and stops the
-// container when all database tests have finished. Starting it once (instead of per
-// test) keeps the test run fast.
+// container in Docker, applies the migrations with the API's own MigrationRunner
+// (so the runner is tested too), and stops the container when all database tests
+// have finished.
 //
 // IAsyncLifetime = xUnit calls InitializeAsync before the first test and
 // DisposeAsync after the last one.
@@ -17,50 +22,45 @@ public sealed class PostgresFixture : IAsyncLifetime
 
     public string ConnectionString => _container.GetConnectionString();
 
+    public NpgsqlDataSource DataSource { get; private set; } = null!;
+
     public async Task InitializeAsync()
     {
         await _container.StartAsync();
-
-        // Apply V001, V002, ... in name order, exactly like db/reset-dev.sh does.
-        var migrations = Directory.GetFiles(FindMigrationsDirectory(), "V*.sql").Order(StringComparer.Ordinal);
-        foreach (var file in migrations)
-        {
-            // Runs the file with psql inside the container (psql understands BEGIN/COMMIT
-            // and $$ function bodies, so the file runs unchanged).
-            var result = await _container.ExecScriptAsync(await File.ReadAllTextAsync(file));
-            if (result.ExitCode != 0 || result.Stderr.Contains("ERROR", StringComparison.Ordinal))
-            {
-                throw new InvalidOperationException($"Migration {Path.GetFileName(file)} failed:\n{result.Stderr}");
-            }
-        }
+        DataSource = NpgsqlDataSource.Create(ConnectionString);
+        await NewMigrationRunner().RunAsync(CancellationToken.None);
     }
 
-    public Task DisposeAsync() => _container.DisposeAsync().AsTask();
+    public async Task DisposeAsync()
+    {
+        await DataSource.DisposeAsync();
+        await _container.DisposeAsync();
+    }
+
+    public MigrationRunner NewMigrationRunner() => new(DataSource, NullLogger<MigrationRunner>.Instance);
 
     // Opens a connection with a transaction already started. Tests do their inserts
     // inside it and it is rolled back on dispose, so every test starts from the clean
     // seeded database and tests cannot affect each other.
     public async Task<(NpgsqlConnection Connection, NpgsqlTransaction Transaction)> OpenTransactionAsync()
     {
-        var connection = new NpgsqlConnection(ConnectionString);
-        await connection.OpenAsync();
+        var connection = await DataSource.OpenConnectionAsync();
         var transaction = await connection.BeginTransactionAsync();
         return (connection, transaction);
     }
 
-    // Tests run from tests/Oficialia.Api.Tests/bin/Debug/net10.0, so walk up the
-    // folders until we find the repo root (the one containing Oficialia.sln).
-    private static string FindMigrationsDirectory()
+    // Inserts a user directly (committed) with a real password hash. Usernames must be
+    // unique per test, because the database is shared by all tests of the run.
+    public async Task CreateUserAsync(string username, string password, string role, bool mustChangePassword = false)
     {
-        var dir = new DirectoryInfo(AppContext.BaseDirectory);
-        while (dir is not null && !File.Exists(Path.Combine(dir.FullName, "Oficialia.sln")))
-        {
-            dir = dir.Parent;
-        }
-
-        return dir is null
-            ? throw new DirectoryNotFoundException("Repo root (Oficialia.sln) not found.")
-            : Path.Combine(dir.FullName, "db", "migrations");
+        var hash = new PasswordHasher<UserRecord>().HashPassword(new UserRecord(), password);
+        await using var connection = await DataSource.OpenConnectionAsync();
+        await connection.ExecuteAsync(
+            """
+            INSERT INTO app_user (username, full_name, password_hash, role_id, must_change_password)
+            VALUES (@username, 'Usuario de prueba', @hash, (SELECT id FROM role WHERE code = @role), @mustChangePassword)
+            """,
+            new { username, hash, role, mustChangePassword });
     }
 }
 

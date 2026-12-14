@@ -14,8 +14,6 @@
 -- admins fill them from the catalog screen).
 -- =============================================================================
 
-BEGIN;
-
 -- Order matters for regions and priorities, so sort_order is set explicitly.
 INSERT INTO region (id, name, sort_order) VALUES
     (1, 'REGIÓN I ACTOPAN', 1),
@@ -146,4 +144,3 @@ SELECT setval(pg_get_serial_sequence('program', 'id'),      (SELECT max(id) FROM
 SELECT setval(pg_get_serial_sequence('recipient', 'id'),    (SELECT max(id) FROM recipient));
 SELECT setval(pg_get_serial_sequence('role', 'id'),         (SELECT max(id) FROM role));
 
-COMMIT;

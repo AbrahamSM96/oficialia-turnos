@@ -28,7 +28,13 @@ for the analysis of the legacy database.
 2. Install Docker and start the database: `docker compose up -d`
    (PostgreSQL 17 on `localhost:5435`, database/user `oficialia`, password `oficialia_dev`).
 3. Create the schema and seed catalogs: `./db/reset-dev.sh` (wipes the local DB, dev only).
-4. Build and test: `dotnet build && dotnet test`.
+   It runs `dotnet run --project src/Oficialia.Api -- migrate`; the API also applies pending
+   migrations on startup.
+4. Create the first admin (temporary password, must be changed at first login):
+   `OFICIALIA_ADMIN_PASSWORD=Temporal123 dotnet run --project src/Oficialia.Api -- create-admin --username admin --full-name "Administrador"`
+5. Run the API: `dotnet run --project src/Oficialia.Api` → `http://localhost:5102`
+   (API description at `/openapi/v1.json`).
+6. Build and test: `dotnet build && dotnet test` (Docker must be running).
 
 ## Migrating the Access data
 

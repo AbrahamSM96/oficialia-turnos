@@ -5,12 +5,13 @@
 -- Never edit a migration that has already been applied on the server: add a new
 -- V00N file instead.
 --
+-- Applied by the API (MigrationRunner): each file runs inside one transaction together
+-- with its row in schema_migration, so a file is either fully applied or not at all.
+-- Do not add BEGIN/COMMIT here.
+--
 -- Conventions (see CLAUDE.md): snake_case, singular table names, "id" primary key,
 -- "<table>_id" foreign keys, created_at/updated_at as timestamptz (stored in UTC).
 -- =============================================================================
-
--- Everything below runs as one transaction: if any statement fails, nothing is created.
-BEGIN;
 
 -- -----------------------------------------------------------------------------
 -- Helper: keeps updated_at current. Attached as a trigger to every table that has
@@ -389,4 +390,3 @@ BEGIN
 END;
 $$;
 
-COMMIT;

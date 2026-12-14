@@ -2,7 +2,7 @@
 <Project Sdk="Microsoft.NET.Sdk.Web">
 
   <PropertyGroup>
-    <!-- Runs on the server (Windows or Linux) with .NET 10, the current LTS version. -->
+    <!-- Runs on the server (Windows Server) with .NET 10, the current LTS version. -->
     <TargetFramework>net10.0</TargetFramework>
     <!-- Adds common "using" lines (System, System.Linq...) automatically to every .cs file. -->
     <ImplicitUsings>enable</ImplicitUsings>
@@ -11,6 +11,27 @@
   <ItemGroup>
     <!-- The API reuses the DTOs and validation rules defined once in Shared. -->
     <ProjectReference Include="..\Oficialia.Shared\Oficialia.Shared.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Keep ASP.NET packages on 10.0.x: 11.x targets .NET 11, not our LTS runtime. -->
+    <!-- PostgreSQL driver + Dapper (runs SQL, maps rows to C# objects). -->
+    <PackageReference Include="Npgsql" Version="11.0.0" />
+    <PackageReference Include="Dapper" Version="2.1.100" />
+    <!-- Validates the JWT token sent by the desktop client on every request. -->
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="10.0.16" />
+    <!-- Security pin: JwtBearer pulls Microsoft.Bcl.Cryptography 10.0.2, which has a known
+         high-severity vulnerability (GHSA-jhxf-6qff-p2jg). Referencing the patched version
+         directly overrides it. Remove once JwtBearer depends on a fixed version. -->
+    <PackageReference Include="Microsoft.Bcl.Cryptography" Version="10.0.16" />
+    <!-- Publishes the API description at /openapi/v1.json (development only). -->
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.16" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- The SQL migrations are compiled INTO the API, so the server only needs the API
+         files: on startup it applies any migration the database does not have yet. -->
+    <EmbeddedResource Include="..\..\db\migrations\*.sql" LogicalName="migrations/%(Filename)%(Extension)" />
   </ItemGroup>
 
 </Project>

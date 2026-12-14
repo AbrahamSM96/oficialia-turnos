@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
-# DEVELOPMENT ONLY. Wipes the local Docker database and applies every migration in
-# db/migrations in name order (V001, V002, ...). Never run this against the server.
+# DEVELOPMENT ONLY. Wipes the local Docker database and re-creates it by running the
+# API's migration command (the same MigrationRunner the server uses on startup).
+# Never run this against the server.
 #
 # Usage (from the repo root, with `docker compose up -d` already running):
 #   ./db/reset-dev.sh
@@ -9,21 +10,19 @@ set -euo pipefail
 CONTAINER=oficialia-db
 DB=oficialia
 USER=oficialia
-MIGRATIONS_DIR="$(cd "$(dirname "$0")/migrations" && pwd)"
+REPO_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 
-# psql inside the container. ON_ERROR_STOP aborts on the first SQL error; query output
-# and NOTICE messages are hidden so only progress lines and real errors are shown.
-run_psql() {
-    docker exec -i -e PGOPTIONS="-c client_min_messages=warning" "$CONTAINER" \
-        psql -q -v ON_ERROR_STOP=1 -U "$USER" -d "$DB" "$@" > /dev/null
-}
+# dotnet may be installed per-user in ~/.dotnet (see README).
+export PATH="$HOME/.dotnet:$PATH"
 
 echo "Resetting schema 'public' in $DB..."
-run_psql -c "DROP SCHEMA public CASCADE; CREATE SCHEMA public;"
+# PGOPTIONS hides the NOTICE lines DROP ... CASCADE prints for every table.
+docker exec -i -e PGOPTIONS="-c client_min_messages=warning" "$CONTAINER" \
+    psql -q -v ON_ERROR_STOP=1 -U "$USER" -d "$DB" \
+    -c "DROP SCHEMA public CASCADE; CREATE SCHEMA public;" > /dev/null
 
-for file in "$MIGRATIONS_DIR"/V*.sql; do
-    echo "Applying $(basename "$file")"
-    run_psql < "$file"
-done
+echo "Applying migrations..."
+# Uses appsettings.Development.json (connection to localhost:5435).
+dotnet run --project "$REPO_ROOT/src/Oficialia.Api" -- migrate 2>&1 | grep -vE '^\s*$|info: Oficialia'
 
 echo "Done."
