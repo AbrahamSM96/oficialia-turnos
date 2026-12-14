@@ -1,4 +1,5 @@
-﻿<!-- Automated tests for the API (endpoints, folio generation, permissions). Run them with: dotnet test -->
+﻿<!-- Automated tests for the API and the database schema. Run them with: dotnet test
+     Database tests need Docker running (they start a throwaway PostgreSQL container). -->
 <Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
@@ -16,6 +17,12 @@
     <!-- xUnit: the test framework ([Fact], [Theory], Assert.Equal...). -->
     <PackageReference Include="xunit" Version="2.9.3" />
     <PackageReference Include="xunit.runner.visualstudio" Version="3.1.4" />
+    <!-- Starts a real PostgreSQL 17 in Docker for the duration of the test run. -->
+    <PackageReference Include="Testcontainers.PostgreSql" Version="4.17.0" />
+    <!-- PostgreSQL driver for .NET (same one the API will use). -->
+    <PackageReference Include="Npgsql" Version="11.0.0" />
+    <!-- Dapper: runs SQL and maps result rows to C# values (same as the API). -->
+    <PackageReference Include="Dapper" Version="2.1.100" />
   </ItemGroup>
 
   <ItemGroup>
