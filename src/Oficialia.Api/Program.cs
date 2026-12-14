@@ -15,6 +15,9 @@ using Microsoft.IdentityModel.Tokens;
 using Npgsql;
 using Oficialia.Api.Features.Auth;
 using Oficialia.Api.Features.Catalogs;
+using Oficialia.Api.Features.Dashboard;
+using Oficialia.Api.Features.Documents;
+using Oficialia.Api.Features.Files;
 using Oficialia.Api.Features.Users;
 using Oficialia.Api.Infrastructure;
 using Oficialia.Shared.Auth;
@@ -35,7 +38,20 @@ var connectionString = builder.Configuration.GetConnectionString("Oficialia")
     ?? throw new InvalidOperationException("Missing connection string 'ConnectionStrings:Oficialia'.");
 builder.Services.AddSingleton(NpgsqlDataSource.Create(connectionString));
 builder.Services.AddSingleton(TimeProvider.System);
+builder.Services.AddSingleton<OfficeClock>();
 builder.Services.AddSingleton<MigrationRunner>();
+
+// Scanned PDFs: folder from "Files:RootPath" (the share on the server).
+var files = builder.Configuration.GetSection("Files").Get<FileStorageOptions>() ?? new FileStorageOptions();
+if (files.RootPath.Length > 0 && !Path.IsPathRooted(files.RootPath))
+{
+    // A relative path (development) is relative to the project folder, not to
+    // wherever the command was started from.
+    files.RootPath = Path.GetFullPath(Path.Combine(builder.Environment.ContentRootPath, files.RootPath));
+}
+
+builder.Services.AddSingleton(files);
+builder.Services.AddSingleton<IFileStorage, FileSystemStorage>();
 
 // Scoped: one database session per request, shared by repositories and the audit log.
 builder.Services.AddScoped<DbSession>();
@@ -51,6 +67,12 @@ builder.Services.AddScoped<IUserRepository>(sp =>
 builder.Services.AddScoped<CatalogRepository>();
 builder.Services.AddScoped<ICatalogRepository>(sp =>
     new AuditingCatalogRepository(sp.GetRequiredService<CatalogRepository>(), sp.GetRequiredService<AuditWriter>()));
+builder.Services.AddScoped<DocumentRepository>();
+builder.Services.AddScoped<IDocumentRepository>(sp =>
+    new AuditingDocumentRepository(sp.GetRequiredService<DocumentRepository>(), sp.GetRequiredService<AuditWriter>()));
+
+// Strategy for numbering documents (turn number + folio).
+builder.Services.AddScoped<IFolioGenerator, SequentialFolioGenerator>();
 
 // Passwords: PBKDF2 hashing from ASP.NET Core Identity.
 builder.Services.AddSingleton<IPasswordHasher<UserRecord>, PasswordHasher<UserRecord>>();
@@ -95,7 +117,7 @@ builder.Services.AddRateLimiter(options =>
 
 // Errors as standard JSON "problem details"; PostgreSQL constraint errors -> 409.
 builder.Services.AddProblemDetails();
-builder.Services.AddExceptionHandler<DatabaseExceptionHandler>();
+builder.Services.AddExceptionHandler<ApiExceptionHandler>();
 
 // API description at /openapi/v1.json (development only).
 builder.Services.AddOpenApi();
@@ -145,6 +167,9 @@ app.MapGet("/health", () => Results.Ok(new { status = "ok" })).AllowAnonymous();
 app.MapAuthEndpoints();
 app.MapUserEndpoints();
 app.MapCatalogEndpoints();
+app.MapDocumentEndpoints();
+app.MapSenderEndpoints();
+app.MapDashboardEndpoints();
 
 app.Run();
 

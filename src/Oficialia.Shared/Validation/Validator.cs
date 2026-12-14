@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Oficialia.Shared.Auth;
 using Oficialia.Shared.Catalogs;
+using Oficialia.Shared.Documents;
 using Oficialia.Shared.Users;
 
 namespace Oficialia.Shared.Validation
@@ -45,6 +46,39 @@ namespace Oficialia.Shared.Validation
             Required(nameof(r.Name), r.Name, "el nombre"),
             MaxLength(nameof(r.Name), r.Name, MaxNameLength),
             r.SortOrder < 0 ? (nameof(r.SortOrder), "El orden no puede ser negativo.") : Ok);
+
+        public const int MaxTextLength = 4000;
+        public const int MaxAssignments = 20;
+
+        public static Dictionary<string, string[]> Validate(SaveDocumentRequest r)
+        {
+            var s = r.Sender ?? new SenderInput();
+            var unitIds = (r.Assignments ?? new List<AssignmentInput>()).Select(a => a.OrganizationalUnitId).ToList();
+            return Errors(
+                r.ReceivedAt == null ? (nameof(r.ReceivedAt), "Indica la fecha de recepción.") : Ok,
+                Required(nameof(r.Summary), r.Summary, "el resumen del asunto"),
+                MaxLength(nameof(r.Summary), r.Summary, MaxTextLength),
+                MaxLength(nameof(r.AdditionalInfo), r.AdditionalInfo, MaxTextLength),
+                MaxLength(nameof(r.DocumentNumber), r.DocumentNumber, MaxNameLength),
+                MaxLength(nameof(r.Locality), r.Locality, MaxNameLength),
+                MaxLength(nameof(r.RequestTypeDetail), r.RequestTypeDetail, MaxNameLength),
+                MaxLength(nameof(r.AnnexNote), r.AnnexNote, MaxNameLength),
+                s.Id == null && string.IsNullOrWhiteSpace(s.FirstName) && string.IsNullOrWhiteSpace(s.PaternalSurname)
+                    ? (nameof(r.Sender), "Escribe el nombre del remitente o elige uno existente.")
+                    : Ok,
+                r.AnnexPages < 0 ? (nameof(r.AnnexPages), "Las fojas no pueden ser negativas.") : Ok,
+                unitIds.Count != unitIds.Distinct().Count()
+                    ? (nameof(r.Assignments), "Un área aparece más de una vez.")
+                    : Ok,
+                unitIds.Count > MaxAssignments
+                    ? (nameof(r.Assignments), "Máximo " + MaxAssignments + " áreas por oficio.")
+                    : Ok);
+        }
+
+        public static Dictionary<string, string[]> Validate(ChangeStatusRequest r) => Errors(
+            r.Status != DocumentStatus.Closed && r.Status != DocumentStatus.Cancelled && r.Status != DocumentStatus.Open
+                ? (nameof(r.Status), "Estado no válido.")
+                : Ok);
 
         // ---- building blocks ----
 

@@ -19,9 +19,10 @@ Raw legacy schema (auto-exported): `docs/legacy-schema.sql`.
 
 ## Hard constraints
 
-- **Client PCs:** Windows 7 SP1, 8 GB RAM, Intel Core i7 3rd gen (~2012–2015). This rules out
-  .NET 5+ on the client, WebView2, Electron, and modern browsers.
-- **Client runtime:** .NET Framework **4.8** (last version supported on Windows 7).
+- **Client PCs:** **Windows 10** (corrected by the user 2026-12-14; earlier notes said Windows 7),
+  8 GB RAM, Intel Core i7 3rd gen (~2012–2015). Old CPU: keep the client light.
+- **Client runtime:** currently .NET Framework **4.8** (chosen for Windows 7). On Windows 10 the
+  client could move to .NET 10 — pending user decision before phase 4 (see open questions).
 - **Client must feel fast:** cold start < 3 s, idle memory < 150 MB, no UI freezes.
 - **Server:** Windows Server (decided 2026-12-11). API runs as a Windows service. Keep server code
   cross-platform anyway: development happens on macOS.
@@ -135,8 +136,8 @@ exists. Prefer the .NET-idiomatic form: DI lifetimes instead of static singleton
 |---|---|---|
 | Singleton | DI `AddSingleton` (API: `NpgsqlDataSource`, `TimeProvider`; Desktop: `CatalogCache`, `ApiClient`, `SessionContext`) | One shared instance per process |
 | Observer | Desktop: `ObservableObject` / `INotifyPropertyChanged` bindings, `IMessenger` for cross-screen events (e.g. document saved → list refreshes) | React to changes without coupling |
-| Factory | API: `IHttpClientFactory`, `IFileStorageFactory`. Desktop: `IViewModelFactory` for navigation. Migrator: `ICleaningRuleFactory` | Centralize object creation |
-| Strategy | API: `IFolioGenerator`, `IFileStorage` (share vs local disk). Migrator: one `ICleaningRule` per rule in `legacy-analysis.md`. Desktop: export format (print vs PDF) | Swap algorithms behind one interface |
+| Factory | Desktop: `IViewModelFactory` for navigation. Migrator: `CleaningRuleFactory` | Centralize object creation |
+| Strategy | API: `IFolioGenerator`, `IFileStorage` (one `FileSystemStorage` serves both the UNC share and a local folder, so no storage factory is needed). Migrator: one `ICleaningRule` per rule in `legacy-analysis.md`. Desktop: export format (print vs PDF) | Swap algorithms behind one interface |
 | Decorator | API: `AuditingDocumentRepository` wraps `DocumentRepository` to write `audit_log`. Desktop: `CachingCatalogService` wraps `CatalogService` | Add behavior without changing the wrapped class |
 | Builder | API: `WebApplicationBuilder`, `DocumentQueryBuilder` (filters/paging → SQL). Routing-slip `VolanteBuilder`. Tests: `DocumentBuilder` for synthetic data | Build complex objects step by step |
 
@@ -225,4 +226,5 @@ Text on dark backgrounds must keep WCAG AA contrast.
 
 ## Open questions (ask the user, do not guess)
 
-- None right now.
+- Client PCs run Windows 10, not 7: keep WPF on .NET Framework 4.8, move WPF to .NET 10, or build
+  a web client (would also run on the macOS dev machine)? Decide before phase 4.

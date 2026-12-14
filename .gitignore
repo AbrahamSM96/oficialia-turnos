@@ -30,3 +30,6 @@ TestResults/
 # OS
 .DS_Store
 Thumbs.db
+
+# Scanned PDFs saved by the API in development (may be real documents).
+storage/

@@ -19,7 +19,11 @@ public sealed class ApiFactory(string connectionString) : WebApplicationFactory<
         builder.UseSetting("Jwt:SigningKey", "test-only-signing-key-0123456789abcdef");
         // Many logins happen in a few seconds during the test run.
         builder.UseSetting("RateLimit:LoginPerMinute", "1000");
+        // Uploaded test PDFs go to a throwaway temp folder.
+        builder.UseSetting("Files:RootPath", StorageRoot);
     }
+
+    public string StorageRoot { get; } = Path.Combine(Path.GetTempPath(), "oficialia-tests", Guid.NewGuid().ToString("N"));
 }
 
 // Base class for API tests: one ApiFactory per test class, plus login helpers.
