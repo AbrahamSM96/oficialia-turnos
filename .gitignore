@@ -1,5 +1,5 @@
 # Legacy Access data: contains citizens' personal data. NEVER commit.
-legacy/
+/legacy/
 *.accdb
 *.mdb
 *.laccdb
