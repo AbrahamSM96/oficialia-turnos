@@ -1,18 +1,16 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
-  <!-- Must run on Windows 7 SP1: .NET Framework 4.8 is the last runtime supported there. -->
+  <!-- WPF desktop client for the office PCs (Windows 10). -->
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
-    <TargetFramework>net48</TargetFramework>
+    <!-- "-windows": WPF only exists on Windows. It still BUILDS on macOS thanks to
+         EnableWindowsTargeting (Directory.Build.props), but only RUNS on Windows. -->
+    <TargetFramework>net10.0-windows</TargetFramework>
     <UseWPF>true</UseWPF>
+    <ImplicitUsings>enable</ImplicitUsings>
     <RootNamespace>Oficialia.Desktop</RootNamespace>
     <AssemblyName>Oficialia</AssemblyName>
   </PropertyGroup>
-
-  <ItemGroup>
-    <!-- Provides net48 reference assemblies so the project also builds on macOS/Linux. -->
-    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
-  </ItemGroup>
 
   <ItemGroup>
     <ProjectReference Include="..\Oficialia.Shared\Oficialia.Shared.csproj" />

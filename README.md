@@ -4,7 +4,7 @@ Client/server replacement for the Microsoft Access database used by the Oficial�
 (document intake office) of the Secretaría de Bienestar, Hidalgo delegation.
 
 ```
-[WPF client .NET 4.8] --HTTP/JSON--> [ASP.NET Core API .NET 10] --Npgsql--> [PostgreSQL 17]
+[WPF client .NET 10]  --HTTP/JSON--> [ASP.NET Core API .NET 10] --Npgsql--> [PostgreSQL 17]
 ```
 
 See `CLAUDE.md` for architecture, conventions and delivery phases, and `docs/legacy-analysis.md`
@@ -14,9 +14,9 @@ for the analysis of the legacy database.
 
 | Project | Target | Purpose |
 |---|---|---|
-| `src/Oficialia.Shared` | netstandard2.0 | DTOs, enums, validation shared by API and client |
+| `src/Oficialia.Shared` | net10.0 | DTOs, enums, validation shared by API and client |
 | `src/Oficialia.Api` | net10.0 | HTTP API |
-| `src/Oficialia.Desktop` | net48 | WPF client (Windows 7+) |
+| `src/Oficialia.Desktop` | net10.0-windows | WPF client (Windows 10+, runs only on Windows) |
 | `src/Oficialia.Migrator` | net10.0 | One-off Access → PostgreSQL migration |
 | `tests/*` | net10.0 | xUnit tests |
 

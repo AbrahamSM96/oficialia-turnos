@@ -7,11 +7,11 @@ We are replacing a Microsoft Access database (`oficialiaBienestar-2026.accdb`) u
 Hidalgo, Mexico. Staff use it to register every incoming official document ("oficio"), record who
 sent it, assign ("turnar") it to an internal area, and print a routing slip ("volante de turno").
 
-The Access file lives on a network share and is opened by several Windows 7 PCs at once, which
+The Access file lives on a network share and is opened by several Windows 10 PCs at once, which
 causes severe slowness. The data volume is tiny (~1,400 documents per year), so the slowness is
 caused by the architecture (file-based DB over SMB), not by the data.
 
-**Goal:** a client/server system with a PostgreSQL database on a server (Windows or Linux), an
+**Goal:** a client/server system with a PostgreSQL database on a Windows Server, an
 HTTP API, and a lightweight, modern-looking WPF desktop client that runs well on old hardware.
 
 Full analysis of the legacy database: `docs/legacy-analysis.md`.
@@ -20,9 +20,11 @@ Raw legacy schema (auto-exported): `docs/legacy-schema.sql`.
 ## Hard constraints
 
 - **Client PCs:** **Windows 10** (corrected by the user 2026-12-14; earlier notes said Windows 7),
-  8 GB RAM, Intel Core i7 3rd gen (~2012–2015). Old CPU: keep the client light.
-- **Client runtime:** currently .NET Framework **4.8** (chosen for Windows 7). On Windows 10 the
-  client could move to .NET 10 — pending user decision before phase 4 (see open questions).
+  8 GB RAM, SSD, Intel Core i7 3rd gen (~2012–2015). Old CPU: keep the client light. A browser
+  is considered too heavy for these PCs, so the client is a native WPF app.
+- **Client runtime:** **.NET 10** (`net10.0-windows`, decided 2026-12-14), distributed
+  self-contained so no runtime install or admin rights are needed. .NET 10 LTS support ends
+  Nov 2028: plan the move to .NET 12 before then.
 - **Client must feel fast:** cold start < 3 s, idle memory < 150 MB, no UI freezes.
 - **Server:** Windows Server (decided 2026-12-11). API runs as a Windows service. Keep server code
   cross-platform anyway: development happens on macOS.
@@ -32,8 +34,8 @@ Raw legacy schema (auto-exported): `docs/legacy-schema.sql`.
 ## Architecture
 
 ```
-[WPF client .NET 4.8] --HTTP/JSON--> [ASP.NET Core API .NET 10] --Npgsql--> [PostgreSQL 17]
-   (Windows 7 PCs)                    (Windows service on Windows Server)
+[WPF client .NET 10] --HTTP/JSON--> [ASP.NET Core API .NET 10] --Npgsql--> [PostgreSQL 17]
+  (Windows 10 PCs)                   (Windows service on Windows Server)
                                               |
                                               +--> file share / storage for scanned PDFs
 ```
@@ -52,21 +54,20 @@ Why an API instead of the client connecting straight to PostgreSQL:
 | API | ASP.NET Core, .NET 10 (LTS) | Minimal APIs or controllers, Dapper + Npgsql |
 | Data access | Dapper | Lightweight; no EF in the client |
 | Auth | JWT bearer, users/roles in DB | Passwords hashed (PBKDF2/BCrypt) |
-| Shared contracts | `netstandard2.0` class library | DTOs + enums + validation shared by API and client |
-| Desktop client | WPF, .NET Framework 4.8, MVVM | `CommunityToolkit.Mvvm` |
+| Shared contracts | `net10.0` class library | DTOs + enums + validation shared by API and client |
+| Desktop client | WPF, .NET 10 (`net10.0-windows`), MVVM | `CommunityToolkit.Mvvm` |
 | Migrator | Console app, `net10.0` | Cross-platform (dev is on macOS). Reads `.accdb` by streaming `mdb-export` (mdbtools) output, writes via Npgsql + Dapper |
 | Tests | xUnit | API + migrator cleaning rules |
 
-Verify each NuGet package still supports `netstandard2.0`/`net48` before adding it to
-`Shared` or `Desktop`.
+Keep ASP.NET/Microsoft.Extensions packages on 10.0.x (11.x targets .NET 11).
 
 ## Solution layout
 
 ```
 /src
-  Oficialia.Shared/      netstandard2.0  DTOs, enums, validation rules
+  Oficialia.Shared/      net10.0         DTOs, enums, validation rules
   Oficialia.Api/         net10.0         HTTP API, auth, folio generation, audit, file serving
-  Oficialia.Desktop/     net48           WPF client (MVVM)
+  Oficialia.Desktop/     net10.0-windows WPF client (MVVM)
   Oficialia.Migrator/    net10.0         One-off Access -> PostgreSQL migration + data cleaning
 /tests
   Oficialia.Api.Tests/
@@ -123,8 +124,7 @@ All years live in one database (the legacy system used one `.accdb` per year).
 - Freeze brushes/geometries defined in resources (`PresentationOptions:Freeze="True"`).
 - Load catalogs once at startup and cache them in memory.
 - All API calls async; show loading states, never block the UI thread.
-- If HTTPS is used, force TLS 1.2 in the client (`ServicePointManager.SecurityProtocol`) and
-  document the Windows 7 updates needed for TLS 1.2.
+- Publish ReadyToRun + self-contained so cold start stays under 3 s on the old CPUs.
 
 ## Design patterns (required)
 
@@ -177,7 +177,7 @@ Define these as resources in `Themes/Colors.xaml`; never hardcode hex values in 
 | `ChartSeries` | `#44D8E5`, `#F2367D`, `#FBB040`, `#7B4CF5` | Chart series order |
 | `Success` / `Warning` / `Danger` | `#3DDC97` / `#FBB040` / `#F2367D` | Status badges |
 
-Font: Segoe UI (available on Windows 7). Rounded corners 10–12 px on cards.
+Font: Segoe UI (built into Windows). Rounded corners 10–12 px on cards.
 Text on dark backgrounds must keep WCAG AA contrast.
 
 ## Screens (MVP)
@@ -203,7 +203,7 @@ Text on dark backgrounds must keep WCAG AA contrast.
 4. Desktop shell: theme, sidebar layout, login, navigation.
 5. Desktop features: list, form, slip printing, dashboard, admin screens.
 6. Deployment: API as Windows service, PostgreSQL on Windows Server + backups, client installer,
-   tested on a real Windows 7 machine.
+   tested on a real office PC (Windows 10).
 7. Pilot: run in parallel with Access, final data migration, cutover.
 
 ## Resolved decisions (user, 2026-12-14)
@@ -226,5 +226,4 @@ Text on dark backgrounds must keep WCAG AA contrast.
 
 ## Open questions (ask the user, do not guess)
 
-- Client PCs run Windows 10, not 7: keep WPF on .NET Framework 4.8, move WPF to .NET 10, or build
-  a web client (would also run on the macOS dev machine)? Decide before phase 4.
+- None right now.

@@ -4,8 +4,8 @@ namespace Oficialia.Shared.Auth
 {
     // DTOs ("data transfer objects") = the JSON shapes the API and the desktop client
     // exchange. They live in Shared so both sides compile against the same definition.
-    // Plain classes with { get; set; } (not records) because this library also targets
-    // .NET Framework 4.8 for the WPF client.
+    // Plain classes with { get; set; }: the WPF client binds form fields to them and
+    // System.Text.Json fills them from JSON.
 
     // The two roles (user decision). "code" values stored in the role table.
     public static class Roles
