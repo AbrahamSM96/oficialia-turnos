@@ -23,6 +23,8 @@
                         Visibility="{Binding CanFinish, Converter={StaticResource BoolToVisibility}}" />
                 <Button Style="{StaticResource Button.Ghost}" Command="{Binding ReopenCommand}" Content="{StaticResource Form.Reopen}"
                         Visibility="{Binding CanReopen, Converter={StaticResource BoolToVisibility}}" />
+                <Button Style="{StaticResource Button.Secondary}" Margin="8,0,0,0" Command="{Binding ShowVolanteCommand}" Content="{StaticResource Form.Volante}"
+                        Visibility="{Binding IsSaved, Converter={StaticResource BoolToVisibility}}" />
                 <Button Style="{StaticResource Button.Secondary}" Margin="8,0,0,0" Command="{Binding NewCommand}" Content="{StaticResource Form.New}"
                         Visibility="{Binding IsSaved, Converter={StaticResource BoolToVisibility}}" />
             </StackPanel>

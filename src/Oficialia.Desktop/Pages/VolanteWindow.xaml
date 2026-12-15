@@ -1,0 +1,26 @@
+<!--
+  Window: preview of the routing slip with "Imprimir" and "Guardar PDF".
+  DataContext = Volante (texts only, nothing to edit).
+-->
+<Window x:Class="Oficialia.Desktop.Pages.VolanteWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:organisms="clr-namespace:Oficialia.Desktop.Organisms"
+        Title="{Binding Folio, StringFormat={StaticResource Volante.WindowTitle}}"
+        Width="900" Height="760" MinWidth="640" MinHeight="480" ShowInTaskbar="False"
+        WindowStartupLocation="CenterOwner" UseLayoutRounding="True"
+        Background="{DynamicResource WindowBackground}" FontFamily="{StaticResource AppFont}">
+    <DockPanel>
+        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" HorizontalAlignment="Right" Margin="24,16">
+            <!-- IsCancel: the Esc key closes the window. -->
+            <Button Style="{StaticResource Button.Ghost}" IsCancel="True" Content="{StaticResource Common.Close}" />
+            <Button Style="{StaticResource Button.Secondary}" Margin="8,0,0,0" Click="OnSavePdf" Content="{StaticResource Volante.SavePdf}" />
+            <Button Style="{StaticResource Button.Primary}" Margin="8,0,0,0" Click="OnPrint" Content="{StaticResource Volante.Print}" />
+        </StackPanel>
+        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto" Padding="24,0,24,24">
+            <Border BorderBrush="{DynamicResource Border}" BorderThickness="1" HorizontalAlignment="Center">
+                <organisms:VolanteSheet />
+            </Border>
+        </ScrollViewer>
+    </DockPanel>
+</Window>

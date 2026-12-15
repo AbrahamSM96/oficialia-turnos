@@ -26,6 +26,11 @@
   </ItemGroup>
 
   <ItemGroup>
+    <!-- Images embedded in the program. -->
+    <Resource Include="Images\*.png" />
+  </ItemGroup>
+
+  <ItemGroup>
     <!-- Client settings (API address), copied next to Oficialia.exe so IT can edit it. -->
     <None Update="appsettings.json" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>

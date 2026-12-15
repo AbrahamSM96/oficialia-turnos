@@ -11,6 +11,9 @@ public sealed class AppSettings
 
     public int RequestTimeoutSeconds { get; set; } = 30;
 
+    // Official phrase printed on the slips of each year.
+    public Dictionary<string, string> YearMottos { get; set; } = [];
+
     public static AppSettings Load(string path)
     {
         if (!File.Exists(path))

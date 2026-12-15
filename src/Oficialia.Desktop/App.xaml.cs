@@ -43,8 +43,8 @@ public partial class App : Application
         var theme = _services.GetRequiredService<ThemeService>();
         theme.Restore();
         var window = new MainWindow { DataContext = main };
-        window.SetDarkTitleBar(theme.IsDark);
-        theme.Changed += window.SetDarkTitleBar;
+        window.SourceInitialized += (_, _) => TitleBar.SetDark(window, theme.IsDark);
+        theme.Changed += dark => TitleBar.SetDark(window, dark);
         // Closing the window also asks before losing unsaved changes.
         window.Closing += (_, args) => args.Cancel = !main.CanClose();
         main.Start();
@@ -74,6 +74,9 @@ public partial class App : Application
         services.AddSingleton<IThemeService>(s => s.GetRequiredService<ThemeService>());
         services.AddSingleton<IDialogService, DialogService>();
         services.AddSingleton<IPdfService, PdfService>();
+        services.AddSingleton(new YearMottos(settings.YearMottos));
+        services.AddSingleton<VolanteBuilder>();
+        services.AddSingleton<IVolanteService, VolanteService>();
         services.AddSingleton<MainViewModel>();
 
         // Screens.

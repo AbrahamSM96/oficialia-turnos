@@ -1,0 +1,17 @@
+<!--
+  Design tokens for printed sheets. Paper is always white: these colors do NOT change with
+  the light/dark theme, so StaticResource is right for them.
+-->
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:po="http://schemas.microsoft.com/winfx/2006/xaml/presentation/options"
+                    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+                    mc:Ignorable="po">
+
+    <SolidColorBrush x:Key="PaperBackground" Color="#FFFFFF" po:Freeze="True" />
+    <SolidColorBrush x:Key="PaperText" Color="#161A1D" po:Freeze="True" />
+    <SolidColorBrush x:Key="PaperLabel" Color="#5C5C5C" po:Freeze="True" />
+    <SolidColorBrush x:Key="PaperAccent" Color="#611232" po:Freeze="True" />
+    <SolidColorBrush x:Key="PaperLine" Color="#A8A8A8" po:Freeze="True" />
+
+</ResourceDictionary>

@@ -26,6 +26,8 @@ public sealed partial class DocumentFormViewModel : PageViewModel
     private readonly IDialogService _dialogs;
     private readonly IPdfService _pdfs;
     private readonly TimeProvider _clock;
+    private readonly VolanteBuilder _volantes;
+    private readonly IVolanteService _volanteService;
 
     private long? _id;
 
@@ -36,13 +38,17 @@ public sealed partial class DocumentFormViewModel : PageViewModel
     // The registered sender in use, or null for a new one.
     private SenderDto? _sender;
 
+    // The document as the server has it: the routing slip prints this, never unsaved text.
+    private DocumentDto? _saved;
+
     // The fields as they were last saved, to know if there is something unsaved.
     private string _savedSnapshot = "";
 
     private CancellationTokenSource? _senderSearch;
 
     public DocumentFormViewModel(
-        IApiClient api, CatalogCache catalogs, IMessenger messenger, IDialogService dialogs, IPdfService pdfs, TimeProvider clock)
+        IApiClient api, CatalogCache catalogs, IMessenger messenger, IDialogService dialogs, IPdfService pdfs, TimeProvider clock,
+        VolanteBuilder volantes, IVolanteService volanteService)
     {
         _api = api;
         _catalogs = catalogs;
@@ -50,6 +56,8 @@ public sealed partial class DocumentFormViewModel : PageViewModel
         _dialogs = dialogs;
         _pdfs = pdfs;
         _clock = clock;
+        _volantes = volantes;
+        _volanteService = volanteService;
 
         CatalogPicker Picker(string catalog) => new(catalogs, catalog);
         Priority = Picker(CatalogNames.Priority);
@@ -244,6 +252,7 @@ public sealed partial class DocumentFormViewModel : PageViewModel
     // Document from the server -> fields.
     private void Apply(DocumentDto d)
     {
+        _saved = d;
         Folio = d.Folio ?? UiText.NoFolio;
         Status = _id is null ? DocumentStatus.Received : d.Status;
         ReviewNote = d.NeedsReview ? d.ReviewNote ?? UiText.NeedsReview : null;
@@ -440,6 +449,19 @@ public sealed partial class DocumentFormViewModel : PageViewModel
         if (CanLeave())
         {
             _messenger.Send(new OpenDocumentMessage(null));
+        }
+    }
+
+    // ================= routing slip =================
+
+    [RelayCommand]
+    private void ShowVolante()
+    {
+        SuccessMessage = null;
+        ErrorMessage = HasChanges ? UiText.SaveBeforeVolante : null;
+        if (!HasChanges && IsSaved && _saved is not null)
+        {
+            _volanteService.Show(_volantes.Build(_saved));
         }
     }
 

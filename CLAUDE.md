@@ -248,6 +248,9 @@ Text must keep WCAG AA contrast in both themes (checked by `ThemeTests`).
   `delivered_at`, `response_note`. No "overdue" KPI.
 - **Roles:** `capturista` and `admin` only. Every change is recorded in `audit_log`.
 - **Login:** no Active Directory. Admins create users (username + password) and assign a role.
+- **Routing slip** is generated on demand from the saved document (WPF sheet, printed or sent to
+  "Microsoft Print to PDF"); it is never stored. The phrase of the year is in the client's
+  `appsettings.json` (`YearMottos`) and must be added every January.
 - **Scanned PDFs** stay on the existing share `\\192.168.112.230\oficialia` for now.
 - **Server:** Windows Server.
 

@@ -58,6 +58,8 @@ public static class UiText
     public const string ConfirmCancel = "¿Cancelar este oficio? Conservará su folio y podrás reabrirlo.";
     public const string ConfirmReopen = "¿Reabrir este oficio?";
     public const string ConfirmRemoveFile = "¿Quitar «{0}» de este oficio?";
+    public const string SaveBeforeVolante = "Guarda los cambios antes de abrir el volante.";
+    public const string Pages = "{0} fojas";
     public const string FileScan = "Oficio";
     public const string FileAcknowledgment = "Acuse firmado";
     public const string FilePending = "Se subirá al guardar";

@@ -1,0 +1,138 @@
+<!--
+  Organism: the routing slip ("volante de turno") as a Letter sheet. DataContext = Volante.
+  Size in WPF units (1/96 inch): 8.5 x 11 in = 816 x 1056. The same control is shown in the
+  preview and sent to the printer, so what you see is what comes out.
+  The Viewbox only shrinks: with a very long summary the whole sheet gets smaller instead
+  of cutting text.
+-->
+<UserControl x:Class="Oficialia.Desktop.Organisms.VolanteSheet"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Width="816" Height="1056" FontFamily="{StaticResource AppFont}" Foreground="{StaticResource PaperText}">
+    <UserControl.Resources>
+        <Style x:Key="Label" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="10.5" />
+            <Setter Property="Foreground" Value="{StaticResource PaperLabel}" />
+        </Style>
+        <Style x:Key="Value" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="TextWrapping" Value="Wrap" />
+            <Setter Property="Margin" Value="0,2,0,0" />
+        </Style>
+        <!-- One box: label above, value below. -->
+        <Style x:Key="Box" TargetType="HeaderedContentControl">
+            <Setter Property="Focusable" Value="False" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="HeaderedContentControl">
+                        <Border BorderBrush="{StaticResource PaperLine}" BorderThickness="0,0,1,1" Padding="10,7,10,8" MinHeight="48">
+                            <StackPanel>
+                                <TextBlock Style="{StaticResource Label}" Text="{TemplateBinding Header}" />
+                                <ContentPresenter />
+                            </StackPanel>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Setter Property="ContentTemplate">
+                <Setter.Value>
+                    <DataTemplate>
+                        <TextBlock Style="{StaticResource Value}" Text="{Binding}" />
+                    </DataTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </UserControl.Resources>
+
+    <Border Background="{StaticResource PaperBackground}" Padding="47,48">
+        <DockPanel>
+            <StackPanel DockPanel.Dock="Bottom">
+                <TextBlock Style="{StaticResource Label}" FontSize="9" TextWrapping="Wrap" TextAlignment="Justify"
+                           Text="{StaticResource Volante.Privacy}" />
+                <TextBlock Style="{StaticResource Label}" FontSize="9.5" TextAlignment="Center" Margin="0,10,0,0" Text="{StaticResource Volante.Address}" />
+            </StackPanel>
+
+            <Viewbox StretchDirection="DownOnly" VerticalAlignment="Top" Margin="0,0,0,16">
+                <!-- 721 = 720 + the left line: 4 and 2 columns divide evenly, so lines meet exactly. -->
+                <StackPanel Width="721">
+                    <!-- Letterhead -->
+                    <DockPanel>
+                        <Image DockPanel.Dock="Left" Source="/Oficialia;component/Images/logo-bienestar.png" Width="250" RenderOptions.BitmapScalingMode="HighQuality" />
+                        <TextBlock FontSize="12" FontWeight="SemiBold" TextAlignment="Right" TextWrapping="Wrap" VerticalAlignment="Center"
+                                   Width="300" HorizontalAlignment="Right" Text="{StaticResource Volante.Office}" />
+                    </DockPanel>
+                    <TextBlock Style="{StaticResource Label}" FontStyle="Italic" TextAlignment="Center" Margin="0,16,0,0" Text="{Binding Motto}" />
+                    <Border BorderBrush="{StaticResource PaperAccent}" BorderThickness="0,0,0,2" Margin="0,10,0,16" Padding="0,0,0,8">
+                        <TextBlock FontSize="20" FontWeight="Bold" Foreground="{StaticResource PaperAccent}" TextAlignment="Center"
+                                   Text="{StaticResource Volante.Title}" />
+                    </Border>
+
+                    <!-- Each box draws its right and bottom lines; this border adds left and top. -->
+                    <Border BorderBrush="{StaticResource PaperLine}" BorderThickness="1,1,0,0">
+                        <StackPanel>
+                            <UniformGrid Columns="4">
+                                <HeaderedContentControl Style="{StaticResource Box}" Header="{StaticResource Documents.Folio}" Content="{Binding Folio}" FontWeight="Bold" />
+                                <HeaderedContentControl Style="{StaticResource Box}" Header="{StaticResource Volante.Turn}" Content="{Binding Turn}" FontWeight="Bold" />
+                                <HeaderedContentControl Style="{StaticResource Box}" Header="{StaticResource Documents.Priority}" Content="{Binding Priority}" FontWeight="Bold" />
+                                <HeaderedContentControl Style="{StaticResource Box}" Header="{StaticResource Form.Annexes}" Content="{Binding Annexes}" />
+                            </UniformGrid>
+                            <UniformGrid Columns="4">
+                                <HeaderedContentControl Style="{StaticResource Box}" Header="{StaticResource Documents.Number}" Content="{Binding DocumentNumber}" />
+                                <HeaderedContentControl Style="{StaticResource Box}" Header="{StaticResource Form.DocumentDate}" Content="{Binding DocumentDate}" />
+                                <HeaderedContentControl Style="{StaticResource Box}" Header="{StaticResource Volante.Received}" Content="{Binding ReceivedDate}" />
+                                <HeaderedContentControl Style="{StaticResource Box}" Header="{StaticResource Volante.Assigned}" Content="{Binding AssignedDate}" />
+                            </UniformGrid>
+                            <UniformGrid Columns="2">
+                                <HeaderedContentControl Style="{StaticResource Box}" Header="{StaticResource Volante.SentBy}" Content="{Binding SenderName}" />
+                                <HeaderedContentControl Style="{StaticResource Box}" Header="{StaticResource Form.Position}" Content="{Binding SenderPosition}" />
+                                <HeaderedContentControl Style="{StaticResource Box}" Header="{StaticResource Volante.Entity}" Content="{Binding SenderEntity}" />
+                                <HeaderedContentControl Style="{StaticResource Box}" Header="{StaticResource Documents.Unit}" Content="{Binding SenderArea}" />
+                            </UniformGrid>
+                            <HeaderedContentControl Style="{StaticResource Box}" Header="{StaticResource Form.Phone}" Content="{Binding SenderPhone}" />
+                            <HeaderedContentControl Style="{StaticResource Box}" Header="{StaticResource Volante.Summary}" Content="{Binding Summary}" />
+                            <HeaderedContentControl Style="{StaticResource Box}" Header="{StaticResource Volante.AssignedTo}" Content="{Binding Units}">
+                                <HeaderedContentControl.ContentTemplate>
+                                    <DataTemplate>
+                                        <ItemsControl ItemsSource="{Binding}" Focusable="False">
+                                            <ItemsControl.ItemTemplate>
+                                                <DataTemplate>
+                                                    <StackPanel Margin="0,2,0,2">
+                                                        <TextBlock Style="{StaticResource Value}" FontWeight="SemiBold" Text="{Binding Name}" />
+                                                        <TextBlock x:Name="Instruction" Style="{StaticResource Value}" FontSize="12" Text="{Binding Instruction}" />
+                                                    </StackPanel>
+                                                    <DataTemplate.Triggers>
+                                                        <DataTrigger Binding="{Binding Instruction}" Value="">
+                                                            <Setter TargetName="Instruction" Property="Visibility" Value="Collapsed" />
+                                                        </DataTrigger>
+                                                    </DataTemplate.Triggers>
+                                                </DataTemplate>
+                                            </ItemsControl.ItemTemplate>
+                                        </ItemsControl>
+                                    </DataTemplate>
+                                </HeaderedContentControl.ContentTemplate>
+                            </HeaderedContentControl>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Signatures, filled in by hand -->
+                    <UniformGrid Columns="2" Margin="0,28,0,0">
+                        <StackPanel Margin="0,0,24,0">
+                            <TextBlock Style="{StaticResource Value}" FontWeight="SemiBold" TextAlignment="Center" Text="{StaticResource Volante.Sincerely}" />
+                            <Border BorderBrush="{StaticResource PaperText}" BorderThickness="0,0,0,1" Height="64" />
+                            <TextBlock Style="{StaticResource Label}" TextAlignment="Center" Margin="0,4,0,0" Text="{StaticResource Volante.NameAndSignature}" />
+                        </StackPanel>
+                        <StackPanel Margin="24,0,0,0">
+                            <TextBlock Style="{StaticResource Value}" FontWeight="SemiBold" TextAlignment="Center" Text="{StaticResource Volante.Receives}" />
+                            <Border BorderBrush="{StaticResource PaperText}" BorderThickness="0,0,0,1" Height="64" />
+                            <TextBlock Style="{StaticResource Label}" TextAlignment="Center" Margin="0,4,0,0" Text="{StaticResource Volante.NameAndSignature}" />
+                            <DockPanel Margin="0,20,0,0">
+                                <TextBlock Style="{StaticResource Label}" VerticalAlignment="Bottom" Text="{StaticResource Volante.ReceivedOn}" />
+                                <Border BorderBrush="{StaticResource PaperText}" BorderThickness="0,0,0,1" Margin="8,0,0,0" />
+                            </DockPanel>
+                        </StackPanel>
+                    </UniformGrid>
+                </StackPanel>
+            </Viewbox>
+        </DockPanel>
+    </Border>
+</UserControl>

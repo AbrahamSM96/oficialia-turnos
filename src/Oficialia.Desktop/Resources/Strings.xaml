@@ -99,6 +99,30 @@
     <sys:String x:Key="Form.AttachAcknowledgment">Adjuntar acuse firmado</sys:String>
     <sys:String x:Key="Pdf.Filter">Documentos PDF (*.pdf)|*.pdf</sys:String>
 
+    <!-- Routing slip -->
+    <sys:String x:Key="Form.Volante">Volante</sys:String>
+    <sys:String x:Key="Common.Close">Cerrar</sys:String>
+    <sys:String x:Key="Volante.WindowTitle">Volante de turno {0}</sys:String>
+    <sys:String x:Key="Volante.Print">Imprimir</sys:String>
+    <sys:String x:Key="Volante.SavePdf">Guardar PDF</sys:String>
+    <sys:String x:Key="Volante.NoPdfPrinter">Esta computadora no tiene la impresora «Microsoft Print to PDF». Pide al administrador que la active.</sys:String>
+    <sys:String x:Key="Volante.PrintError">No se pudo imprimir. Revisa que la impresora esté encendida y conectada.</sys:String>
+    <sys:String x:Key="Volante.Title">VOLANTE DE TURNO</sys:String>
+    <sys:String x:Key="Volante.Office">Delegación de Programas para el Desarrollo en el Estado de Hidalgo</sys:String>
+    <sys:String x:Key="Volante.Turn">Turno</sys:String>
+    <sys:String x:Key="Volante.Received">Fecha de recepción</sys:String>
+    <sys:String x:Key="Volante.Assigned">Fecha de turno</sys:String>
+    <sys:String x:Key="Volante.SentBy">Enviado por</sys:String>
+    <sys:String x:Key="Volante.Entity">Unidad administrativa</sys:String>
+    <sys:String x:Key="Volante.Summary">Resumen del asunto</sys:String>
+    <sys:String x:Key="Volante.AssignedTo">Turnado a</sys:String>
+    <sys:String x:Key="Volante.Sincerely">ATENTAMENTE</sys:String>
+    <sys:String x:Key="Volante.Receives">RECIBE</sys:String>
+    <sys:String x:Key="Volante.NameAndSignature">Nombre y firma</sys:String>
+    <sys:String x:Key="Volante.ReceivedOn">Fecha de recibido</sys:String>
+    <sys:String x:Key="Volante.Privacy">El presente documento contiene o puede contener datos personales y/o datos personales sensibles, por lo que amablemente se solicita sean tratados conforme lo establece la Ley General de Protección de Datos Personales en Posesión de Sujetos Obligados y demás normatividad aplicable.</sys:String>
+    <sys:String x:Key="Volante.Address">Calle José María Iglesias 202, Col. Centro, C.P. 42000, Pachuca de Soto, Hidalgo · www.gob.mx/bienestar</sys:String>
+
     <!-- Pages not built yet -->
     <sys:String x:Key="Placeholder.Text">Esta sección estará disponible en la siguiente fase.</sys:String>
 

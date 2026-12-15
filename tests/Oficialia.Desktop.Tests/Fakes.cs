@@ -159,6 +159,14 @@ public sealed class FakeTheme : IThemeService
     public void SetDark(bool dark) => IsDark = dark;
 }
 
+// Fake preview: remembers the slip instead of opening a window.
+public sealed class FakeVolantes : IVolanteService
+{
+    public Volante? Shown { get; private set; }
+
+    public void Show(Volante volante) => Shown = volante;
+}
+
 // Fake file picker and PDF viewer.
 public sealed class FakePdfs : IPdfService
 {

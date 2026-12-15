@@ -15,13 +15,15 @@ public sealed class DocumentFormTests
     private readonly FakeApi _api = new();
     private readonly FakeDialogs _dialogs = new();
     private readonly FakePdfs _pdfs = new();
+    private readonly FakeVolantes _volantes = new();
     private readonly IMessenger _messenger = new StrongReferenceMessenger();
     private readonly CatalogCache _catalogs;
 
     public DocumentFormTests() => _catalogs = new CatalogCache(_api);
 
     private DocumentFormViewModel NewForm() =>
-        new(_api, _catalogs, _messenger, _dialogs, _pdfs, TimeProvider.System) { SearchDelay = TimeSpan.Zero };
+        new(_api, _catalogs, _messenger, _dialogs, _pdfs, TimeProvider.System,
+            new VolanteBuilder(_catalogs, new YearMottos(new Dictionary<string, string> { ["2026"] = "Lema 2026" })), _volantes) { SearchDelay = TimeSpan.Zero };
 
     private async Task<DocumentFormViewModel> OpenAsync(long? id = null)
     {
@@ -228,6 +230,26 @@ public sealed class DocumentFormTests
         await opening;
         Assert.False(form.IsBusy);
         Assert.Equal("Sin conexión", form.ErrorMessage);
+    }
+
+    [Fact]
+    public async Task Volante_prints_the_saved_document_only()
+    {
+        ServerHasDocument(d => { d.PriorityId = 1; d.AnnexNote = "1 CD"; });
+        var form = await OpenAsync(7);
+
+        form.ShowVolanteCommand.Execute(null);
+
+        var slip = _volantes.Shown!;
+        Assert.Equal(("0012-2026", "0012", "Normal"), (slip.Folio, slip.Turn, slip.Priority));
+        Assert.Equal(("05/03/2026", "Ana Prueba", "2 fojas · 1 CD"), (slip.ReceivedDate, slip.SenderName, slip.Annexes));
+        Assert.Equal("Jurídico", Assert.Single(slip.Units).Name);
+        Assert.Equal("Lema 2026", slip.Motto);
+
+        form.Summary = "Sin guardar";
+        form.ShowVolanteCommand.Execute(null);
+        Assert.Same(slip, _volantes.Shown);
+        Assert.Equal(UiText.SaveBeforeVolante, form.ErrorMessage);
     }
 
     [Fact]
