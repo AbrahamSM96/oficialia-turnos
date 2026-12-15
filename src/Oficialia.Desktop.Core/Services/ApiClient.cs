@@ -194,7 +194,7 @@ public sealed class ApiClient(HttpClient http, SessionContext session, IMessenge
         {
             403 => UiText.Forbidden,
             _ when problem?.Errors is { Count: > 0 } => problem.Errors.Values.First().First(),
-            _ when !string.IsNullOrWhiteSpace(problem?.Title) && status < 500 => problem!.Title!,
+            _ when !string.IsNullOrWhiteSpace(problem?.Title) && status is < 500 or 503 => problem!.Title!,
             _ => UiText.UnexpectedError,
         };
         return new ApiException(status, message, problem?.Errors);

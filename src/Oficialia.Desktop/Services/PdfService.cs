@@ -28,9 +28,15 @@ public sealed class PdfService : IPdfService
         var safeName = Path.GetFileNameWithoutExtension(Path.GetFileName(fileName));
         var path = Path.Combine(Folder, $"{Guid.NewGuid().ToString("N")[..8]}-{safeName}.pdf");
 
-        await using (var file = File.Create(path))
+        try
         {
+            await using var file = File.Create(path);
             await write(file);
+        }
+        catch
+        {
+            File.Delete(path); // do not leave an empty or half-downloaded PDF
+            throw;
         }
 
         try

@@ -213,6 +213,24 @@ public sealed class DocumentFormTests
     }
 
     [Fact]
+    public async Task Opening_a_pdf_shows_progress_and_then_the_error()
+    {
+        ServerHasDocument();
+        var form = await OpenAsync(7);
+        var download = new TaskCompletionSource();
+        _api.Download = download.Task;
+
+        var opening = form.OpenFileCommand.ExecuteAsync(form.Files[0]);
+        Assert.True(form.IsBusy);
+        Assert.Equal(UiText.OpeningPdf, form.BusyText);
+
+        download.SetException(new ApiException(503, "Sin conexión"));
+        await opening;
+        Assert.False(form.IsBusy);
+        Assert.Equal("Sin conexión", form.ErrorMessage);
+    }
+
+    [Fact]
     public async Task Status_change_asks_first_and_never_discards_unsaved_edits()
     {
         ServerHasDocument();

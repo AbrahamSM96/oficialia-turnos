@@ -134,6 +134,7 @@
         <Setter Property="BorderBrush" Value="{DynamicResource InputBorder}" />
         <Setter Property="MinHeight" Value="38" />
         <Setter Property="SelectedDateFormat" Value="Short" />
+        <Setter Property="CalendarStyle" Value="{StaticResource ThemedCalendar}" />
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="DatePicker">

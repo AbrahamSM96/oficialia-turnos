@@ -325,6 +325,7 @@ public sealed partial class DocumentFormViewModel : PageViewModel
         }
 
         IsReady = false;
+        BusyText = UiText.Saving;
         IsBusy = true;
         try
         {
@@ -367,6 +368,7 @@ public sealed partial class DocumentFormViewModel : PageViewModel
         {
             if (Files[i].LocalPath is { } path)
             {
+                BusyText = UiText.UploadingPdf;
                 await using var content = File.OpenRead(path);
                 Files[i] = FileItem.Saved(await _api.UploadFileAsync(documentId, Files[i].Kind, Files[i].Name, content));
             }
@@ -590,10 +592,10 @@ public sealed partial class DocumentFormViewModel : PageViewModel
     [RelayCommand]
     private async Task OpenFileAsync(FileItem file)
     {
-        ErrorMessage = null;
+        SuccessMessage = null;
         try
         {
-            await _pdfs.OpenAsync(file.Name, async target =>
+            await RunAsync(() => _pdfs.OpenAsync(file.Name, async target =>
             {
                 if (file.LocalPath is not null)
                 {
@@ -604,11 +606,7 @@ public sealed partial class DocumentFormViewModel : PageViewModel
                 {
                     await _api.DownloadFileAsync(_id!.Value, file.Id!.Value, target);
                 }
-            });
-        }
-        catch (ApiException ex)
-        {
-            ErrorMessage = ex.FirstMessage;
+            }), UiText.OpeningPdf);
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {

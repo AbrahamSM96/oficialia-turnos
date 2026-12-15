@@ -36,6 +36,12 @@ public static class UiText
     public const string AllFeminine = "Todas";
     public const string PageRange = "{0:N0}–{1:N0} de {2:N0}";
 
+    // Next to the spinner, while waiting.
+    public const string Loading = "Cargando…";
+    public const string Saving = "Guardando…";
+    public const string UploadingPdf = "Subiendo PDF…";
+    public const string OpeningPdf = "Abriendo PDF…";
+
     // Document form.
     public const string NewDocument = "Nuevo oficio";
     public const string EditDocument = "Oficio {0}";

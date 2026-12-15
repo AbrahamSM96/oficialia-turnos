@@ -19,9 +19,7 @@
                                 Content="{StaticResource Common.Next}" />
                     </StackPanel>
                     <TextBlock Style="{StaticResource Text.Caption}" VerticalAlignment="Center" Text="{Binding PageText}" />
-                    <TextBlock Style="{StaticResource Text.Caption}" VerticalAlignment="Center" Margin="12,0,0,0"
-                               Text="{StaticResource Common.Loading}"
-                               Visibility="{Binding IsBusy, Converter={StaticResource BoolToVisibility}}" />
+                    <ContentControl Style="{StaticResource BusyIndicator}" VerticalAlignment="Center" Margin="12,0,0,0" />
                 </DockPanel>
             </Border>
 

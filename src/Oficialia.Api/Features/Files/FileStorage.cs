@@ -10,7 +10,14 @@ public sealed class FileStorageOptions
     public string RootPath { get; set; } = "";
 
     public int MaxSizeMb { get; set; } = 25;
+
+    // Windows can take more than 20 seconds to give up on a share that does not answer.
+    // After this time we answer "not available" instead of leaving the person waiting.
+    public int TimeoutSeconds { get; set; } = 8;
 }
+
+// The folder or share does not answer (server off, no network). Becomes a 503.
+public sealed class FileServerUnavailableException(Exception inner) : Exception("File storage is not reachable.", inner);
 
 // Result of saving a file.
 public sealed record SavedFile(string StoragePath, long SizeBytes, string Sha256);
@@ -21,8 +28,9 @@ public interface IFileStorage
 {
     Task<SavedFile> SaveAsync(Stream content, string folder, string fileName, CancellationToken ct);
 
-    // null when the file is not reachable (deleted, or the share is not mounted).
-    Stream? OpenRead(string storagePath);
+    // null when the file does not exist (deleted or moved).
+    // Throws FileServerUnavailableException when the share itself does not answer.
+    Task<Stream?> OpenReadAsync(string storagePath, CancellationToken ct);
 }
 
 // Stores files in a folder of the file system. A UNC path (\\server\share) is just a
@@ -37,7 +45,8 @@ public sealed class FileSystemStorage(FileStorageOptions options) : IFileStorage
         }
 
         var directory = Path.Combine(options.RootPath, folder);
-        Directory.CreateDirectory(directory);
+        // First contact with the share: here is where an unreachable server shows up.
+        await WithTimeoutAsync(() => Directory.CreateDirectory(directory), ct);
 
         // Never overwrite: "0037-2026.pdf" exists -> "0037-2026_2.pdf".
         var path = Path.Combine(directory, fileName);
@@ -64,19 +73,36 @@ public sealed class FileSystemStorage(FileStorageOptions options) : IFileStorage
         return new SavedFile(path, new FileInfo(path).Length, Convert.ToHexStringLower(hash.GetHashAndReset()));
     }
 
-    public Stream? OpenRead(string storagePath)
+    public Task<Stream?> OpenReadAsync(string storagePath, CancellationToken ct) => WithTimeoutAsync<Stream?>(() =>
     {
         try
         {
-            return File.Exists(storagePath) ? File.OpenRead(storagePath) : null;
+            return File.OpenRead(storagePath);
         }
-        catch (IOException)
-        {
-            return null; // share offline, file locked...
-        }
-        catch (UnauthorizedAccessException)
+        catch (Exception ex) when (ex is FileNotFoundException or DirectoryNotFoundException or UnauthorizedAccessException)
         {
             return null;
+        }
+    }, ct);
+
+    // File operations have no "cancel", so a stuck one is left behind in its own thread and
+    // ends by itself when Windows gives up.
+    private async Task<T> WithTimeoutAsync<T>(Func<T> operation, CancellationToken ct)
+    {
+        var work = Task.Run(operation, ct);
+        try
+        {
+            return await work.WaitAsync(TimeSpan.FromSeconds(options.TimeoutSeconds), ct);
+        }
+        catch (TimeoutException ex)
+        {
+            // If it succeeds late, close the file nobody is waiting for; also observes errors.
+            _ = work.ContinueWith(t => { if (t.IsCompletedSuccessfully) { (t.Result as IDisposable)?.Dispose(); } else { _ = t.Exception; } }, TaskScheduler.Default);
+            throw new FileServerUnavailableException(ex);
+        }
+        catch (IOException ex)
+        {
+            throw new FileServerUnavailableException(ex); // "network path not found"...
         }
     }
 }

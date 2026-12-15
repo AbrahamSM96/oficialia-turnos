@@ -144,7 +144,7 @@ public static class DocumentEndpoints
             return Results.NotFound();
         }
 
-        var stream = storage.OpenRead(stored.StoragePath);
+        var stream = await storage.OpenReadAsync(stored.StoragePath, ct);
         return stream is null
             ? Results.Problem(title: "El archivo no está disponible en el servidor.", statusCode: StatusCodes.Status404NotFound)
             : Results.File(stream, stored.ContentType ?? "application/pdf", stored.OriginalName);

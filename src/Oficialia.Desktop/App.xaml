@@ -21,10 +21,12 @@
                 <ResourceDictionary Source="Atoms/Text.xaml" />
                 <ResourceDictionary Source="Atoms/Buttons.xaml" />
                 <ResourceDictionary Source="Atoms/Inputs.xaml" />
+                <ResourceDictionary Source="Atoms/Calendar.xaml" />
                 <ResourceDictionary Source="Atoms/Pickers.xaml" />
                 <ResourceDictionary Source="Atoms/ScrollBars.xaml" />
                 <ResourceDictionary Source="Atoms/Tables.xaml" />
                 <!-- Molecules -->
+                <ResourceDictionary Source="Molecules/BusyIndicator.xaml" />
                 <ResourceDictionary Source="Molecules/FormField.xaml" />
                 <ResourceDictionary Source="Molecules/FormSection.xaml" />
                 <ResourceDictionary Source="Molecules/NavItem.xaml" />

@@ -27,9 +27,7 @@
             <Button Style="{StaticResource Button.Primary}" IsDefault="True" HorizontalAlignment="Stretch"
                     Command="{Binding LoginCommand}" Content="{StaticResource Login.Submit}" />
 
-            <TextBlock Style="{StaticResource Text.Caption}" HorizontalAlignment="Center" Margin="0,12,0,0"
-                       Text="{StaticResource Common.Loading}"
-                       Visibility="{Binding IsBusy, Converter={StaticResource BoolToVisibility}}" />
+            <ContentControl Style="{StaticResource BusyIndicator}" HorizontalAlignment="Center" Margin="0,12,0,0" />
         </StackPanel>
     </ContentControl>
 </UserControl>

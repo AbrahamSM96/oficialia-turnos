@@ -118,7 +118,10 @@ public sealed class FakeApi : IApiClient
         return Task.FromResult(new DocumentFileDto { Id = 50, Kind = kind, OriginalName = fileName, IsReachable = true });
     }
 
-    public Task DownloadFileAsync(long documentId, long fileId, Stream target, CancellationToken ct = default) => Task.CompletedTask;
+    // Set it to keep a download waiting, or to make it fail.
+    public Task Download { get; set; } = Task.CompletedTask;
+
+    public Task DownloadFileAsync(long documentId, long fileId, Stream target, CancellationToken ct = default) => Download;
 
     public Task RemoveFileAsync(long documentId, long fileId, CancellationToken ct = default) => Task.CompletedTask;
 

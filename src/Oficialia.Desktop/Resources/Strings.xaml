@@ -15,7 +15,6 @@
     <sys:String x:Key="Login.Username">Usuario</sys:String>
     <sys:String x:Key="Login.Password">Contraseña</sys:String>
     <sys:String x:Key="Login.Submit">Entrar</sys:String>
-    <sys:String x:Key="Common.Loading">Cargando…</sys:String>
 
     <!-- Change password -->
     <sys:String x:Key="ChangePassword.Title">Cambia tu contraseña</sys:String>

@@ -15,6 +15,10 @@ public abstract partial class ViewModelBase : ObservableObject
     [ObservableProperty]
     private bool _isBusy;
 
+    // What the person is waiting for; shown next to the spinner while IsBusy.
+    [ObservableProperty]
+    private string _busyText = UiText.Loading;
+
     // Message shown in red on the screen; null = nothing to show.
     [ObservableProperty]
     private string? _errorMessage;
@@ -22,9 +26,10 @@ public abstract partial class ViewModelBase : ObservableObject
     // Runs a server call with the standard behavior: clear old error, show loading,
     // turn ApiException into a message for the user. Other exceptions are real bugs
     // and bubble up to the global error handler in App.xaml.cs.
-    protected async Task RunAsync(Func<Task> action)
+    protected async Task RunAsync(Func<Task> action, string busyText = UiText.Loading)
     {
         ErrorMessage = null;
+        BusyText = busyText;
         IsBusy = true;
         try
         {

@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Diagnostics;
 using Npgsql;
+using Oficialia.Api.Features.Files;
 
 namespace Oficialia.Api.Infrastructure;
 
@@ -27,6 +28,10 @@ public sealed class ApiExceptionHandler : IExceptionHandler
                 Results.Problem(title: "Ya existe un registro con ese nombre.", statusCode: StatusCodes.Status409Conflict),
             PostgresException { SqlState: PostgresErrorCodes.ForeignKeyViolation } =>
                 Results.Problem(title: "Uno de los valores seleccionados no existe.", statusCode: StatusCodes.Status400BadRequest),
+
+            FileServerUnavailableException =>
+                Results.Problem(title: "No hay conexión con el servidor de archivos PDF. Intenta más tarde o avisa al administrador.",
+                    statusCode: StatusCodes.Status503ServiceUnavailable),
 
             _ => null, // not ours: the default handler answers 500
         };

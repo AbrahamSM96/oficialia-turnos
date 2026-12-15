@@ -11,6 +11,8 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <RootNamespace>Oficialia.Desktop</RootNamespace>
     <AssemblyName>Oficialia</AssemblyName>
+    <!-- Icon of Oficialia.exe and of its window (made from assets/logo-gobierno-de-mexico.png). -->
+    <ApplicationIcon>app.ico</ApplicationIcon>
   </PropertyGroup>
 
   <ItemGroup>
