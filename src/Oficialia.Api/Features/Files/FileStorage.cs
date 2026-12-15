@@ -14,6 +14,31 @@ public sealed class FileStorageOptions
     // Windows can take more than 20 seconds to give up on a share that does not answer.
     // After this time we answer "not available" instead of leaving the person waiting.
     public int TimeoutSeconds { get; set; } = 8;
+    // Stored paths that must be read from somewhere else. On the server the API runs on the
+    // same PC as the share, so legacy paths "\\192.168.112.230\oficialia\2026\..." are read
+    // from the local folder "F:\OFICIALIA\2026\..." (faster, no network permissions).
+    public List<PathAlias> PathAliases { get; set; } = [];
+
+    // Applies the first alias whose From is a prefix of the path (ignoring case).
+    public string Resolve(string storedPath)
+    {
+        foreach (var alias in PathAliases)
+        {
+            if (alias.From.Length > 0 && storedPath.StartsWith(alias.From, StringComparison.OrdinalIgnoreCase))
+            {
+                return alias.To + storedPath[alias.From.Length..];
+            }
+        }
+
+        return storedPath;
+    }
+}
+
+// "From" prefix replaced by "To", e.g. \\192.168.112.230\oficialia -> F:\OFICIALIA.
+public sealed class PathAlias
+{
+    public string From { get; set; } = "";
+    public string To { get; set; } = "";
 }
 
 // The folder or share does not answer (server off, no network). Becomes a 503.
@@ -77,7 +102,7 @@ public sealed class FileSystemStorage(FileStorageOptions options) : IFileStorage
     {
         try
         {
-            return File.OpenRead(storagePath);
+            return File.OpenRead(options.Resolve(storagePath));
         }
         catch (Exception ex) when (ex is FileNotFoundException or DirectoryNotFoundException or UnauthorizedAccessException)
         {

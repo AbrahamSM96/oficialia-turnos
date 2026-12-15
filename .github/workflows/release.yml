@@ -122,7 +122,8 @@ jobs:
           $v = '${{ steps.meta.outputs.version }}'
           dotnet publish src/Oficialia.Api -c Release -r win-x64 --self-contained -p:DebugType=none -p:Version=$v -o publish/api
           Compress-Archive -Path publish/api/* -DestinationPath "Oficialia-API-$v.zip"
-          gh release upload $env:GITHUB_REF_NAME "Oficialia-API-$v.zip" deploy/update-api.ps1
+          # Server scripts too: install-api.ps1 (first time), update-api.ps1, backup/restore.
+          gh release upload $env:GITHUB_REF_NAME "Oficialia-API-$v.zip" (Get-ChildItem deploy/*.ps1).FullName
 
       # ---- release page text -----------------------------------------------------------------
       # The app shows only notes.md; the release page adds instructions for IT on top.
@@ -132,7 +133,7 @@ jobs:
           v="${{ steps.meta.outputs.version }}"
           {
             if [ "${{ steps.meta.outputs.api }}" = "true" ]; then
-              echo "> ⚠️ **Requiere actualizar la API en el servidor.** Descarga \`Oficialia-API-$v.zip\` y \`update-api.ps1\` y ejecuta el script como Administrador (ver \`docs/releasing.md\`)."
+              echo "> ⚠️ **Requiere actualizar la API en el servidor.** Descarga \`Oficialia-API-$v.zip\` y \`update-api.ps1\` y ejecuta el script como Administrador (ver \`docs/releasing.md\`; primera vez: \`install-api.ps1\`, ver \`docs/server-setup.md\`)."
               if [ "${{ steps.meta.outputs.db }}" = "true" ]; then
                 echo ">"
                 echo "> 🗄️ **Incluye cambios en la base de datos:** respalda PostgreSQL antes de actualizar la API."

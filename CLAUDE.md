@@ -26,8 +26,11 @@ Raw legacy schema (auto-exported): `docs/legacy-schema.sql`.
   self-contained so no runtime install or admin rights are needed. .NET 10 LTS support ends
   Nov 2028: plan the move to .NET 12 before then.
 - **Client must feel fast:** cold start < 3 s, idle memory < 150 MB, no UI freezes.
-- **Server:** Windows Server (decided 2026-12-11). API runs as a Windows service. Keep server code
-  cross-platform anyway: development happens on macOS.
+- **Server:** the office PC **192.168.112.230**, **Windows 10 22H2, no internet** (user, 2026-12-15).
+  It hosts PostgreSQL 17, the API (Windows service `OficialiaApi`) and the PDF share
+  (`F:\OFICIALIA` = `\\192.168.112.230\oficialia`). Installed offline with
+  `deploy/install-api.ps1` (`docs/server-setup.md`). Keep server code cross-platform anyway:
+  development happens on macOS.
 - **Personal data:** the DB holds citizens' names and phone numbers. Never commit the `.accdb`,
   exports, or real data to git. Use synthetic data in tests and seeds.
 
@@ -35,7 +38,7 @@ Raw legacy schema (auto-exported): `docs/legacy-schema.sql`.
 
 ```
 [WPF client .NET 10] --HTTP/JSON--> [ASP.NET Core API .NET 10] --Npgsql--> [PostgreSQL 17]
-  (Windows 10 PCs)                   (Windows service on Windows Server)
+  (Windows 10 PCs)                   (Windows service on 192.168.112.230, Windows 10)
                                               |
                                               +--> file share / storage for scanned PDFs
 ```
@@ -252,8 +255,11 @@ Text must keep WCAG AA contrast in both themes (checked by `ThemeTests`).
 - **Routing slip** is generated on demand from the saved document (WPF sheet, printed or sent to
   "Microsoft Print to PDF"); it is never stored. The phrase of the year is in the client's
   `appsettings.json` (`YearMottos`) and must be added every January.
-- **Scanned PDFs** stay on the existing share `\\192.168.112.230\oficialia` for now.
-- **Server:** Windows Server.
+- **Scanned PDFs** stay in the existing share folder `F:\OFICIALIA` on the server. The API writes
+  there directly and reads legacy `\\192.168.112.230\oficialia\...` paths through
+  `Files:PathAliases`.
+- **Server:** Windows 10 PC 192.168.112.230 without internet; PostgreSQL 17 (not 18: dev, tests
+  and CI use 17).
 
 ## Releases and updates (decided 2026-12-15)
 

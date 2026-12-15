@@ -58,7 +58,9 @@ function Wait-Healthy {
 
 function Copy-Mirror($from, $to) {
     # /MIR = make $to identical to $from, except the excluded server files and logs.
-    robocopy $from $to /MIR /XF $keepFiles /XD logs /NFL /NDL /NJH /NJS /NP | Out-Null
+    # /SEC = keep each file's permissions: the private configuration copied into a backup
+    #        must stay readable by administrators only.
+    robocopy $from $to /MIR /SEC /XF $keepFiles /XD logs /NFL /NDL /NJH /NJS /NP | Out-Null
     # robocopy: exit codes 0-7 mean success (8+ = failure).
     if ($LASTEXITCODE -ge 8) { throw "robocopy falló con código $LASTEXITCODE" }
 }
