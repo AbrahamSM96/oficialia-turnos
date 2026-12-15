@@ -1,0 +1,148 @@
+# Publishes a new version when a tag like v1.3.0 is pushed:
+#   1. runs every test (ci.yml)
+#   2. builds the desktop client for Windows and packs it with Velopack:
+#      installer for new PCs + full and delta update packages for installed PCs
+#   3. creates the GitHub Release with the notes of CHANGELOG.md
+#   4. only if the API changed since the previous version: adds the API zip and the
+#      server update script, and marks the release "Requiere actualizar la API"
+# Installed clients check the Releases every few hours and update themselves.
+# How to release: docs/releasing.md
+name: Release
+
+on:
+  push:
+    tags: ['v*.*.*']
+
+permissions:
+  contents: write   # create the release and upload its files
+
+concurrency: release
+
+jobs:
+  tests:
+    uses: ./.github/workflows/ci.yml
+
+  release:
+    needs: tests
+    runs-on: windows-latest
+    env:
+      PACK_ID: OficialiaPartes          # install folder %LocalAppData%\OficialiaPartes (never change it)
+      VPK_VERSION: '1.2.161'            # must equal the Velopack package version of the desktop project
+      REPO_URL: ${{ github.server_url }}/${{ github.repository }}
+      GH_TOKEN: ${{ github.token }}
+      API_URL: ${{ vars.OFICIALIA_API_URL }}
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # full history and tags: needed to compare with the previous version
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+
+      # ---- what is this release? -------------------------------------------------------
+      - name: Version, notes and what changed
+        id: meta
+        shell: bash
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+          # Section "## [X.Y.Z] ..." of CHANGELOG.md, without its title line.
+          awk -v v="$version" 'index($0, "## [" v "]") == 1 { found = 1; next } /^## \[/ { if (found) exit } found' \
+            CHANGELOG.md > notes.md
+          if ! grep -q '[^[:space:]]' notes.md; then
+            echo "::error::CHANGELOG.md has no notes under '## [$version]'. Add them and push the tag again."
+            exit 1
+          fi
+
+          # Previous version tag; none = first release (everything counts as changed).
+          prev=$(git describe --tags --abbrev=0 "${GITHUB_REF_NAME}^" 2>/dev/null || true)
+          changed() { [ -z "$prev" ] || [ -n "$(git diff --name-only "$prev" "$GITHUB_REF_NAME" -- "$@")" ]; }
+
+          if changed src/Oficialia.Api src/Oficialia.Shared db/migrations global.json; then api=true; else api=false; fi
+          if changed db/migrations; then db=true; else db=false; fi
+          echo "api=$api" >> "$GITHUB_OUTPUT"
+          echo "db=$db" >> "$GITHUB_OUTPUT"
+          echo "Version $version (previous: ${prev:-none}) - API changed: $api, database changed: $db"
+
+      - name: Check the production API address is configured
+        if: env.API_URL == ''
+        shell: bash
+        run: |
+          echo "::error::Set the repository variable OFICIALIA_API_URL (Settings > Secrets and variables > Actions > Variables), e.g. http://192.168.112.10:5102/"
+          exit 1
+
+      # ---- desktop client ----------------------------------------------------------------
+      - name: Publish desktop client
+        shell: pwsh
+        run: |
+          dotnet publish src/Oficialia.Desktop -c Release -r win-x64 --self-contained `
+            -p:PublishReadyToRun=true -p:DebugType=none `
+            -p:Version=${{ steps.meta.outputs.version }} -o publish/desktop
+
+          # Point the shipped settings to the production API.
+          $file = 'publish/desktop/appsettings.json'
+          $json = Get-Content $file -Raw
+          $updated = $json -replace '"ApiBaseUrl":\s*"[^"]*"', ('"ApiBaseUrl": "' + $env:API_URL + '"')
+          if ($updated -eq $json -and $json -notmatch [regex]::Escape($env:API_URL)) { throw 'ApiBaseUrl not found in appsettings.json' }
+          Set-Content -Path $file -Value $updated -Encoding utf8 -NoNewline
+
+      - name: Install Velopack CLI
+        shell: pwsh
+        run: dotnet tool install --global vpk --version $env:VPK_VERSION
+
+      # The previous release lets vpk build small "delta" updates (only what changed).
+      - name: Download previous release
+        shell: pwsh
+        continue-on-error: true   # the first release has nothing to download
+        run: vpk download github --repoUrl $env:REPO_URL --token $env:GH_TOKEN --outputDir releases
+
+      - name: Pack with Velopack
+        shell: pwsh
+        run: |
+          vpk pack --packId $env:PACK_ID --packVersion ${{ steps.meta.outputs.version }} `
+            --packDir publish/desktop --mainExe Oficialia.exe `
+            --packTitle "Oficialía de Partes" --packAuthors "Secretaría de Bienestar Hidalgo" `
+            --icon src/Oficialia.Desktop/app.ico --releaseNotes notes.md --outputDir releases
+
+      - name: Create GitHub Release with the client
+        shell: pwsh
+        run: |
+          vpk upload github --repoUrl $env:REPO_URL --token $env:GH_TOKEN --outputDir releases `
+            --publish --tag $env:GITHUB_REF_NAME --releaseName "Oficialía de Partes ${{ steps.meta.outputs.version }}"
+
+      # ---- API (only when it changed) ------------------------------------------------------
+      - name: Publish API and attach it
+        if: steps.meta.outputs.api == 'true'
+        shell: pwsh
+        run: |
+          $v = '${{ steps.meta.outputs.version }}'
+          dotnet publish src/Oficialia.Api -c Release -r win-x64 --self-contained -p:DebugType=none -p:Version=$v -o publish/api
+          Compress-Archive -Path publish/api/* -DestinationPath "Oficialia-API-$v.zip"
+          gh release upload $env:GITHUB_REF_NAME "Oficialia-API-$v.zip" deploy/update-api.ps1
+
+      # ---- release page text -----------------------------------------------------------------
+      # The app shows only notes.md; the release page adds instructions for IT on top.
+      - name: Write release page
+        shell: bash
+        run: |
+          v="${{ steps.meta.outputs.version }}"
+          {
+            if [ "${{ steps.meta.outputs.api }}" = "true" ]; then
+              echo "> ⚠️ **Requiere actualizar la API en el servidor.** Descarga \`Oficialia-API-$v.zip\` y \`update-api.ps1\` y ejecuta el script como Administrador (ver \`docs/releasing.md\`)."
+              if [ "${{ steps.meta.outputs.db }}" = "true" ]; then
+                echo ">"
+                echo "> 🗄️ **Incluye cambios en la base de datos:** respalda PostgreSQL antes de actualizar la API."
+              fi
+            else
+              echo "> ✅ **Solo cambia el programa de escritorio.** Las PCs se actualizan solas; no hay que tocar el servidor."
+            fi
+            echo
+            cat notes.md
+            echo
+            echo "---"
+            echo "**PC nueva:** descarga \`${PACK_ID}-win-Setup.exe\` y ábrelo (no requiere permisos de administrador)."
+          } > body.md
+          gh release edit "$GITHUB_REF_NAME" --notes-file body.md

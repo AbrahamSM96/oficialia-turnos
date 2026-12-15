@@ -5,6 +5,7 @@ using CommunityToolkit.Mvvm.Messaging;
 using Oficialia.Desktop.Core.Messages;
 using Oficialia.Desktop.Core.Navigation;
 using Oficialia.Desktop.Core.Services;
+using Oficialia.Desktop.Core.Updates;
 using Oficialia.Desktop.Core.ViewModels.Forms;
 using Oficialia.Desktop.Core.ViewModels.Pages;
 
@@ -32,9 +33,18 @@ public sealed partial class ShellViewModel : ViewModelBase,
     private bool _restoringSelection;
 
     public ShellViewModel(
-        SessionContext session, IViewModelFactory factory, CatalogCache catalogs, IMessenger messenger, IThemeService theme)
+        SessionContext session, IViewModelFactory factory, CatalogCache catalogs, IMessenger messenger, IThemeService theme,
+        UpdatesViewModel? updates = null)
     {
         Session = session;
+        // Optional so tests that do not care about updates can leave it out.
+        Updates = updates;
+        if (updates is not null)
+        {
+            // "Reiniciar ahora" must not lose a half-captured document.
+            updates.CanRestart = CanLeave;
+        }
+
         _factory = factory;
         _catalogs = catalogs;
         _messenger = messenger;
@@ -52,6 +62,9 @@ public sealed partial class ShellViewModel : ViewModelBase,
 
     // Exposed so the sidebar can bind to the user's name and role.
     public SessionContext Session { get; }
+
+    // Update notices and the version number (see Updates/UpdatesViewModel).
+    public UpdatesViewModel? Updates { get; }
 
     public ObservableCollection<NavItem> NavItems { get; } = [];
 

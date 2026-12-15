@@ -25,6 +25,9 @@
                             Command="{Binding ToggleThemeCommand}" Content="{Binding ThemeText}" />
                     <Button Style="{StaticResource Button.Sidebar}" HorizontalAlignment="Left" Margin="-13,0,0,0"
                             Command="{Binding LogoutCommand}" Content="{StaticResource Shell.Logout}" />
+                    <!-- Installed version: what support asks first ("¿qué versión tienes?"). -->
+                    <TextBlock Style="{StaticResource Text.Caption}" Foreground="{DynamicResource SidebarTextSecondary}"
+                               Margin="0,12,0,0" Text="{Binding Updates.CurrentVersionText}" />
                 </StackPanel>
             </Border>
 

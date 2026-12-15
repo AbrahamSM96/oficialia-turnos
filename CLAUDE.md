@@ -255,6 +255,17 @@ Text must keep WCAG AA contrast in both themes (checked by `ThemeTests`).
 - **Scanned PDFs** stay on the existing share `\\192.168.112.230\oficialia` for now.
 - **Server:** Windows Server.
 
+## Releases and updates (decided 2026-12-15)
+
+- Pushes run CI only (`.github/workflows/ci.yml`). A tag `vX.Y.Z` runs `release.yml`: tests,
+  Velopack package of the client, GitHub Release with the notes of `CHANGELOG.md` (Spanish,
+  user-facing, one line per bullet). Process: `docs/releasing.md`.
+- The repo and its releases are public (no data or secrets in them). Clients update from GitHub
+  Releases (`IUpdateService` / `VelopackUpdateService`), install per user in
+  `%LocalAppData%\OficialiaPartes`; user data stays in `%LocalAppData%\Oficialia`.
+- The API is attached to a release only when it changed; IT (the user) updates the server with
+  `deploy/update-api.ps1`. Version for both comes from the tag (`Directory.Build.props`).
+
 ## Open questions (ask the user, do not guess)
 
 - None right now.

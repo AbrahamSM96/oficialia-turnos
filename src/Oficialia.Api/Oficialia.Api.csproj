@@ -26,6 +26,9 @@
     <PackageReference Include="Microsoft.Bcl.Cryptography" Version="10.0.16" />
     <!-- Publishes the API description at /openapi/v1.json (development only). -->
     <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.16" />
+    <!-- Lets the API run as a Windows service on the server (starts with Windows, restarts
+         on failure). Does nothing when started with "dotnet run". -->
+    <PackageReference Include="Microsoft.Extensions.Hosting.WindowsServices" Version="10.0.16" />
   </ItemGroup>
 
   <ItemGroup>

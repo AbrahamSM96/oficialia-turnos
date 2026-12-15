@@ -16,6 +16,38 @@
         <organisms:Sidebar Grid.Column="0" />
 
         <DockPanel Grid.Column="1" Margin="{StaticResource PagePadding}">
+            <!-- Update downloaded: optional restart (otherwise it installs on the next start). -->
+            <Border DockPanel.Dock="Top" Margin="{StaticResource GapMedium}" Padding="16,12"
+                    Background="{DynamicResource SelectedBackground}" BorderBrush="{DynamicResource AccentPrimary}"
+                    BorderThickness="1" CornerRadius="{StaticResource ControlRadius}"
+                    Visibility="{Binding Updates.HasReadyUpdate, Converter={StaticResource BoolToVisibility}, FallbackValue=Collapsed}">
+                <DockPanel>
+                    <Button DockPanel.Dock="Right" Style="{StaticResource Button.Primary}" Margin="16,0,0,0"
+                            VerticalAlignment="Center" Command="{Binding Updates.RestartNowCommand}"
+                            Content="{StaticResource Update.RestartNow}" />
+                    <TextBlock Style="{StaticResource Text.Body}" VerticalAlignment="Center" Text="{Binding Updates.ReadyUpdateText}" />
+                </DockPanel>
+            </Border>
+
+            <!-- First run after an update: what changed (release notes from CHANGELOG.md). -->
+            <Border DockPanel.Dock="Top" Margin="{StaticResource GapMedium}" Padding="20,16"
+                    Background="{DynamicResource PanelBackground}" BorderBrush="{DynamicResource Border}"
+                    BorderThickness="1" CornerRadius="{StaticResource CardRadius}"
+                    Visibility="{Binding Updates.HasWhatsNew, Converter={StaticResource BoolToVisibility}, FallbackValue=Collapsed}">
+                <DockPanel>
+                    <DockPanel DockPanel.Dock="Top" Margin="{StaticResource GapSmall}">
+                        <Button DockPanel.Dock="Right" Style="{StaticResource Button.Secondary}"
+                                Command="{Binding Updates.DismissWhatsNewCommand}" Content="{StaticResource Update.Understood}" />
+                        <TextBlock Style="{StaticResource Text.Subtitle}" Foreground="{DynamicResource TextPrimary}"
+                                   FontWeight="SemiBold" VerticalAlignment="Center" Text="{Binding Updates.WhatsNewTitle}" />
+                    </DockPanel>
+                    <!-- Long notes scroll instead of pushing the page down. -->
+                    <ScrollViewer MaxHeight="180" VerticalScrollBarVisibility="Auto">
+                        <TextBlock Style="{StaticResource Text.Body}" Text="{Binding Updates.WhatsNew}" />
+                    </ScrollViewer>
+                </DockPanel>
+            </Border>
+
             <TextBlock DockPanel.Dock="Top" Style="{StaticResource Text.Title}"
                        Text="{Binding CurrentPage.Title}" Margin="{StaticResource GapLarge}" />
             <!-- Shell-level error (e.g. catalogs could not be loaded). Hidden when empty. -->

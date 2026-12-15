@@ -7,6 +7,7 @@
 //                   OFICIALIA_ADMIN_PASSWORD=<temporary> dotnet run -- create-admin --username admin --full-name "Nombre"
 //                 (password from an environment variable so it is not kept in the shell history)
 
+using System.Reflection;
 using System.Threading.RateLimiting;
 using Dapper;
 using Microsoft.AspNetCore.Authorization;
@@ -23,6 +24,10 @@ using Oficialia.Api.Infrastructure;
 using Oficialia.Shared.Auth;
 
 var builder = WebApplication.CreateBuilder(args);
+
+// On the server the API runs as the Windows service "OficialiaApi" (see deploy/). Outside a
+// service (dotnet run, tests) this line does nothing.
+builder.Host.UseWindowsService(options => options.ServiceName = "OficialiaApi");
 
 // ---------------------------------------------------------------------------
 // 1. Services (Dependency Injection). "Register" = tell ASP.NET Core how to create
@@ -161,8 +166,11 @@ if (app.Environment.IsDevelopment())
     app.MapOpenApi();
 }
 
-// Health check: lets the desktop client (and monitoring) see the API is up.
-app.MapGet("/health", () => Results.Ok(new { status = "ok" })).AllowAnonymous();
+// Health check: lets the desktop client (and monitoring) see the API is up, and tells IT
+// which version is installed after an update (deploy/update-api.ps1 checks it).
+var apiVersion = typeof(Program).Assembly
+    .GetCustomAttribute<AssemblyInformationalVersionAttribute>()?.InformationalVersion ?? "dev";
+app.MapGet("/health", () => Results.Ok(new { status = "ok", version = apiVersion })).AllowAnonymous();
 
 app.MapAuthEndpoints();
 app.MapUserEndpoints();

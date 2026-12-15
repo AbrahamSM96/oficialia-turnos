@@ -41,6 +41,17 @@ public sealed class AuthTests(PostgresFixture db) : ApiTestBase(db)
     }
 
     [Fact]
+    public async Task Health_answers_without_login_and_reports_the_version()
+    {
+        using var client = Factory.CreateClient();
+
+        var health = await client.GetFromJsonAsync<Dictionary<string, string>>("/health");
+
+        Assert.Equal("ok", health!["status"]);
+        Assert.False(string.IsNullOrWhiteSpace(health["version"])); // "0.0.0-dev" locally, "X.Y.Z" in releases
+    }
+
+    [Fact]
     public async Task Requests_without_token_are_rejected()
     {
         using var client = Factory.CreateClient();

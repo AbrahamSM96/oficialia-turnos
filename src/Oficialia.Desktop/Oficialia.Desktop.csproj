@@ -13,6 +13,9 @@
     <AssemblyName>Oficialia</AssemblyName>
     <!-- Icon of Oficialia.exe and of its window (made from assets/logo-gobierno-de-mexico.png). -->
     <ApplicationIcon>app.ico</ApplicationIcon>
+    <!-- Program.Main runs first (Velopack needs that); without this the build would also
+         generate a Main from App.xaml and not know which one to use. -->
+    <StartupObject>Oficialia.Desktop.Program</StartupObject>
   </PropertyGroup>
 
   <ItemGroup>
@@ -23,6 +26,10 @@
   <ItemGroup>
     <!-- Dependency injection container: App.xaml.cs registers services and ViewModels. -->
     <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="10.0.16" />
+    <!-- Automatic updates from the GitHub Releases of this repository (installer, delta
+         downloads, "install on next start"). The vpk tool in .github/workflows/release.yml
+         must use the SAME version. -->
+    <PackageReference Include="Velopack" Version="1.2.161" />
   </ItemGroup>
 
   <ItemGroup>

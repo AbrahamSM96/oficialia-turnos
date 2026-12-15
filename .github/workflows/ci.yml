@@ -1,0 +1,27 @@
+# Builds the whole solution and runs every test on each push to main and each pull request.
+# The release workflow also calls it, so nothing is published unless all tests pass.
+# Linux runner: Docker is available there for the database tests (Testcontainers), and the
+# WPF project still builds thanks to EnableWindowsTargeting.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_call:
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+
+      - name: Build
+        run: dotnet build --configuration Release
+
+      - name: Test
+        run: dotnet test --configuration Release --no-build

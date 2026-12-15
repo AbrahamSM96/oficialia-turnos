@@ -70,3 +70,8 @@ The Desktop project **builds** on any OS, but the WPF client only **runs** on Wi
 
 The legacy `.accdb` holds citizens' names and phone numbers. Keep it in `legacy/` (gitignored).
 Never commit the database, exports, migration reports or real data. Use synthetic data in tests.
+
+## Releases and automatic updates
+
+Pushing code only runs CI. A **tag** `vX.Y.Z` publishes a GitHub Release; installed clients
+update themselves. See `docs/releasing.md` and `CHANGELOG.md`.

@@ -31,6 +31,11 @@ public static class UiText
     public const string DarkMode = "Modo oscuro";
     public const string LightMode = "Modo claro";
 
+    // Automatic updates.
+    public const string VersionLabel = "Versión {0}";
+    public const string UpdateReady = "La versión {0} está lista. Se instalará sola la próxima vez que abras el programa, o ahora si reinicias.";
+    public const string WhatsNewTitle = "Novedades de la versión {0}";
+
     // Dashboard charts.
     public const string OtherUnits = "Otras {0} áreas";
     public const string OtherSectors = "Otros {0} sectores";

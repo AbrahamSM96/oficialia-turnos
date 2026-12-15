@@ -28,6 +28,10 @@
     <!-- Shell -->
     <sys:String x:Key="Shell.Logout">Cerrar sesión</sys:String>
 
+    <!-- Automatic updates -->
+    <sys:String x:Key="Update.RestartNow">Reiniciar ahora</sys:String>
+    <sys:String x:Key="Update.Understood">Entendido</sys:String>
+
     <!-- Dashboard -->
     <sys:String x:Key="Dashboard.Today">Recibidos hoy</sys:String>
     <sys:String x:Key="Dashboard.Month">Este mes</sys:String>

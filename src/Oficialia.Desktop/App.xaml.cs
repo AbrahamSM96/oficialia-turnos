@@ -11,6 +11,7 @@ using Oficialia.Desktop.Core.ViewModels;
 using Oficialia.Desktop.Behaviors;
 using Oficialia.Desktop.Core.ViewModels.Forms;
 using Oficialia.Desktop.Core.ViewModels.Pages;
+using Oficialia.Desktop.Core.Updates;
 using Oficialia.Desktop.Services;
 
 namespace Oficialia.Desktop;
@@ -20,6 +21,9 @@ namespace Oficialia.Desktop;
 public partial class App : Application
 {
     private ServiceProvider? _services;
+
+    // Stops the background update checks when the program closes.
+    private readonly CancellationTokenSource _closing = new();
 
     protected override void OnStartup(StartupEventArgs e)
     {
@@ -49,6 +53,13 @@ public partial class App : Application
         window.Closing += (_, args) => args.Cancel = !main.CanClose();
         main.Start();
         window.Show();
+
+        // Updates: "Novedades" after an update, then silent checks in the background
+        // (now and every few hours; the offices keep the program open all day).
+        var updates = _services.GetRequiredService<UpdatesViewModel>();
+        updates.ShowWhatsNewIfUpdated();
+        _ = updates.RunPeriodicChecksAsync(
+            TimeSpan.FromHours(settings.UpdateCheckIntervalHours), TimeProvider.System, _closing.Token);
     }
 
     // Dependency injection: Singleton = one shared instance; Transient = a new one each
@@ -78,6 +89,10 @@ public partial class App : Application
         services.AddSingleton<VolanteBuilder>();
         services.AddSingleton<IVolanteService, VolanteService>();
         services.AddSingleton<MainViewModel>();
+
+        // Automatic updates from GitHub Releases (Strategy: Velopack behind IUpdateService).
+        services.AddSingleton<IUpdateService, VelopackUpdateService>();
+        services.AddSingleton<UpdatesViewModel>();
 
         // Screens.
         services.AddTransient<LoginViewModel>();
@@ -113,6 +128,7 @@ public partial class App : Application
 
     protected override void OnExit(ExitEventArgs e)
     {
+        _closing.Cancel();
         _services?.Dispose();
         base.OnExit(e);
     }

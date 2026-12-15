@@ -15,4 +15,14 @@
     <!-- Lets the Windows-only Desktop project build on macOS/Linux dev machines. -->
     <EnableWindowsTargeting>true</EnableWindowsTargeting>
   </PropertyGroup>
+
+  <!-- Version of the whole system (API + desktop client). Local builds say 0.0.0-dev; the
+       release workflow replaces it with the number of the git tag (v1.3.0 -> 1.3.0). -->
+  <PropertyGroup>
+    <Version>0.0.0-dev</Version>
+    <!-- Keep the version clean ("1.3.0", not "1.3.0+a1b2c3d") where it is shown to people. -->
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <Company>Secretaría de Bienestar · Hidalgo</Company>
+    <Product>Oficialía de Partes</Product>
+  </PropertyGroup>
 </Project>
