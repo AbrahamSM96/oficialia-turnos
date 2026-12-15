@@ -1,4 +1,4 @@
-<#
+﻿<#
 .SYNOPSIS
     Updates the Oficialía API on the Windows Server from a release zip.
 

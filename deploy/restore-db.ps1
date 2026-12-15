@@ -1,4 +1,4 @@
-<#
+﻿<#
 .SYNOPSIS
     Restores the "oficialia" database from a backup made by backup-db.ps1.
 

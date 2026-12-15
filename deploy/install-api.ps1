@@ -1,4 +1,4 @@
-<#
+﻿<#
 .SYNOPSIS
     First installation of the Oficialía server (PostgreSQL + API) on the office PC 192.168.112.230.
 

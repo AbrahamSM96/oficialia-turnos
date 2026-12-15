@@ -1,4 +1,4 @@
-<#
+﻿<#
 .SYNOPSIS
     Backs up the "oficialia" database. Runs every day at 20:00 (scheduled task created by
     install-api.ps1); can also be run by hand, as Administrator, before risky changes.
