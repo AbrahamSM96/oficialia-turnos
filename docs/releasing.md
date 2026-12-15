@@ -48,9 +48,10 @@ PATCH version with the fix (or the previous code).
 
 ## One-time setup
 
-- Repository variable **`OFICIALIA_API_URL`** (Settings → Secrets and variables → Actions →
-  Variables): production API address, e.g. `http://192.168.112.10:5102/`. The release writes it
-  into the client's `appsettings.json`.
+- **`OFICIALIA_API_URL`** (Settings → Secrets and variables → Actions): production API address,
+  `http://192.168.112.230:5102/`. A Variable is preferred (it is not secret and stays visible);
+  a Secret with the same name also works. The release writes it into the client's
+  `appsettings.json`.
 - Per-PC override (rare, e.g. a test PC): `C:\ProgramData\Oficialia\appsettings.json` with only
   the keys to change, e.g. `{ "ApiBaseUrl": "http://otro-servidor:5102/" }`. Updates never touch it.
 

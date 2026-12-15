@@ -30,7 +30,8 @@ jobs:
       VPK_VERSION: '1.2.161'            # must equal the Velopack package version of the desktop project
       REPO_URL: ${{ github.server_url }}/${{ github.repository }}
       GH_TOKEN: ${{ github.token }}
-      API_URL: ${{ vars.OFICIALIA_API_URL }}
+      # Production API address: repository variable (preferred, it is not secret) or secret.
+      API_URL: ${{ vars.OFICIALIA_API_URL || secrets.OFICIALIA_API_URL }}
 
     steps:
       - uses: actions/checkout@v4
