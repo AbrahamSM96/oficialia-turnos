@@ -62,7 +62,7 @@ jobs:
           prev=$(git describe --tags --abbrev=0 "${GITHUB_REF_NAME}^" 2>/dev/null || true)
           changed() { [ -z "$prev" ] || [ -n "$(git diff --name-only "$prev" "$GITHUB_REF_NAME" -- "$@")" ]; }
 
-          if changed src/Oficialia.Api src/Oficialia.Shared db/migrations global.json; then api=true; else api=false; fi
+          if changed src/Oficialia.Api src/Oficialia.Shared src/Oficialia.Migrator db/migrations deploy global.json; then api=true; else api=false; fi
           if changed db/migrations; then db=true; else db=false; fi
           echo "api=$api" >> "$GITHUB_OUTPUT"
           echo "db=$db" >> "$GITHUB_OUTPUT"
@@ -122,8 +122,11 @@ jobs:
           $v = '${{ steps.meta.outputs.version }}'
           dotnet publish src/Oficialia.Api -c Release -r win-x64 --self-contained -p:DebugType=none -p:Version=$v -o publish/api
           Compress-Archive -Path publish/api/* -DestinationPath "Oficialia-API-$v.zip"
+          # Migrator (Access -> PostgreSQL), used once per year file with migrate-legacy.ps1.
+          dotnet publish src/Oficialia.Migrator -c Release -r win-x64 --self-contained -p:DebugType=none -p:Version=$v -o publish/migrator/migrator
+          Compress-Archive -Path publish/migrator/migrator -DestinationPath "Oficialia-Migrador-$v.zip"
           # Server scripts too: install-api.ps1 (first time), update-api.ps1, backup/restore.
-          gh release upload $env:GITHUB_REF_NAME "Oficialia-API-$v.zip" (Get-ChildItem deploy/*.ps1).FullName
+          gh release upload $env:GITHUB_REF_NAME "Oficialia-API-$v.zip" "Oficialia-Migrador-$v.zip" (Get-ChildItem deploy/*.ps1).FullName
 
       # ---- release page text -----------------------------------------------------------------
       # The app shows only notes.md; the release page adds instructions for IT on top.
