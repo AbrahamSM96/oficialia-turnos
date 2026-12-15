@@ -24,7 +24,7 @@ public sealed class ViewModelTests
             .Register(() => new ChangePasswordViewModel(_api, _session, _messenger))
             .Register(() => new ShellViewModel(_session, _factory, _catalogs, _messenger))
             .Register(() => new DashboardPageViewModel(_api))
-            .Register(() => new DocumentsPageViewModel(_api, _catalogs))
+            .Register(() => new DocumentsPageViewModel(_api, _catalogs, _messenger))
             .Register(() => new CatalogsPageViewModel())
             .Register(() => new UsersPageViewModel());
     }

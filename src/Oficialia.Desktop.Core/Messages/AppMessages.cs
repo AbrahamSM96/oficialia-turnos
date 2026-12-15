@@ -15,3 +15,12 @@ public sealed record LoggedOutMessage;
 
 // The API answered 401 to a logged-in user: the token expired or was revoked.
 public sealed record SessionExpiredMessage;
+
+// Show the document form. DocumentId null = register a new one.
+public sealed record OpenDocumentMessage(long? DocumentId);
+
+// The form was closed: go back to the page that opened it.
+public sealed record DocumentClosedMessage;
+
+// A document was created or changed: lists showing it are out of date.
+public sealed record DocumentSavedMessage;

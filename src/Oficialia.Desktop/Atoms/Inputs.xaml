@@ -14,7 +14,7 @@
                 BorderBrush="{TemplateBinding BorderBrush}"
                 BorderThickness="1"
                 CornerRadius="{StaticResource ControlRadius}">
-            <ScrollViewer x:Name="PART_ContentHost" Focusable="False" VerticalAlignment="Center" />
+            <ScrollViewer x:Name="PART_ContentHost" Focusable="False" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" />
         </Border>
         <ControlTemplate.Triggers>
             <Trigger Property="IsMouseOver" Value="True">
@@ -37,12 +37,53 @@
         <Setter Property="BorderBrush" Value="{StaticResource Border}" />
         <Setter Property="Padding" Value="{StaticResource ControlPadding}" />
         <Setter Property="MinHeight" Value="38" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
         <Setter Property="Template" Value="{StaticResource InputTemplate}" />
     </Style>
 
     <Style TargetType="TextBox" BasedOn="{StaticResource InputBase}">
         <Setter Property="CaretBrush" Value="{StaticResource TextPrimary}" />
         <Setter Property="SelectionBrush" Value="{StaticResource AccentPrimary}" />
+    </Style>
+
+    <!-- Several lines of text: grows while typing, then scrolls. -->
+    <Style x:Key="TextArea" TargetType="TextBox" BasedOn="{StaticResource {x:Type TextBox}}">
+        <Setter Property="TextWrapping" Value="Wrap" />
+        <Setter Property="AcceptsReturn" Value="True" />
+        <Setter Property="VerticalScrollBarVisibility" Value="Auto" />
+        <Setter Property="VerticalContentAlignment" Value="Stretch" />
+        <Setter Property="MinHeight" Value="84" />
+        <Setter Property="MaxHeight" Value="200" />
+    </Style>
+
+    <!-- Box with a check mark (Segoe MDL2 Assets icon) and its text. -->
+    <Style TargetType="CheckBox">
+        <Setter Property="FontFamily" Value="{StaticResource AppFont}" />
+        <Setter Property="FontSize" Value="{StaticResource FontSizeBody}" />
+        <Setter Property="Foreground" Value="{StaticResource TextPrimary}" />
+        <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="CheckBox">
+                    <StackPanel Orientation="Horizontal" Background="Transparent">
+                        <Border x:Name="Box" Width="20" Height="20" CornerRadius="4" BorderThickness="1"
+                                Background="{StaticResource InputBackground}" BorderBrush="{StaticResource TextSecondary}">
+                            <TextBlock x:Name="Mark" Style="{StaticResource Text.Icon}" Text="&#xE73E;" FontSize="12" HorizontalAlignment="Center"
+                                       Foreground="{StaticResource AccentPrimary}" Visibility="Collapsed" />
+                        </Border>
+                        <ContentPresenter Margin="8,0,0,0" VerticalAlignment="Center" />
+                    </StackPanel>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsChecked" Value="True">
+                            <Setter TargetName="Mark" Property="Visibility" Value="Visible" />
+                        </Trigger>
+                        <Trigger Property="IsKeyboardFocused" Value="True">
+                            <Setter TargetName="Box" Property="BorderBrush" Value="{StaticResource AccentPrimary}" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
     </Style>
 
     <Style TargetType="PasswordBox" BasedOn="{StaticResource InputBase}">

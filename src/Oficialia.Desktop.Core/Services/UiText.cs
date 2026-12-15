@@ -33,6 +33,33 @@ public static class UiText
     public const string AllFeminine = "Todas";
     public const string PageRange = "{0:N0}–{1:N0} de {2:N0}";
 
+    // Document form.
+    public const string NewDocument = "Nuevo oficio";
+    public const string EditDocument = "Oficio {0}";
+    public const string NoFolio = "sin folio";
+    public const string NoSelection = "(Sin especificar)";
+    public const string AddUnit = "Agregar área…";
+    public const string OnlyNumbers = "Escribe solo números.";
+    public const string DocumentCreated = "Oficio registrado con el folio {0}.";
+    public const string ChangesSaved = "Cambios guardados.";
+    public const string NeedsReview = "Este oficio necesita revisión.";
+    public const string SaveFirst = "Guarda los cambios antes de cambiar el estado.";
+    public const string ConfirmDiscard = "Hay cambios sin guardar. ¿Quieres salir y perderlos?";
+    public const string ConfirmFinish = "¿Marcar este oficio como concluido?";
+    public const string ConfirmCancel = "¿Cancelar este oficio? Conservará su folio y podrás reabrirlo.";
+    public const string ConfirmReopen = "¿Reabrir este oficio?";
+    public const string ConfirmRemoveFile = "¿Quitar «{0}» de este oficio?";
+    public const string FileScan = "Oficio";
+    public const string FileAcknowledgment = "Acuse firmado";
+    public const string FilePending = "Se subirá al guardar";
+    public const string FileUnreachable = "No disponible en el servidor";
+    public const string FileUnnamed = "Documento.pdf";
+    public const string FileUnreadable = "No se pudo abrir el archivo PDF. Revisa que exista y no esté en uso.";
+
+    // Joins the parts that have text: ("Ana", null, "Ruiz") -> "Ana Ruiz".
+    public static string Join(string separator, params string?[] parts) =>
+        string.Join(separator, parts.Where(p => !string.IsNullOrWhiteSpace(p)));
+
     // Database status code -> what people read.
     public static string StatusName(string status) => status switch
     {

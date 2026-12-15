@@ -8,7 +8,10 @@ using Microsoft.Extensions.DependencyInjection;
 using Oficialia.Desktop.Core.Navigation;
 using Oficialia.Desktop.Core.Services;
 using Oficialia.Desktop.Core.ViewModels;
+using Oficialia.Desktop.Behaviors;
+using Oficialia.Desktop.Core.ViewModels.Forms;
 using Oficialia.Desktop.Core.ViewModels.Pages;
+using Oficialia.Desktop.Services;
 
 namespace Oficialia.Desktop;
 
@@ -29,11 +32,17 @@ public partial class App : Application
         FrameworkElement.LanguageProperty.OverrideMetadata(typeof(FrameworkElement),
             new FrameworkPropertyMetadata(XmlLanguage.GetLanguage("es-MX")));
 
+        ComboBoxWheelGuard.Register();
+        // In the background: it must not delay the first window.
+        _ = Task.Run(PdfService.CleanTemporaryFiles);
+
         var settings = AppSettings.Load(Path.Combine(AppContext.BaseDirectory, "appsettings.json"));
         _services = ConfigureServices(settings).BuildServiceProvider();
 
         var main = _services.GetRequiredService<MainViewModel>();
         var window = new MainWindow { DataContext = main };
+        // Closing the window also asks before losing unsaved changes.
+        window.Closing += (_, args) => args.Cancel = !main.CanClose();
         main.Start();
         window.Show();
     }
@@ -56,6 +65,9 @@ public partial class App : Application
         services.AddSingleton<IApiClient, ApiClient>();
         services.AddSingleton<CatalogCache>();
         services.AddSingleton<IViewModelFactory, ServiceProviderViewModelFactory>();
+        services.AddSingleton(TimeProvider.System);
+        services.AddSingleton<IDialogService, DialogService>();
+        services.AddSingleton<IPdfService, PdfService>();
         services.AddSingleton<MainViewModel>();
 
         // Screens.
@@ -64,6 +76,7 @@ public partial class App : Application
         services.AddTransient<ShellViewModel>();
         services.AddTransient<DashboardPageViewModel>();
         services.AddTransient<DocumentsPageViewModel>();
+        services.AddTransient<DocumentFormViewModel>();
         services.AddTransient<CatalogsPageViewModel>();
         services.AddTransient<UsersPageViewModel>();
 

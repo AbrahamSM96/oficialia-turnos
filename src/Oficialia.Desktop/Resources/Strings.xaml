@@ -55,6 +55,51 @@
     <sys:String x:Key="Common.Previous">Anterior</sys:String>
     <sys:String x:Key="Common.Next">Siguiente</sys:String>
 
+    <!-- Document form -->
+    <sys:String x:Key="Form.New">Nuevo oficio</sys:String>
+    <sys:String x:Key="Form.Back">← Volver a la lista</sys:String>
+    <sys:String x:Key="Form.Save">Guardar</sys:String>
+    <sys:String x:Key="Form.Finish">Concluir</sys:String>
+    <sys:String x:Key="Form.CancelDocument">Cancelar oficio</sys:String>
+    <sys:String x:Key="Form.Reopen">Reabrir</sys:String>
+    <sys:String x:Key="Form.Remove">Quitar</sys:String>
+    <sys:String x:Key="Form.MarkReviewed">Ya lo revisé: quitar este aviso al guardar</sys:String>
+    <sys:String x:Key="Form.Document">Datos del oficio</sys:String>
+    <sys:String x:Key="Form.DocumentDate">Fecha del oficio</sys:String>
+    <sys:String x:Key="Form.ReceivedDate">Fecha de recepción *</sys:String>
+    <sys:String x:Key="Form.Recipient">Destinatario</sys:String>
+    <sys:String x:Key="Form.ReceptionChannel">Vía de recepción</sys:String>
+    <sys:String x:Key="Form.ReceptionType">Tipo de recepción</sys:String>
+    <sys:String x:Key="Form.RequestKind">Petición</sys:String>
+    <sys:String x:Key="Form.Summary">Resumen del asunto *</sys:String>
+    <sys:String x:Key="Form.AdditionalInfo">Información complementaria</sys:String>
+    <sys:String x:Key="Form.Sender">Remitente</sys:String>
+    <sys:String x:Key="Form.SenderSearch">Buscar un remitente ya registrado por nombre, cargo o unidad</sys:String>
+    <sys:String x:Key="Form.SenderNew">Se registrará como remitente nuevo. Escribe al menos su nombre.</sys:String>
+    <sys:String x:Key="Form.SenderKnown">Remitente ya registrado. Si cambias su nombre, cargo, unidad o área, se guardará como uno nuevo.</sys:String>
+    <sys:String x:Key="Form.Paternal">Apellido paterno</sys:String>
+    <sys:String x:Key="Form.Maternal">Apellido materno</sys:String>
+    <sys:String x:Key="Form.FirstName">Nombre(s)</sys:String>
+    <sys:String x:Key="Form.Position">Cargo</sys:String>
+    <sys:String x:Key="Form.Entity">Unidad administrativa que envía</sys:String>
+    <sys:String x:Key="Form.SenderArea">Área que envía</sys:String>
+    <sys:String x:Key="Form.Phone">Teléfono</sys:String>
+    <sys:String x:Key="Form.Classification">Clasificación y ubicación</sys:String>
+    <sys:String x:Key="Form.RequestType">Tipo de solicitud</sys:String>
+    <sys:String x:Key="Form.RequestTypeDetail">Especifique</sys:String>
+    <sys:String x:Key="Form.Region">Región</sys:String>
+    <sys:String x:Key="Form.Locality">Localidad</sys:String>
+    <sys:String x:Key="Form.Assign">Turnar a</sys:String>
+    <sys:String x:Key="Form.Instruction">Instrucción (opcional)</sys:String>
+    <sys:String x:Key="Form.Annexes">Anexos</sys:String>
+    <sys:String x:Key="Form.AnnexPages">Número de fojas</sys:String>
+    <sys:String x:Key="Form.AnnexNote">Descripción de los anexos</sys:String>
+    <sys:String x:Key="Form.Files">Archivos PDF</sys:String>
+    <sys:String x:Key="Form.OpenFile">Abrir</sys:String>
+    <sys:String x:Key="Form.AttachScan">Adjuntar oficio escaneado</sys:String>
+    <sys:String x:Key="Form.AttachAcknowledgment">Adjuntar acuse firmado</sys:String>
+    <sys:String x:Key="Pdf.Filter">Documentos PDF (*.pdf)|*.pdf</sys:String>
+
     <!-- Pages not built yet -->
     <sys:String x:Key="Placeholder.Text">Esta sección estará disponible en la siguiente fase.</sys:String>
 

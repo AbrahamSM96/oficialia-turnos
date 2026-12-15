@@ -38,6 +38,11 @@ public sealed class FakeApi : IApiClient
                 new() { Id = 1, Name = "Normal", IsActive = true },
                 new() { Id = 9, Name = "Vieja", IsActive = false },
             ],
+            [CatalogNames.OrganizationalUnit] =
+            [
+                new() { Id = 1, Name = "Jurídico", IsActive = true },
+                new() { Id = 2, Name = "Administración", IsActive = true },
+            ],
         });
     }
 
@@ -55,6 +60,68 @@ public sealed class FakeApi : IApiClient
         return OnGetDocuments(query);
     }
 
+    // ---- document form ----
+    public Func<long, DocumentDto> OnGetDocument { get; set; } = id =>
+        new DocumentDto { Id = id, Folio = "0001-2026", Status = DocumentStatus.Received, ReceivedAt = DateTimeOffset.UtcNow };
+    public SaveDocumentRequest? LastSaved { get; private set; }
+    public int CreateCalls { get; private set; }
+    public int UpdateCalls { get; private set; }
+    public List<SenderDto> Senders { get; set; } = [];
+    public List<string> Uploads { get; } = [];
+    public ApiException? UploadError { get; set; }
+
+    // async so that an exception in OnGetDocument arrives through the Task, like a real call.
+    public async Task<DocumentDto> GetDocumentAsync(long id, CancellationToken ct = default)
+    {
+        await Task.CompletedTask;
+        return OnGetDocument(id);
+    }
+
+    public Task<DocumentDto> CreateDocumentAsync(SaveDocumentRequest request, CancellationToken ct = default)
+    {
+        CreateCalls++;
+        return Task.FromResult(Saved(131, request));
+    }
+
+    public Task<DocumentDto> UpdateDocumentAsync(long id, SaveDocumentRequest request, CancellationToken ct = default)
+    {
+        UpdateCalls++;
+        return Task.FromResult(Saved(id, request));
+    }
+
+    // What the server would answer after saving: the same data plus folio and ids.
+    private DocumentDto Saved(long id, SaveDocumentRequest r)
+    {
+        LastSaved = r;
+        return new DocumentDto
+        {
+            Id = id, Folio = $"{id:0000}-2026", ReceivedAt = r.ReceivedAt, Summary = r.Summary, PriorityId = r.PriorityId,
+            Status = r.Assignments.Count > 0 ? DocumentStatus.Assigned : DocumentStatus.Received,
+            Sender = new SenderDto { Id = r.Sender.Id ?? 99, FirstName = r.Sender.FirstName, PaternalSurname = r.Sender.PaternalSurname, Position = r.Sender.Position },
+            Assignments = r.Assignments.ConvertAll(a => new AssignmentDto { OrganizationalUnitId = a.OrganizationalUnitId, Instruction = a.Instruction }),
+        };
+    }
+
+    public Task<DocumentDto> ChangeStatusAsync(long id, string status, CancellationToken ct = default) =>
+        Task.FromResult(new DocumentDto { Id = id, Folio = $"{id:0000}-2026", Status = status });
+
+    public Task<List<SenderDto>> SearchSendersAsync(string search, CancellationToken ct = default) => Task.FromResult(Senders);
+
+    public Task<DocumentFileDto> UploadFileAsync(long documentId, string kind, string fileName, Stream content, CancellationToken ct = default)
+    {
+        if (UploadError is not null)
+        {
+            throw UploadError;
+        }
+
+        Uploads.Add(kind);
+        return Task.FromResult(new DocumentFileDto { Id = 50, Kind = kind, OriginalName = fileName, IsReachable = true });
+    }
+
+    public Task DownloadFileAsync(long documentId, long fileId, Stream target, CancellationToken ct = default) => Task.CompletedTask;
+
+    public Task RemoveFileAsync(long documentId, long fileId, CancellationToken ct = default) => Task.CompletedTask;
+
     // One-row page that remembers the requested page and the given total.
     public static PagedResult<DocumentListItemDto> Documents(DocumentQuery q, int total, string folio = "0001-2026") => new()
     {
@@ -71,6 +138,24 @@ public sealed class FakeApi : IApiClient
         ExpiresAt = DateTimeOffset.UtcNow.AddHours(10),
         User = new CurrentUserDto { Id = 1, Username = "ana", FullName = "Ana Prueba", Role = role, MustChangePassword = mustChangePassword },
     };
+}
+
+// Fake message boxes: the test decides the answer.
+public sealed class FakeDialogs : IDialogService
+{
+    public bool Answer { get; set; } = true;
+
+    public bool Confirm(string message) => Answer;
+}
+
+// Fake file picker and PDF viewer.
+public sealed class FakePdfs : IPdfService
+{
+    public string? Picked { get; set; }
+
+    public string? PickPdf() => Picked;
+
+    public Task OpenAsync(string fileName, Func<Stream, Task> write) => write(Stream.Null);
 }
 
 // Fake factory: builds ViewModels with a function per type.

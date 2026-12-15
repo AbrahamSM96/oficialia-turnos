@@ -28,6 +28,7 @@
             <Grid>
                 <DataGrid x:Name="Table" Style="{StaticResource Table}" ItemsSource="{Binding Rows, NotifyOnTargetUpdated=True}"
                           Sorting="OnSorting" TargetUpdated="OnRowsUpdated"
+                          MouseDoubleClick="OnDoubleClick" PreviewKeyDown="OnKeyDown"
                           AutomationProperties.Name="{StaticResource Documents.TableName}">
                     <DataGrid.Columns>
                         <DataGridTextColumn Header="{StaticResource Documents.Folio}" Width="104" MinWidth="104" SortMemberPath="folio"

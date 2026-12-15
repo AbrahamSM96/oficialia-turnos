@@ -61,8 +61,12 @@ public sealed partial class MainViewModel : ObservableObject,
         _ = shell.InitializeAsync();
     }
 
+    // Asked by the window before closing the app.
+    public bool CanClose() => (Current as ShellViewModel)?.CanLeave() ?? true;
+
     private void ShowLogin(string? notice)
     {
+        (Current as ShellViewModel)?.Detach();
         _session.Clear();
         _catalogs.Clear();
         var login = _factory.Create<LoginViewModel>();

@@ -47,6 +47,11 @@
         <Setter Property="Foreground" Value="{StaticResource Warning}" />
     </Style>
 
+    <!-- "Cambios guardados.": same auto-hide behavior. -->
+    <Style x:Key="Text.Success" TargetType="TextBlock" BasedOn="{StaticResource Text.Error}">
+        <Setter Property="Foreground" Value="{StaticResource Success}" />
+    </Style>
+
     <!-- A single icon from the Segoe MDL2 Assets font. -->
     <Style x:Key="Text.Icon" TargetType="TextBlock">
         <Setter Property="FontFamily" Value="{StaticResource IconFont}" />

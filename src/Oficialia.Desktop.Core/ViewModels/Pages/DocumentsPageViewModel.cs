@@ -1,6 +1,8 @@
 using System.Globalization;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using CommunityToolkit.Mvvm.Messaging;
+using Oficialia.Desktop.Core.Messages;
 using Oficialia.Desktop.Core.Services;
 using Oficialia.Shared.Catalogs;
 using Oficialia.Shared.Documents;
@@ -34,9 +36,12 @@ public sealed partial class DocumentsPageViewModel : PageViewModel
 
     private int _page = 1;
 
-    public DocumentsPageViewModel(IApiClient api, CatalogCache catalogs)
+    private readonly IMessenger _messenger;
+
+    public DocumentsPageViewModel(IApiClient api, CatalogCache catalogs, IMessenger messenger)
     {
         _api = api;
+        _messenger = messenger;
 
         Units = Options(catalogs, CatalogNames.OrganizationalUnit, UiText.AllFeminine);
         Sectors = Options(catalogs, CatalogNames.Sector, UiText.AllMasculine);
@@ -123,6 +128,21 @@ public sealed partial class DocumentsPageViewModel : PageViewModel
         : string.Format(Spanish, UiText.PageRange, ((_page - 1) * PageSize) + 1, Math.Min(_page * PageSize, TotalCount), TotalCount);
 
     public override Task LoadAsync() => Reload(1);
+
+    // Same page and filters again, after a document changed.
+    public Task RefreshAsync() => Reload(_page);
+
+    [RelayCommand]
+    private void NewDocument() => _messenger.Send(new OpenDocumentMessage(null));
+
+    [RelayCommand]
+    private void OpenDocument(DocumentRow? row)
+    {
+        if (row is not null)
+        {
+            _messenger.Send(new OpenDocumentMessage(row.Id));
+        }
+    }
 
     // ---- filters: each change goes back to page 1 ----
 

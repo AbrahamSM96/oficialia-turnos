@@ -17,7 +17,7 @@ public sealed class DocumentsPageTests
     private async Task<DocumentsPageViewModel> OpenAsync()
     {
         await _catalogs.LoadAsync();
-        var page = new DocumentsPageViewModel(_api, _catalogs) { SearchDelay = TimeSpan.Zero };
+        var page = new DocumentsPageViewModel(_api, _catalogs, new StrongReferenceMessenger()) { SearchDelay = TimeSpan.Zero };
         await page.LoadAsync();
         return page;
     }
@@ -115,7 +115,7 @@ public sealed class DocumentsPageTests
     public async Task Typing_quickly_searches_only_once()
     {
         await _catalogs.LoadAsync();
-        var page = new DocumentsPageViewModel(_api, _catalogs) { SearchDelay = TimeSpan.FromMilliseconds(50) };
+        var page = new DocumentsPageViewModel(_api, _catalogs, new StrongReferenceMessenger()) { SearchDelay = TimeSpan.FromMilliseconds(50) };
 
         page.SearchText = "a";
         page.SearchText = "ag";

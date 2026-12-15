@@ -1,0 +1,27 @@
+<!--
+  Molecule: a titled card that groups fields of a form.
+  Usage: <HeaderedContentControl Style="{StaticResource FormSection}" Header="Remitente"> ...fields... </HeaderedContentControl>
+-->
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <Style x:Key="FormSection" TargetType="HeaderedContentControl">
+        <Setter Property="Focusable" Value="False" />
+        <Setter Property="Margin" Value="{StaticResource GapMedium}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="HeaderedContentControl">
+                    <Border Background="{StaticResource PanelBackground}" BorderBrush="{StaticResource Border}" BorderThickness="1"
+                            CornerRadius="{StaticResource CardRadius}" Padding="24,20,24,4">
+                        <StackPanel>
+                            <TextBlock Style="{StaticResource Text.Subtitle}" Foreground="{StaticResource TextPrimary}"
+                                       FontWeight="SemiBold" Text="{TemplateBinding Header}" Margin="{StaticResource GapMedium}" />
+                            <ContentPresenter />
+                        </StackPanel>
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+</ResourceDictionary>

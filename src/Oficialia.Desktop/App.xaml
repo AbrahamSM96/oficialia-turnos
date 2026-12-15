@@ -25,6 +25,7 @@
                 <ResourceDictionary Source="Atoms/Tables.xaml" />
                 <!-- Molecules -->
                 <ResourceDictionary Source="Molecules/FormField.xaml" />
+                <ResourceDictionary Source="Molecules/FormSection.xaml" />
                 <ResourceDictionary Source="Molecules/NavItem.xaml" />
                 <ResourceDictionary Source="Molecules/SearchBox.xaml" />
                 <ResourceDictionary Source="Molecules/StatusBadge.xaml" />

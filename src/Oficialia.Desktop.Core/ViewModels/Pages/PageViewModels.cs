@@ -11,6 +11,10 @@ public abstract class PageViewModel : ViewModelBase
 
     // Called every time the page is opened from the sidebar.
     public virtual Task LoadAsync() => Task.CompletedTask;
+
+    // Asked before opening another page or closing the app. false = stay here
+    // (e.g. the person does not want to lose unsaved changes).
+    public virtual bool CanLeave() => true;
 }
 
 // Inicio: KPI cards. Charts per area/sector/month arrive in phase 5.

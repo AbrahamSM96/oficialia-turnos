@@ -4,6 +4,7 @@
     <HeaderedContentControl Style="{StaticResource FormField}" Header="Usuario">
         <TextBox Text="{Binding Username}" />
     </HeaderedContentControl>
+  Optional: Tag = error text, shown below the input while it is not empty.
 -->
 <ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
@@ -19,10 +20,17 @@
                                    Text="{TemplateBinding Header}"
                                    Margin="{StaticResource GapSmall}" />
                         <ContentPresenter />
+                        <TextBlock Style="{StaticResource Text.Error}" FontSize="{StaticResource FontSizeCaption}" Margin="0,4,0,0"
+                                   Text="{Binding Tag, RelativeSource={RelativeSource TemplatedParent}}" />
                     </StackPanel>
                 </ControlTemplate>
             </Setter.Value>
         </Setter>
+    </Style>
+
+    <!-- The same field inside a grid of columns (space at both sides). -->
+    <Style x:Key="FormCell" TargetType="HeaderedContentControl" BasedOn="{StaticResource FormField}">
+        <Setter Property="Margin" Value="8,0,8,16" />
     </Style>
 
 </ResourceDictionary>

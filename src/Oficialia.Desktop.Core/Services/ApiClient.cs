@@ -21,6 +21,14 @@ public interface IApiClient
     Task<Dictionary<string, List<CatalogItemDto>>> GetCatalogsAsync(CancellationToken ct = default);
     Task<DashboardDto> GetDashboardAsync(int? year, CancellationToken ct = default);
     Task<PagedResult<DocumentListItemDto>> GetDocumentsAsync(DocumentQuery query, CancellationToken ct = default);
+    Task<DocumentDto> GetDocumentAsync(long id, CancellationToken ct = default);
+    Task<DocumentDto> CreateDocumentAsync(SaveDocumentRequest request, CancellationToken ct = default);
+    Task<DocumentDto> UpdateDocumentAsync(long id, SaveDocumentRequest request, CancellationToken ct = default);
+    Task<DocumentDto> ChangeStatusAsync(long id, string status, CancellationToken ct = default);
+    Task<List<SenderDto>> SearchSendersAsync(string search, CancellationToken ct = default);
+    Task<DocumentFileDto> UploadFileAsync(long documentId, string kind, string fileName, Stream content, CancellationToken ct = default);
+    Task DownloadFileAsync(long documentId, long fileId, Stream target, CancellationToken ct = default);
+    Task RemoveFileAsync(long documentId, long fileId, CancellationToken ct = default);
 }
 
 // Talks to the API over HTTP/JSON. Singleton: one HttpClient for the whole app (creating
@@ -44,6 +52,41 @@ public sealed class ApiClient(HttpClient http, SessionContext session, IMessenge
 
     public Task<PagedResult<DocumentListItemDto>> GetDocumentsAsync(DocumentQuery query, CancellationToken ct = default) =>
         SendAsync<PagedResult<DocumentListItemDto>>(HttpMethod.Get, "api/documents" + ToQueryString(query), null, ct);
+
+    public Task<DocumentDto> GetDocumentAsync(long id, CancellationToken ct = default) =>
+        SendAsync<DocumentDto>(HttpMethod.Get, $"api/documents/{id}", null, ct);
+
+    public Task<DocumentDto> CreateDocumentAsync(SaveDocumentRequest request, CancellationToken ct = default) =>
+        SendAsync<DocumentDto>(HttpMethod.Post, "api/documents", request, ct);
+
+    public Task<DocumentDto> UpdateDocumentAsync(long id, SaveDocumentRequest request, CancellationToken ct = default) =>
+        SendAsync<DocumentDto>(HttpMethod.Put, $"api/documents/{id}", request, ct);
+
+    public Task<DocumentDto> ChangeStatusAsync(long id, string status, CancellationToken ct = default) =>
+        SendAsync<DocumentDto>(HttpMethod.Post, $"api/documents/{id}/status", new ChangeStatusRequest { Status = status }, ct);
+
+    public Task<List<SenderDto>> SearchSendersAsync(string search, CancellationToken ct = default) =>
+        SendAsync<List<SenderDto>>(HttpMethod.Get, $"api/senders?search={Uri.EscapeDataString(search)}", null, ct);
+
+    // Files travel as "multipart/form-data", the format browsers use for uploads.
+    public Task<DocumentFileDto> UploadFileAsync(long documentId, string kind, string fileName, Stream content, CancellationToken ct = default)
+    {
+        var file = new StreamContent(content);
+        file.Headers.ContentType = new MediaTypeHeaderValue("application/pdf");
+        var form = new MultipartFormDataContent { { new StringContent(kind), "kind" }, { file, "file", fileName } };
+        return SendAsync<DocumentFileDto>(HttpMethod.Post, $"api/documents/{documentId}/files", form, ct);
+    }
+
+    public async Task DownloadFileAsync(long documentId, long fileId, Stream target, CancellationToken ct = default)
+    {
+        using var response = await SendAsync(HttpMethod.Get, $"api/documents/{documentId}/files/{fileId}", null, ct);
+        await response.Content.CopyToAsync(target, ct);
+    }
+
+    public async Task RemoveFileAsync(long documentId, long fileId, CancellationToken ct = default)
+    {
+        using var response = await SendAsync(HttpMethod.Delete, $"api/documents/{documentId}/files/{fileId}", null, ct);
+    }
 
     // "?search=agua%20potable&page=2": only filters that have a value. Names match the
     // properties of DocumentQuery, which the API fills from the URL.
@@ -81,9 +124,17 @@ public sealed class ApiClient(HttpClient http, SessionContext session, IMessenge
         return parts.Count == 0 ? "" : "?" + string.Join("&", parts);
     }
 
+    // Sends and reads the JSON answer.
+    private async Task<T> SendAsync<T>(HttpMethod method, string path, object? body, CancellationToken ct)
+    {
+        using var response = await SendAsync(method, path, body, ct);
+        return (await response.Content.ReadFromJsonAsync<T>(Json, ct))!;
+    }
+
     // One place for every request: adds the token, sends, and turns any failure into
     // an ApiException with a Spanish message the screen can show as is.
-    private async Task<T> SendAsync<T>(HttpMethod method, string path, object? body, CancellationToken ct)
+    // Returns only successful responses; the caller disposes them.
+    private async Task<HttpResponseMessage> SendAsync(HttpMethod method, string path, object? body, CancellationToken ct)
     {
         using var request = new HttpRequestMessage(method, path);
         if (session.Token is not null)
@@ -93,7 +144,7 @@ public sealed class ApiClient(HttpClient http, SessionContext session, IMessenge
 
         if (body is not null)
         {
-            request.Content = JsonContent.Create(body, body.GetType(), options: Json);
+            request.Content = body as HttpContent ?? JsonContent.Create(body, body.GetType(), options: Json);
         }
 
         HttpResponseMessage response;
@@ -107,13 +158,13 @@ public sealed class ApiClient(HttpClient http, SessionContext session, IMessenge
             throw new ApiException(0, UiText.ServerUnreachable);
         }
 
+        if (response.IsSuccessStatusCode)
+        {
+            return response;
+        }
+
         using (response)
         {
-            if (response.IsSuccessStatusCode)
-            {
-                return (await response.Content.ReadFromJsonAsync<T>(Json, ct))!;
-            }
-
             // A logged-in user getting 401 means the token is no longer valid.
             if (response.StatusCode == HttpStatusCode.Unauthorized && session.IsLoggedIn)
             {

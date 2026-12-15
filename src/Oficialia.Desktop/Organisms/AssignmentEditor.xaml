@@ -1,0 +1,35 @@
+<!--
+  Organism: areas the document is assigned ("turnado") to, each with an optional
+  instruction. Choosing an area adds it. DataContext = DocumentFormViewModel.
+-->
+<UserControl x:Class="Oficialia.Desktop.Organisms.AssignmentEditor"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Name="Root">
+    <HeaderedContentControl Style="{StaticResource FormSection}" Header="{StaticResource Form.Assign}">
+        <StackPanel Margin="{StaticResource GapMedium}">
+            <ItemsControl ItemsSource="{Binding Assignments}" Focusable="False">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Grid Margin="0,0,0,8">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="2*" />
+                                <ColumnDefinition Width="3*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Style="{StaticResource Text.Body}" Text="{Binding Name}" VerticalAlignment="Center" Margin="0,0,16,0" />
+                            <TextBox Grid.Column="1" Style="{StaticResource HintBox}" Tag="{StaticResource Form.Instruction}"
+                                     AutomationProperties.Name="{StaticResource Form.Instruction}"
+                                     Text="{Binding Instruction, UpdateSourceTrigger=PropertyChanged}" />
+                            <Button Grid.Column="2" Style="{StaticResource Button.Ghost}" Margin="8,0,0,0" Content="{StaticResource Form.Remove}"
+                                    Command="{Binding DataContext.RemoveAssignmentCommand, ElementName=Root}" CommandParameter="{Binding}" />
+                        </Grid>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+            <ComboBox ItemsSource="{Binding AvailableUnits}" SelectedItem="{Binding UnitToAdd}" DisplayMemberPath="Name"
+                      AutomationProperties.Name="{StaticResource Form.Assign}" HorizontalAlignment="Left" Width="360" />
+            <TextBlock Style="{StaticResource Text.Error}" Text="{Binding Errors[Assignments]}" Margin="0,4,0,0" />
+        </StackPanel>
+    </HeaderedContentControl>
+</UserControl>

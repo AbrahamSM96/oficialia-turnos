@@ -1,0 +1,139 @@
+<!--
+  Page: register or edit an oficio. DataContext = DocumentFormViewModel.
+  [ action bar + messages (always visible) ]
+  [ sections (scroll)                      ]
+  Everything is disabled while loading or saving (IsReady).
+-->
+<UserControl x:Class="Oficialia.Desktop.Pages.DocumentFormPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:organisms="clr-namespace:Oficialia.Desktop.Organisms"
+             PreviewKeyDown="OnPreviewKeyDown" DataContextChanged="OnDocumentChanged">
+    <DockPanel>
+        <!-- Actions -->
+        <DockPanel DockPanel.Dock="Top" Margin="{StaticResource GapMedium}">
+            <Button DockPanel.Dock="Left" Style="{StaticResource Button.Ghost}" Margin="-13,0,0,0"
+                    Command="{Binding CloseCommand}" Content="{StaticResource Form.Back}" />
+            <Button x:Name="SaveButton" DockPanel.Dock="Right" Style="{StaticResource Button.Primary}" Margin="8,0,0,0" IsEnabled="{Binding IsReady}"
+                    Command="{Binding SaveCommand}" Content="{StaticResource Form.Save}" />
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" IsEnabled="{Binding IsReady}">
+                <Button Style="{StaticResource Button.Ghost}" Command="{Binding FinishCommand}" Content="{StaticResource Form.Finish}"
+                        Visibility="{Binding CanFinish, Converter={StaticResource BoolToVisibility}}" />
+                <Button Style="{StaticResource Button.Ghost}" Command="{Binding CancelDocumentCommand}" Content="{StaticResource Form.CancelDocument}"
+                        Visibility="{Binding CanFinish, Converter={StaticResource BoolToVisibility}}" />
+                <Button Style="{StaticResource Button.Ghost}" Command="{Binding ReopenCommand}" Content="{StaticResource Form.Reopen}"
+                        Visibility="{Binding CanReopen, Converter={StaticResource BoolToVisibility}}" />
+                <Button Style="{StaticResource Button.Secondary}" Margin="8,0,0,0" Command="{Binding NewCommand}" Content="{StaticResource Form.New}"
+                        Visibility="{Binding IsSaved, Converter={StaticResource BoolToVisibility}}" />
+            </StackPanel>
+        </DockPanel>
+
+        <!-- Messages -->
+        <TextBlock DockPanel.Dock="Top" Style="{StaticResource Text.Error}" Text="{Binding ErrorMessage}" Margin="{StaticResource GapMedium}" />
+        <TextBlock DockPanel.Dock="Top" Style="{StaticResource Text.Success}" Text="{Binding SuccessMessage}" Margin="{StaticResource GapMedium}" />
+        <TextBlock DockPanel.Dock="Top" Style="{StaticResource Text.Caption}" Text="{StaticResource Common.Loading}" Margin="{StaticResource GapMedium}"
+                   Visibility="{Binding IsBusy, Converter={StaticResource BoolToVisibility}}" />
+
+        <!-- Right margin: room between the cards and the scroll bar. -->
+        <ScrollViewer x:Name="Scroller" VerticalScrollBarVisibility="Auto" Focusable="False" Margin="0,0,-16,0" IsEnabled="{Binding IsReady}">
+            <StackPanel Margin="0,0,16,0">
+
+                <!-- Migrated document with problems -->
+                <StackPanel Margin="{StaticResource GapMedium}">
+                    <StackPanel.Style>
+                        <Style TargetType="StackPanel">
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding ReviewNote}" Value="{x:Null}">
+                                    <Setter Property="Visibility" Value="Collapsed" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </StackPanel.Style>
+                    <TextBlock Style="{StaticResource Text.Info}" Text="{Binding ReviewNote}" Margin="0,0,0,8" />
+                    <CheckBox IsChecked="{Binding MarkReviewed}" Content="{StaticResource Form.MarkReviewed}" />
+                </StackPanel>
+
+                <HeaderedContentControl Style="{StaticResource FormSection}" Header="{StaticResource Form.Document}">
+                    <StackPanel>
+                        <UniformGrid Columns="3" Margin="-8,0">
+                            <HeaderedContentControl Style="{StaticResource FormCell}" Header="{StaticResource Documents.Number}" Tag="{Binding Errors[DocumentNumber]}">
+                                <TextBox Text="{Binding DocumentNumber, UpdateSourceTrigger=PropertyChanged}" MaxLength="200" />
+                            </HeaderedContentControl>
+                            <HeaderedContentControl Style="{StaticResource FormCell}" Header="{StaticResource Form.DocumentDate}">
+                                <DatePicker SelectedDate="{Binding DocumentDate}" />
+                            </HeaderedContentControl>
+                            <HeaderedContentControl Style="{StaticResource FormCell}" Header="{StaticResource Form.ReceivedDate}" Tag="{Binding Errors[ReceivedAt]}">
+                                <DatePicker SelectedDate="{Binding ReceivedDate}" />
+                            </HeaderedContentControl>
+                            <HeaderedContentControl Style="{StaticResource FormCell}" Header="{StaticResource Documents.Priority}">
+                                <ComboBox ItemsSource="{Binding Priority.Options}" SelectedItem="{Binding Priority.Selected}" DisplayMemberPath="Name" />
+                            </HeaderedContentControl>
+                            <HeaderedContentControl Style="{StaticResource FormCell}" Header="{StaticResource Form.Recipient}">
+                                <ComboBox ItemsSource="{Binding Recipient.Options}" SelectedItem="{Binding Recipient.Selected}" DisplayMemberPath="Name" />
+                            </HeaderedContentControl>
+                            <!-- Optional catalogs: hidden until an admin fills them. -->
+                            <HeaderedContentControl Style="{StaticResource FormCell}" Header="{StaticResource Form.ReceptionChannel}"
+                                                    Visibility="{Binding ReceptionChannel.HasOptions, Converter={StaticResource BoolToVisibility}}">
+                                <ComboBox ItemsSource="{Binding ReceptionChannel.Options}" SelectedItem="{Binding ReceptionChannel.Selected}" DisplayMemberPath="Name" />
+                            </HeaderedContentControl>
+                            <HeaderedContentControl Style="{StaticResource FormCell}" Header="{StaticResource Form.ReceptionType}"
+                                                    Visibility="{Binding ReceptionType.HasOptions, Converter={StaticResource BoolToVisibility}}">
+                                <ComboBox ItemsSource="{Binding ReceptionType.Options}" SelectedItem="{Binding ReceptionType.Selected}" DisplayMemberPath="Name" />
+                            </HeaderedContentControl>
+                            <HeaderedContentControl Style="{StaticResource FormCell}" Header="{StaticResource Form.RequestKind}"
+                                                    Visibility="{Binding RequestKind.HasOptions, Converter={StaticResource BoolToVisibility}}">
+                                <ComboBox ItemsSource="{Binding RequestKind.Options}" SelectedItem="{Binding RequestKind.Selected}" DisplayMemberPath="Name" />
+                            </HeaderedContentControl>
+                        </UniformGrid>
+                        <HeaderedContentControl Style="{StaticResource FormField}" Header="{StaticResource Form.Summary}" Tag="{Binding Errors[Summary]}">
+                            <TextBox Style="{StaticResource TextArea}" Text="{Binding Summary, UpdateSourceTrigger=PropertyChanged}" MaxLength="4000" />
+                        </HeaderedContentControl>
+                        <HeaderedContentControl Style="{StaticResource FormField}" Header="{StaticResource Form.AdditionalInfo}">
+                            <TextBox Style="{StaticResource TextArea}" MinHeight="60" Text="{Binding AdditionalInfo, UpdateSourceTrigger=PropertyChanged}" MaxLength="4000" />
+                        </HeaderedContentControl>
+                    </StackPanel>
+                </HeaderedContentControl>
+
+                <organisms:SenderEditor />
+
+                <HeaderedContentControl Style="{StaticResource FormSection}" Header="{StaticResource Form.Classification}">
+                    <UniformGrid Columns="3" Margin="-8,0">
+                        <HeaderedContentControl Style="{StaticResource FormCell}" Header="{StaticResource Documents.Sector}">
+                            <ComboBox ItemsSource="{Binding Sector.Options}" SelectedItem="{Binding Sector.Selected}" DisplayMemberPath="Name" />
+                        </HeaderedContentControl>
+                        <HeaderedContentControl Style="{StaticResource FormCell}" Header="{StaticResource Form.RequestType}">
+                            <ComboBox ItemsSource="{Binding RequestType.Options}" SelectedItem="{Binding RequestType.Selected}" DisplayMemberPath="Name" />
+                        </HeaderedContentControl>
+                        <HeaderedContentControl Style="{StaticResource FormCell}" Header="{StaticResource Form.RequestTypeDetail}" Tag="{Binding Errors[RequestTypeDetail]}">
+                            <TextBox Text="{Binding RequestTypeDetail, UpdateSourceTrigger=PropertyChanged}" MaxLength="200" />
+                        </HeaderedContentControl>
+                        <HeaderedContentControl Style="{StaticResource FormCell}" Header="{StaticResource Form.Region}">
+                            <ComboBox ItemsSource="{Binding Region.Options}" SelectedItem="{Binding Region.Selected}" DisplayMemberPath="Name" />
+                        </HeaderedContentControl>
+                        <HeaderedContentControl Style="{StaticResource FormCell}" Header="{StaticResource Documents.Municipality}">
+                            <ComboBox ItemsSource="{Binding Municipality.Options}" SelectedItem="{Binding Municipality.Selected}" DisplayMemberPath="Name" />
+                        </HeaderedContentControl>
+                        <HeaderedContentControl Style="{StaticResource FormCell}" Header="{StaticResource Form.Locality}" Tag="{Binding Errors[Locality]}">
+                            <TextBox Text="{Binding Locality, UpdateSourceTrigger=PropertyChanged}" MaxLength="200" />
+                        </HeaderedContentControl>
+                    </UniformGrid>
+                </HeaderedContentControl>
+
+                <organisms:AssignmentEditor />
+
+                <HeaderedContentControl Style="{StaticResource FormSection}" Header="{StaticResource Form.Annexes}">
+                    <UniformGrid Columns="3" Margin="-8,0">
+                        <HeaderedContentControl Style="{StaticResource FormCell}" Header="{StaticResource Form.AnnexPages}" Tag="{Binding Errors[AnnexPages]}">
+                            <TextBox Text="{Binding AnnexPages, UpdateSourceTrigger=PropertyChanged}" MaxLength="6" />
+                        </HeaderedContentControl>
+                        <HeaderedContentControl Style="{StaticResource FormCell}" Header="{StaticResource Form.AnnexNote}" Tag="{Binding Errors[AnnexNote]}">
+                            <TextBox Text="{Binding AnnexNote, UpdateSourceTrigger=PropertyChanged}" MaxLength="200" />
+                        </HeaderedContentControl>
+                    </UniformGrid>
+                </HeaderedContentControl>
+
+                <organisms:FileList />
+            </StackPanel>
+        </ScrollViewer>
+    </DockPanel>
+</UserControl>

@@ -8,6 +8,7 @@
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                     xmlns:vm="clr-namespace:Oficialia.Desktop.Core.ViewModels;assembly=Oficialia.Desktop.Core"
                     xmlns:pagesVm="clr-namespace:Oficialia.Desktop.Core.ViewModels.Pages;assembly=Oficialia.Desktop.Core"
+                    xmlns:formsVm="clr-namespace:Oficialia.Desktop.Core.ViewModels.Forms;assembly=Oficialia.Desktop.Core"
                     xmlns:pages="clr-namespace:Oficialia.Desktop.Pages"
                     xmlns:templates="clr-namespace:Oficialia.Desktop.Templates">
 
@@ -29,6 +30,10 @@
 
     <DataTemplate DataType="{x:Type pagesVm:DocumentsPageViewModel}">
         <pages:DocumentsPage />
+    </DataTemplate>
+
+    <DataTemplate DataType="{x:Type formsVm:DocumentFormViewModel}">
+        <pages:DocumentFormPage />
     </DataTemplate>
 
     <!-- Same placeholder for the pages not built yet. -->

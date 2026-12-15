@@ -1,0 +1,39 @@
+<!--
+  Organism: PDFs of the document (the scanned oficio and the signed receipt, "acuse").
+  New ones are uploaded when the form is saved. DataContext = DocumentFormViewModel.
+-->
+<UserControl x:Class="Oficialia.Desktop.Organisms.FileList"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Name="Root">
+    <HeaderedContentControl Style="{StaticResource FormSection}" Header="{StaticResource Form.Files}">
+        <StackPanel Margin="{StaticResource GapMedium}">
+            <ItemsControl ItemsSource="{Binding Files}" Focusable="False">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <DockPanel Margin="0,0,0,8">
+                            <Button DockPanel.Dock="Right" Style="{StaticResource Button.Ghost}" Content="{StaticResource Form.Remove}"
+                                    Command="{Binding DataContext.RemoveFileCommand, ElementName=Root}" CommandParameter="{Binding}" />
+                            <Button DockPanel.Dock="Right" Style="{StaticResource Button.Ghost}" Content="{StaticResource Form.OpenFile}"
+                                    IsEnabled="{Binding IsReachable}"
+                                    Command="{Binding DataContext.OpenFileCommand, ElementName=Root}" CommandParameter="{Binding}" />
+                            <TextBlock Style="{StaticResource Text.Icon}" Text="&#xEA90;" Foreground="{StaticResource AccentPrimary}" Margin="0,0,12,0" />
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock Style="{StaticResource Text.Body}" Text="{Binding Name}" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis" />
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Style="{StaticResource Text.Caption}" Text="{Binding KindText}" Margin="0,0,12,0" />
+                                    <TextBlock Style="{StaticResource Text.Caption}" Foreground="{StaticResource Warning}" Text="{Binding Note}" />
+                                </StackPanel>
+                            </StackPanel>
+                        </DockPanel>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+            <StackPanel Orientation="Horizontal">
+                <Button Style="{StaticResource Button.Secondary}" Command="{Binding AttachScanCommand}" Content="{StaticResource Form.AttachScan}" />
+                <Button Style="{StaticResource Button.Secondary}" Margin="12,0,0,0" Command="{Binding AttachAcknowledgmentCommand}"
+                        Content="{StaticResource Form.AttachAcknowledgment}" />
+            </StackPanel>
+        </StackPanel>
+    </HeaderedContentControl>
+</UserControl>
