@@ -12,7 +12,8 @@
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
                 <!-- Tokens -->
-                <ResourceDictionary Source="Themes/Colors.xaml" />
+                <!-- Colors must stay first: ThemeService replaces this one with Dark.xaml. -->
+                <ResourceDictionary Source="Themes/Light.xaml" />
                 <ResourceDictionary Source="Themes/Typography.xaml" />
                 <ResourceDictionary Source="Themes/Spacing.xaml" />
                 <ResourceDictionary Source="Resources/Strings.xaml" />

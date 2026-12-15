@@ -5,22 +5,25 @@
 <UserControl x:Class="Oficialia.Desktop.Organisms.Sidebar"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
-    <Border Background="{StaticResource SidebarBackground}" BorderBrush="{StaticResource Border}" BorderThickness="0,0,1,0">
+    <Border Background="{DynamicResource SidebarBackground}" BorderBrush="{DynamicResource SidebarBorder}" BorderThickness="0,0,1,0">
         <DockPanel>
             <!-- App name -->
             <StackPanel DockPanel.Dock="Top" Margin="24,28,24,24">
-                <TextBlock Style="{StaticResource Text.Subtitle}" Foreground="{StaticResource TextPrimary}"
+                <TextBlock Style="{StaticResource Text.Subtitle}" Foreground="{DynamicResource SidebarText}"
                            FontWeight="SemiBold" Text="{StaticResource App.Title}" />
-                <TextBlock Style="{StaticResource Text.Caption}" Text="{StaticResource App.Subtitle}" />
+                <TextBlock Style="{StaticResource Text.Caption}" Foreground="{DynamicResource SidebarTextSecondary}" Text="{StaticResource App.Subtitle}" />
             </StackPanel>
 
             <!-- Logged-in user + logout, pinned to the bottom -->
-            <Border DockPanel.Dock="Bottom" BorderBrush="{StaticResource Border}" BorderThickness="0,1,0,0" Padding="24,16">
+            <Border DockPanel.Dock="Bottom" BorderBrush="{DynamicResource SidebarBorder}" BorderThickness="0,1,0,0" Padding="24,16">
                 <StackPanel>
-                    <TextBlock Style="{StaticResource Text.Body}" Text="{Binding Session.User.FullName}" />
-                    <TextBlock Style="{StaticResource Text.Caption}" Text="{Binding Session.RoleDisplayName}" Margin="{StaticResource GapMedium}" />
+                    <TextBlock Style="{StaticResource Text.Body}" Foreground="{DynamicResource SidebarText}" Text="{Binding Session.User.FullName}" />
+                    <TextBlock Style="{StaticResource Text.Caption}" Foreground="{DynamicResource SidebarTextSecondary}"
+                               Text="{Binding Session.RoleDisplayName}" Margin="0,0,0,12" />
                     <!-- -13 = the button's padding + border: its text lines up with the name above. -->
-                    <Button Style="{StaticResource Button.Ghost}" HorizontalAlignment="Left" Margin="-13,0,0,0"
+                    <Button Style="{StaticResource Button.Sidebar}" HorizontalAlignment="Left" Margin="-13,0,0,0"
+                            Command="{Binding ToggleThemeCommand}" Content="{Binding ThemeText}" />
+                    <Button Style="{StaticResource Button.Sidebar}" HorizontalAlignment="Left" Margin="-13,0,0,0"
                             Command="{Binding LogoutCommand}" Content="{StaticResource Shell.Logout}" />
                 </StackPanel>
             </Border>

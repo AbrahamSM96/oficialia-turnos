@@ -22,7 +22,7 @@ public sealed class ViewModelTests
         _factory
             .Register(() => new LoginViewModel(_api, _session, _messenger))
             .Register(() => new ChangePasswordViewModel(_api, _session, _messenger))
-            .Register(() => new ShellViewModel(_session, _factory, _catalogs, _messenger))
+            .Register(() => new ShellViewModel(_session, _factory, _catalogs, _messenger, new FakeTheme()))
             .Register(() => new DashboardPageViewModel(_api))
             .Register(() => new DocumentsPageViewModel(_api, _catalogs, _messenger))
             .Register(() => new CatalogsPageViewModel())
@@ -121,7 +121,7 @@ public sealed class ViewModelTests
     {
         _session.Start(FakeApi.Login(Roles.Capturista));
 
-        var shell = new ShellViewModel(_session, _factory, _catalogs, _messenger);
+        var shell = new ShellViewModel(_session, _factory, _catalogs, _messenger, new FakeTheme());
 
         Assert.Equal([UiText.NavDashboard, UiText.NavDocuments], shell.NavItems.Select(n => n.Title));
     }
@@ -130,7 +130,7 @@ public sealed class ViewModelTests
     public async Task Admin_sees_all_menus_and_first_page_opens_after_loading_catalogs()
     {
         _session.Start(FakeApi.Login(Roles.Admin));
-        var shell = new ShellViewModel(_session, _factory, _catalogs, _messenger);
+        var shell = new ShellViewModel(_session, _factory, _catalogs, _messenger, new FakeTheme());
 
         await shell.InitializeAsync();
 
@@ -143,7 +143,7 @@ public sealed class ViewModelTests
     public void Clicking_a_menu_item_opens_its_page()
     {
         _session.Start(FakeApi.Login(Roles.Admin));
-        var shell = new ShellViewModel(_session, _factory, _catalogs, _messenger);
+        var shell = new ShellViewModel(_session, _factory, _catalogs, _messenger, new FakeTheme());
 
         shell.SelectedNavItem = shell.NavItems.Single(n => n.Title == UiText.NavUsers);
 

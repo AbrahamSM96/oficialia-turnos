@@ -28,6 +28,9 @@ public static class UiText
     public const string RoleAdmin = "Administrador";
     public const string RoleCapturista = "Capturista";
 
+    public const string DarkMode = "Modo oscuro";
+    public const string LightMode = "Modo claro";
+
     // Document list. "Todos"/"Todas" agrees with the filter's noun (sector / área).
     public const string AllMasculine = "Todos";
     public const string AllFeminine = "Todas";

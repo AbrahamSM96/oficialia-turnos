@@ -148,7 +148,7 @@ exists. Prefer the .NET-idiomatic form: DI lifetimes instead of static singleton
 Organize `Oficialia.Desktop` views by atomic level. A level may only use levels below it.
 
 ```
-Themes/       Tokens: Colors.xaml, Typography.xaml, Spacing.xaml (design-system values)
+Themes/       Tokens: Light.xaml, Dark.xaml, Typography.xaml, Spacing.xaml (design-system values)
 Atoms/        Styles + ControlTemplates: Button, TextBox, ComboBox, Badge, Icon, Label
 Molecules/    Small UserControls: FormField (label+input+error), SearchBox, KpiCard, NavItem
 Organisms/    Sections: Sidebar, DocumentGrid, FilterPanel, AssignmentEditor, ChartPanel
@@ -159,28 +159,53 @@ ViewModels/   One per page/organism that has state (MVVM)
 
 ## UI design system
 
-Dark dashboard style (sidebar on the left, cards with gradients, charts on dark panels).
-Define these as resources in `Themes/Colors.xaml`; never hardcode hex values in views.
+Institutional gob.mx look (user decision 2026-12-15, replaces the earlier violet dashboard
+style): guinda sidebar and main buttons, flat cards, gold accents. Light theme by default, plus
+a dark theme the user switches from the sidebar (saved per Windows user by `ThemeService`).
 
-| Token | Hex | Use |
+Colors live in `Themes/Light.xaml` and `Themes/Dark.xaml` with the same keys; never hardcode
+hex values in views, and reference colors with `DynamicResource` (not `StaticResource`) so
+they follow a theme change. Source colors from gob.mx: guinda `#611232` / `#9B2247` /
+`#4E0E28` / `#3A0B1E` / `#270714`, green `#1E5B4F`, gold `#E6D194`, black `#161A1D`,
+gray `#F3F3F3` / `#DEE2E6`. The rest are derived for contrast.
+
+| Token | Light | Dark |
 |---|---|---|
-| `WindowBackground` | `#180B3B` | Main window / content background |
-| `SidebarBackground` | `#1E0D48` | Left navigation |
-| `PanelBackground` | `#1E0D46` | Cards, tables, chart panels |
-| `NavSelectedBackground` | `#260D62` | Selected sidebar item |
-| `AccentPrimary` | `#DA73D8` | Selected nav icon/text, focus, links |
-| `TextPrimary` | `#F2F0FA` | Main text |
-| `TextSecondary` | `#9A93C4` | Labels, captions |
-| `Border` | `#2E1C66` | Subtle separators |
-| `GradientViolet` | `#6D5AF1` → `#6C8EF3` | KPI card 1 |
-| `GradientCyan` | `#61A9F0` → `#48D2E7` | KPI card 2 |
-| `GradientPink` | `#FA5495` → `#FA779D` | KPI card 3 |
-| `GradientMagenta` | `#E277CC` → `#EF84B5` | Highlight card |
-| `ChartSeries` | `#44D8E5`, `#F2367D`, `#FBB040`, `#7B4CF5` | Chart series order |
-| `Success` / `Warning` / `Danger` | `#3DDC97` / `#FBB040` / `#F2367D` | Status badges |
+| `WindowBackground` | `#F3F3F3` | `#161A1D` |
+| `PanelBackground` | `#FFFFFF` | `#1F2428` |
+| `InputBackground` | `#FFFFFF` | `#161A1D` |
+| `HoverBackground` | `#F6EEF1` | `#2A3035` |
+| `SelectedBackground` | `#EEDFE5` | `#43232F` |
+| `Border` | `#DEE2E6` | `#343B41` |
+| `InputBorder` | `#858585` | `#737B82` |
+| `ScrollBarThumb` | `#BDBDBD` | `#4A5259` |
+| `TextPrimary` | `#161A1D` | `#F3F3F3` |
+| `TextSecondary` | `#5C5C5C` | `#B4B8BC` |
+| `AccentPrimary` | `#9B2247` | `#E6D194` |
+| `ActionBackground` | `#611232` | `#9B2247` |
+| `ActionText` | `#FFFFFF` | `#FFFFFF` |
+| `SidebarBackground` | `#611232` | `#270714` |
+| `SidebarHover` | `#74234A` | `#3A0B1E` |
+| `SidebarSelected` | `#4E0E28` | `#4E0E28` |
+| `SidebarBorder` | `#7F3555` | `#4E0E28` |
+| `SidebarText` | `#FFFFFF` | `#FFFFFF` |
+| `SidebarTextSecondary` | `#E8D5DC` | `#D9C3CB` |
+| `SidebarAccent` | `#E6D194` | `#E6D194` |
+| `Success` | `#1E5B4F` | `#6FCFB5` |
+| `Warning` | `#8A5A00` | `#F2B84B` |
+| `Info` | `#1F5FA8` | `#8FB8E8` |
+| `DangerText` | `#C1121F` | `#FF9A9A` |
+| `Kpi1Background` | `#611232` | `#611232` |
+| `Kpi1Text` | `#FFFFFF` | `#FFFFFF` |
+| `Kpi2Background` | `#1E5B4F` | `#1E5B4F` |
+| `Kpi2Text` | `#FFFFFF` | `#FFFFFF` |
+| `Kpi3Background` | `#E6D194` | `#E6D194` |
+| `Kpi3Text` | `#161A1D` | `#161A1D` |
+| `Kpi4Background` | `#9B2247` | `#9B2247` |
+| `Kpi4Text` | `#FFFFFF` | `#FFFFFF` |
 
 Font: Segoe UI (built into Windows). Rounded corners 10–12 px on cards.
-Text on dark backgrounds must keep WCAG AA contrast.
+Text must keep WCAG AA contrast in both themes (checked by `ThemeTests`).
 
 ## Screens (MVP)
 

@@ -1,14 +1,13 @@
 <!--
-  Molecule: dashboard number card (gradient background, caption + big number).
-  Usage: <molecules:KpiCard Title="Recibidos hoy" Value="{Binding ...}" CardBackground="{StaticResource GradientViolet}" />
-  Depth comes from the gradient, not from a shadow effect (cheaper on old PCs).
+  Molecule: dashboard number card (solid background, caption + big number).
+  Usage: <molecules:KpiCard Title="Recibidos hoy" Value="{Binding ...}" Foreground="{DynamicResource Kpi1Text}" CardBackground="{DynamicResource Kpi1Background}" />
+  Foreground = color of both texts; it must contrast with CardBackground. No shadow effect
+  (expensive on old PCs).
 -->
 <UserControl x:Class="Oficialia.Desktop.Molecules.KpiCard"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             x:Name="Self"
-             Foreground="{StaticResource TextPrimary}">
-    <!-- Foreground is light by default; bright cards override it with TextOnBright. -->
+             x:Name="Self">
     <Border Background="{Binding CardBackground, ElementName=Self}"
             CornerRadius="{StaticResource CardRadius}"
             Padding="20,16"

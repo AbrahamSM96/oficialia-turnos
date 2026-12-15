@@ -14,16 +14,16 @@
         <UniformGrid Columns="4" Margin="-8,0">
             <molecules:KpiCard Margin="8,0" Title="{StaticResource Dashboard.Today}"
                                Value="{Binding Dashboard.ReceivedToday, StringFormat=N0, FallbackValue='–'}"
-                               CardBackground="{StaticResource GradientViolet}" />
+                               Foreground="{DynamicResource Kpi1Text}" CardBackground="{DynamicResource Kpi1Background}" />
             <molecules:KpiCard Margin="8,0" Title="{StaticResource Dashboard.Month}"
                                Value="{Binding Dashboard.ReceivedThisMonth, StringFormat=N0, FallbackValue='–'}"
-                               Foreground="{StaticResource TextOnBright}" CardBackground="{StaticResource GradientCyan}" />
+                               Foreground="{DynamicResource Kpi2Text}" CardBackground="{DynamicResource Kpi2Background}" />
             <molecules:KpiCard Margin="8,0" Title="{StaticResource Dashboard.Year}"
                                Value="{Binding Dashboard.ReceivedThisYear, StringFormat=N0, FallbackValue='–'}"
-                               Foreground="{StaticResource TextOnBright}" CardBackground="{StaticResource GradientPink}" />
+                               Foreground="{DynamicResource Kpi3Text}" CardBackground="{DynamicResource Kpi3Background}" />
             <molecules:KpiCard Margin="8,0" Title="{StaticResource Dashboard.Pending}"
                                Value="{Binding Dashboard.PendingAssignment, StringFormat=N0, FallbackValue='–'}"
-                               Foreground="{StaticResource TextOnBright}" CardBackground="{StaticResource GradientMagenta}" />
+                               Foreground="{DynamicResource Kpi4Text}" CardBackground="{DynamicResource Kpi4Background}" />
         </UniformGrid>
     </StackPanel>
 </UserControl>

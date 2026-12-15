@@ -1,5 +1,5 @@
 <!--
-  Atoms: thin dark scroll bars. Implicit styles (no x:Key): every scrollable area uses them.
+  Atoms: thin scroll bars. Implicit styles (no x:Key): every scrollable area uses them.
   "PART_Track" is the name WPF looks for to move the thumb.
 -->
 <ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
@@ -9,10 +9,10 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="Thumb">
-                    <Border x:Name="Bar" Background="{StaticResource HoverBackground}" CornerRadius="4" Margin="2" />
+                    <Border x:Name="Bar" Background="{DynamicResource ScrollBarThumb}" CornerRadius="4" Margin="2" />
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True">
-                            <Setter TargetName="Bar" Property="Background" Value="{StaticResource TextSecondary}" />
+                            <Setter TargetName="Bar" Property="Background" Value="{DynamicResource TextSecondary}" />
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>

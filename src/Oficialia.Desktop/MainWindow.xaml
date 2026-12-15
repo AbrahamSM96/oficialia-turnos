@@ -9,7 +9,7 @@
         Title="{StaticResource App.Title}"
         Width="1280" Height="800" MinWidth="1024" MinHeight="640"
         WindowStartupLocation="CenterScreen"
-        Background="{StaticResource WindowBackground}"
+        Background="{DynamicResource WindowBackground}"
         FontFamily="{StaticResource AppFont}"
         UseLayoutRounding="True"
         TextOptions.TextFormattingMode="Display">

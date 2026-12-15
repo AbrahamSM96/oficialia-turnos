@@ -11,10 +11,10 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="ContentControl">
-                    <Grid Background="{StaticResource WindowBackground}">
+                    <Grid Background="{DynamicResource WindowBackground}">
                         <Border Width="400" HorizontalAlignment="Center" VerticalAlignment="Center"
-                                Background="{StaticResource PanelBackground}"
-                                BorderBrush="{StaticResource Border}" BorderThickness="1"
+                                Background="{DynamicResource PanelBackground}"
+                                BorderBrush="{DynamicResource Border}" BorderThickness="1"
                                 CornerRadius="{StaticResource CardRadius}"
                                 Padding="{StaticResource CardPadding}">
                             <ContentPresenter />

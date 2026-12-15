@@ -148,6 +148,14 @@ public sealed class FakeDialogs : IDialogService
     public bool Confirm(string message) => Answer;
 }
 
+// Fake theme: only remembers the choice.
+public sealed class FakeTheme : IThemeService
+{
+    public bool IsDark { get; private set; }
+
+    public void SetDark(bool dark) => IsDark = dark;
+}
+
 // Fake file picker and PDF viewer.
 public sealed class FakePdfs : IPdfService
 {

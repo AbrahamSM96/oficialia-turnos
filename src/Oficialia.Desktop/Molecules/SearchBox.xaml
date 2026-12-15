@@ -20,10 +20,10 @@
                                 <ColumnDefinition Width="*" />
                             </Grid.ColumnDefinitions>
                             <TextBlock Style="{StaticResource Text.Icon}" Text="&#xE721;" FontSize="14"
-                                       HorizontalAlignment="Center" Foreground="{StaticResource TextSecondary}" />
+                                       HorizontalAlignment="Center" Foreground="{DynamicResource TextSecondary}" />
                             <TextBlock x:Name="Hint" Grid.Column="1" Margin="2,0,12,0" VerticalAlignment="Center"
                                        TextTrimming="CharacterEllipsis" IsHitTestVisible="False" Visibility="Collapsed"
-                                       Foreground="{StaticResource TextSecondary}"
+                                       Foreground="{DynamicResource TextSecondary}"
                                        Text="{Binding Tag, RelativeSource={RelativeSource TemplatedParent}}" />
                             <ScrollViewer x:Name="PART_ContentHost" Grid.Column="1" Margin="0,0,12,0"
                                           Focusable="False" VerticalAlignment="Center" />
@@ -34,10 +34,10 @@
                             <Setter TargetName="Hint" Property="Visibility" Value="Visible" />
                         </Trigger>
                         <Trigger Property="IsMouseOver" Value="True">
-                            <Setter TargetName="Root" Property="BorderBrush" Value="{StaticResource TextSecondary}" />
+                            <Setter TargetName="Root" Property="BorderBrush" Value="{DynamicResource TextSecondary}" />
                         </Trigger>
                         <Trigger Property="IsKeyboardFocusWithin" Value="True">
-                            <Setter TargetName="Root" Property="BorderBrush" Value="{StaticResource AccentPrimary}" />
+                            <Setter TargetName="Root" Property="BorderBrush" Value="{DynamicResource AccentPrimary}" />
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
@@ -57,7 +57,7 @@
                         <Grid Margin="10,0">
                             <TextBlock x:Name="Hint" Margin="2,0,0,0" VerticalAlignment="Center"
                                        TextTrimming="CharacterEllipsis" IsHitTestVisible="False" Visibility="Collapsed"
-                                       Foreground="{StaticResource TextSecondary}"
+                                       Foreground="{DynamicResource TextSecondary}"
                                        Text="{Binding Tag, RelativeSource={RelativeSource TemplatedParent}}" />
                             <ScrollViewer x:Name="PART_ContentHost" Focusable="False" VerticalAlignment="Center" />
                         </Grid>
@@ -67,10 +67,10 @@
                             <Setter TargetName="Hint" Property="Visibility" Value="Visible" />
                         </Trigger>
                         <Trigger Property="IsMouseOver" Value="True">
-                            <Setter TargetName="Root" Property="BorderBrush" Value="{StaticResource TextSecondary}" />
+                            <Setter TargetName="Root" Property="BorderBrush" Value="{DynamicResource TextSecondary}" />
                         </Trigger>
                         <Trigger Property="IsKeyboardFocusWithin" Value="True">
-                            <Setter TargetName="Root" Property="BorderBrush" Value="{StaticResource AccentPrimary}" />
+                            <Setter TargetName="Root" Property="BorderBrush" Value="{DynamicResource AccentPrimary}" />
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>

@@ -18,3 +18,11 @@ public interface IPdfService
     // Opens the content with the PC's default PDF viewer. write = fills the stream it gets.
     Task OpenAsync(string fileName, Func<Stream, Task> write);
 }
+
+public interface IThemeService
+{
+    bool IsDark { get; }
+
+    // Changes every color right away and remembers the choice for the next start.
+    void SetDark(bool dark);
+}

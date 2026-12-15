@@ -251,7 +251,7 @@ public sealed class DocumentFormTests
             .Register(() => new DashboardPageViewModel(_api))
             .Register(() => new DocumentsPageViewModel(_api, _catalogs, _messenger))
             .Register(NewForm);
-        var shell = new ShellViewModel(session, factory, _catalogs, _messenger);
+        var shell = new ShellViewModel(session, factory, _catalogs, _messenger, new FakeTheme());
         shell.SelectedNavItem = shell.NavItems[1];
         return (shell, (DocumentsPageViewModel)shell.CurrentPage!);
     }

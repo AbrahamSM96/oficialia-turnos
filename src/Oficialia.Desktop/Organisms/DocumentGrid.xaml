@@ -6,11 +6,11 @@
 <UserControl x:Class="Oficialia.Desktop.Organisms.DocumentGrid"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
-    <Border Background="{StaticResource PanelBackground}" BorderBrush="{StaticResource Border}" BorderThickness="1"
+    <Border Background="{DynamicResource PanelBackground}" BorderBrush="{DynamicResource Border}" BorderThickness="1"
             CornerRadius="{StaticResource CardRadius}">
         <DockPanel>
             <!-- Paging bar -->
-            <Border DockPanel.Dock="Bottom" BorderBrush="{StaticResource Border}" BorderThickness="0,1,0,0" Padding="12,6">
+            <Border DockPanel.Dock="Bottom" BorderBrush="{DynamicResource Border}" BorderThickness="0,1,0,0" Padding="12,6">
                 <DockPanel>
                     <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
                         <Button Style="{StaticResource Button.Ghost}" Command="{Binding PreviousPageCommand}"

@@ -11,10 +11,10 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="HeaderedContentControl">
-                    <Border Background="{StaticResource PanelBackground}" BorderBrush="{StaticResource Border}" BorderThickness="1"
+                    <Border Background="{DynamicResource PanelBackground}" BorderBrush="{DynamicResource Border}" BorderThickness="1"
                             CornerRadius="{StaticResource CardRadius}" Padding="24,20,24,4">
                         <StackPanel>
-                            <TextBlock Style="{StaticResource Text.Subtitle}" Foreground="{StaticResource TextPrimary}"
+                            <TextBlock Style="{StaticResource Text.Subtitle}" Foreground="{DynamicResource TextPrimary}"
                                        FontWeight="SemiBold" Text="{TemplateBinding Header}" Margin="{StaticResource GapMedium}" />
                             <ContentPresenter />
                         </StackPanel>

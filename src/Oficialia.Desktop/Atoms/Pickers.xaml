@@ -11,7 +11,7 @@
 
     <!-- One option of the open list. -->
     <Style x:Key="ComboOption" TargetType="ComboBoxItem">
-        <Setter Property="Foreground" Value="{StaticResource TextPrimary}" />
+        <Setter Property="Foreground" Value="{DynamicResource TextPrimary}" />
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="ComboBoxItem">
@@ -20,11 +20,11 @@
                     </Border>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsSelected" Value="True">
-                            <Setter Property="Foreground" Value="{StaticResource AccentPrimary}" />
+                            <Setter Property="Foreground" Value="{DynamicResource AccentPrimary}" />
                         </Trigger>
                         <!-- Highlighted = under the mouse or chosen with the arrow keys. -->
                         <Trigger Property="IsHighlighted" Value="True">
-                            <Setter TargetName="Root" Property="Background" Value="{StaticResource HoverBackground}" />
+                            <Setter TargetName="Root" Property="Background" Value="{DynamicResource HoverBackground}" />
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
@@ -36,7 +36,7 @@
     <ControlTemplate x:Key="ComboToggle" TargetType="ToggleButton">
         <Border Background="Transparent">
             <TextBlock Style="{StaticResource Text.Icon}" Text="&#xE70D;" FontSize="10"
-                       Foreground="{StaticResource TextSecondary}"
+                       Foreground="{DynamicResource TextSecondary}"
                        HorizontalAlignment="Right" Margin="0,0,12,0" />
         </Border>
     </ControlTemplate>
@@ -44,9 +44,9 @@
     <Style TargetType="ComboBox">
         <Setter Property="FontFamily" Value="{StaticResource AppFont}" />
         <Setter Property="FontSize" Value="{StaticResource FontSizeBody}" />
-        <Setter Property="Foreground" Value="{StaticResource TextPrimary}" />
-        <Setter Property="Background" Value="{StaticResource InputBackground}" />
-        <Setter Property="BorderBrush" Value="{StaticResource Border}" />
+        <Setter Property="Foreground" Value="{DynamicResource TextPrimary}" />
+        <Setter Property="Background" Value="{DynamicResource InputBackground}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource InputBorder}" />
         <Setter Property="MinHeight" Value="38" />
         <Setter Property="MaxDropDownHeight" Value="320" />
         <Setter Property="ItemContainerStyle" Value="{StaticResource ComboOption}" />
@@ -75,7 +75,7 @@
                                           ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}" />
                         <Popup x:Name="PART_Popup" Placement="Bottom" AllowsTransparency="True" Focusable="False"
                                IsOpen="{TemplateBinding IsDropDownOpen}">
-                            <Border Background="{StaticResource PanelBackground}" BorderBrush="{StaticResource HoverBackground}"
+                            <Border Background="{DynamicResource PanelBackground}" BorderBrush="{DynamicResource InputBorder}"
                                     BorderThickness="1" CornerRadius="{StaticResource ControlRadius}" Padding="4" Margin="0,4,0,0"
                                     MinWidth="{TemplateBinding ActualWidth}" MaxWidth="420"
                                     MaxHeight="{TemplateBinding MaxDropDownHeight}">
@@ -87,10 +87,10 @@
                     </Grid>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True">
-                            <Setter TargetName="Root" Property="BorderBrush" Value="{StaticResource TextSecondary}" />
+                            <Setter TargetName="Root" Property="BorderBrush" Value="{DynamicResource TextSecondary}" />
                         </Trigger>
                         <Trigger Property="IsKeyboardFocusWithin" Value="True">
-                            <Setter TargetName="Root" Property="BorderBrush" Value="{StaticResource AccentPrimary}" />
+                            <Setter TargetName="Root" Property="BorderBrush" Value="{DynamicResource AccentPrimary}" />
                         </Trigger>
                         <Trigger Property="IsEnabled" Value="False">
                             <Setter Property="Opacity" Value="0.5" />
@@ -105,9 +105,9 @@
 
     <!-- Text part: the date can be typed (dd/MM/yyyy) or picked from the calendar. -->
     <Style x:Key="DateText" TargetType="DatePickerTextBox">
-        <Setter Property="Foreground" Value="{StaticResource TextPrimary}" />
-        <Setter Property="CaretBrush" Value="{StaticResource TextPrimary}" />
-        <Setter Property="SelectionBrush" Value="{StaticResource AccentPrimary}" />
+        <Setter Property="Foreground" Value="{DynamicResource TextPrimary}" />
+        <Setter Property="CaretBrush" Value="{DynamicResource TextPrimary}" />
+        <Setter Property="SelectionBrush" Value="{DynamicResource AccentPrimary}" />
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="DatePickerTextBox">
@@ -122,16 +122,16 @@
     <ControlTemplate x:Key="DateButton" TargetType="Button">
         <Border Background="Transparent" Padding="8,0,12,0">
             <TextBlock Style="{StaticResource Text.Icon}" Text="&#xE787;" FontSize="14"
-                       Foreground="{StaticResource TextSecondary}" />
+                       Foreground="{DynamicResource TextSecondary}" />
         </Border>
     </ControlTemplate>
 
     <Style TargetType="DatePicker">
         <Setter Property="FontFamily" Value="{StaticResource AppFont}" />
         <Setter Property="FontSize" Value="{StaticResource FontSizeBody}" />
-        <Setter Property="Foreground" Value="{StaticResource TextPrimary}" />
-        <Setter Property="Background" Value="{StaticResource InputBackground}" />
-        <Setter Property="BorderBrush" Value="{StaticResource Border}" />
+        <Setter Property="Foreground" Value="{DynamicResource TextPrimary}" />
+        <Setter Property="Background" Value="{DynamicResource InputBackground}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource InputBorder}" />
         <Setter Property="MinHeight" Value="38" />
         <Setter Property="SelectedDateFormat" Value="Short" />
         <Setter Property="Template">
@@ -154,10 +154,10 @@
                     </Border>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True">
-                            <Setter TargetName="Root" Property="BorderBrush" Value="{StaticResource TextSecondary}" />
+                            <Setter TargetName="Root" Property="BorderBrush" Value="{DynamicResource TextSecondary}" />
                         </Trigger>
                         <Trigger Property="IsKeyboardFocusWithin" Value="True">
-                            <Setter TargetName="Root" Property="BorderBrush" Value="{StaticResource AccentPrimary}" />
+                            <Setter TargetName="Root" Property="BorderBrush" Value="{DynamicResource AccentPrimary}" />
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>

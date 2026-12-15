@@ -1,0 +1,63 @@
+<!--
+  Design tokens: colors of the light theme, based on the gob.mx palette (guinda #611232 and
+  #9B2247, green #1E5B4F, gold #E6D194, black #161A1D, gray #F3F3F3).
+  Light.xaml and Dark.xaml define the SAME keys; ThemeService swaps one file for the other
+  while the app runs. Views never write hex values, and use DynamicResource for colors:
+    Background="{DynamicResource PanelBackground}"
+  (StaticResource reads the value once, so it would keep the old color after a swap).
+
+  po:Freeze="True" freezes each brush: WPF then skips change tracking for it, which saves
+  CPU and memory on the old office PCs.
+  ThemeTests checks that both files match and that text keeps the WCAG AA contrast.
+-->
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:po="http://schemas.microsoft.com/winfx/2006/xaml/presentation/options"
+                    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+                    mc:Ignorable="po">
+
+    <!-- Surfaces -->
+    <SolidColorBrush x:Key="WindowBackground" Color="#F3F3F3" po:Freeze="True" />
+    <SolidColorBrush x:Key="PanelBackground" Color="#FFFFFF" po:Freeze="True" />
+    <SolidColorBrush x:Key="InputBackground" Color="#FFFFFF" po:Freeze="True" />
+    <SolidColorBrush x:Key="HoverBackground" Color="#F6EEF1" po:Freeze="True" />
+    <SolidColorBrush x:Key="SelectedBackground" Color="#EEDFE5" po:Freeze="True" />
+    <SolidColorBrush x:Key="Border" Color="#DEE2E6" po:Freeze="True" />
+    <SolidColorBrush x:Key="InputBorder" Color="#858585" po:Freeze="True" />
+    <SolidColorBrush x:Key="ScrollBarThumb" Color="#BDBDBD" po:Freeze="True" />
+
+    <!-- Text and accent (selection, focus, links) -->
+    <SolidColorBrush x:Key="TextPrimary" Color="#161A1D" po:Freeze="True" />
+    <SolidColorBrush x:Key="TextSecondary" Color="#5C5C5C" po:Freeze="True" />
+    <SolidColorBrush x:Key="AccentPrimary" Color="#9B2247" po:Freeze="True" />
+
+    <!-- Main button -->
+    <SolidColorBrush x:Key="ActionBackground" Color="#611232" po:Freeze="True" />
+    <SolidColorBrush x:Key="ActionText" Color="#FFFFFF" po:Freeze="True" />
+
+    <!-- Sidebar: guinda in both themes, so it has its own text colors -->
+    <SolidColorBrush x:Key="SidebarBackground" Color="#611232" po:Freeze="True" />
+    <SolidColorBrush x:Key="SidebarHover" Color="#74234A" po:Freeze="True" />
+    <SolidColorBrush x:Key="SidebarSelected" Color="#4E0E28" po:Freeze="True" />
+    <SolidColorBrush x:Key="SidebarBorder" Color="#7F3555" po:Freeze="True" />
+    <SolidColorBrush x:Key="SidebarText" Color="#FFFFFF" po:Freeze="True" />
+    <SolidColorBrush x:Key="SidebarTextSecondary" Color="#E8D5DC" po:Freeze="True" />
+    <SolidColorBrush x:Key="SidebarAccent" Color="#E6D194" po:Freeze="True" />
+
+    <!-- Status. All of them can be used for text -->
+    <SolidColorBrush x:Key="Success" Color="#1E5B4F" po:Freeze="True" />
+    <SolidColorBrush x:Key="Warning" Color="#8A5A00" po:Freeze="True" />
+    <SolidColorBrush x:Key="Info" Color="#1F5FA8" po:Freeze="True" />
+    <SolidColorBrush x:Key="DangerText" Color="#C1121F" po:Freeze="True" />
+
+    <!-- Dashboard number cards: background + its text -->
+    <SolidColorBrush x:Key="Kpi1Background" Color="#611232" po:Freeze="True" />
+    <SolidColorBrush x:Key="Kpi1Text" Color="#FFFFFF" po:Freeze="True" />
+    <SolidColorBrush x:Key="Kpi2Background" Color="#1E5B4F" po:Freeze="True" />
+    <SolidColorBrush x:Key="Kpi2Text" Color="#FFFFFF" po:Freeze="True" />
+    <SolidColorBrush x:Key="Kpi3Background" Color="#E6D194" po:Freeze="True" />
+    <SolidColorBrush x:Key="Kpi3Text" Color="#161A1D" po:Freeze="True" />
+    <SolidColorBrush x:Key="Kpi4Background" Color="#9B2247" po:Freeze="True" />
+    <SolidColorBrush x:Key="Kpi4Text" Color="#FFFFFF" po:Freeze="True" />
+
+</ResourceDictionary>

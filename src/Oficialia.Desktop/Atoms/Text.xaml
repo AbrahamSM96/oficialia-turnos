@@ -5,18 +5,18 @@
     <Style x:Key="Text.Body" TargetType="TextBlock">
         <Setter Property="FontFamily" Value="{StaticResource AppFont}" />
         <Setter Property="FontSize" Value="{StaticResource FontSizeBody}" />
-        <Setter Property="Foreground" Value="{StaticResource TextPrimary}" />
+        <Setter Property="Foreground" Value="{DynamicResource TextPrimary}" />
         <Setter Property="TextWrapping" Value="Wrap" />
     </Style>
 
     <Style x:Key="Text.Caption" TargetType="TextBlock" BasedOn="{StaticResource Text.Body}">
         <Setter Property="FontSize" Value="{StaticResource FontSizeCaption}" />
-        <Setter Property="Foreground" Value="{StaticResource TextSecondary}" />
+        <Setter Property="Foreground" Value="{DynamicResource TextSecondary}" />
     </Style>
 
     <Style x:Key="Text.Subtitle" TargetType="TextBlock" BasedOn="{StaticResource Text.Body}">
         <Setter Property="FontSize" Value="{StaticResource FontSizeSubtitle}" />
-        <Setter Property="Foreground" Value="{StaticResource TextSecondary}" />
+        <Setter Property="Foreground" Value="{DynamicResource TextSecondary}" />
     </Style>
 
     <Style x:Key="Text.Title" TargetType="TextBlock" BasedOn="{StaticResource Text.Body}">
@@ -31,7 +31,7 @@
 
     <!-- Error message: hidden automatically while its text is empty. -->
     <Style x:Key="Text.Error" TargetType="TextBlock" BasedOn="{StaticResource Text.Body}">
-        <Setter Property="Foreground" Value="{StaticResource DangerText}" />
+        <Setter Property="Foreground" Value="{DynamicResource DangerText}" />
         <Style.Triggers>
             <Trigger Property="Text" Value="">
                 <Setter Property="Visibility" Value="Collapsed" />
@@ -44,12 +44,12 @@
 
     <!-- Neutral notice (e.g. "Tu sesión expiró"): same auto-hide behavior. -->
     <Style x:Key="Text.Info" TargetType="TextBlock" BasedOn="{StaticResource Text.Error}">
-        <Setter Property="Foreground" Value="{StaticResource Warning}" />
+        <Setter Property="Foreground" Value="{DynamicResource Warning}" />
     </Style>
 
     <!-- "Cambios guardados.": same auto-hide behavior. -->
     <Style x:Key="Text.Success" TargetType="TextBlock" BasedOn="{StaticResource Text.Error}">
-        <Setter Property="Foreground" Value="{StaticResource Success}" />
+        <Setter Property="Foreground" Value="{DynamicResource Success}" />
     </Style>
 
     <!-- A single icon from the Segoe MDL2 Assets font. -->

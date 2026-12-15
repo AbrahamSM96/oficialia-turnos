@@ -11,8 +11,8 @@
         <Setter Property="FontFamily" Value="{StaticResource AppFont}" />
         <Setter Property="FontSize" Value="{StaticResource FontSizeBody}" />
         <Setter Property="FontWeight" Value="SemiBold" />
-        <Setter Property="Foreground" Value="{StaticResource TextPrimary}" />
-        <Setter Property="Background" Value="{StaticResource GradientViolet}" />
+        <Setter Property="Foreground" Value="{DynamicResource ActionText}" />
+        <Setter Property="Background" Value="{DynamicResource ActionBackground}" />
         <Setter Property="Padding" Value="20,10" />
         <Setter Property="Cursor" Value="Hand" />
         <Setter Property="FocusVisualStyle" Value="{x:Null}" />
@@ -39,7 +39,7 @@
                         </Trigger>
                         <!-- Keyboard focus (Tab key) must be visible. -->
                         <Trigger Property="IsKeyboardFocused" Value="True">
-                            <Setter TargetName="FocusRing" Property="BorderBrush" Value="{StaticResource AccentPrimary}" />
+                            <Setter TargetName="FocusRing" Property="BorderBrush" Value="{DynamicResource AccentPrimary}" />
                         </Trigger>
                         <Trigger Property="IsEnabled" Value="False">
                             <Setter TargetName="Root" Property="Opacity" Value="0.45" />
@@ -53,7 +53,7 @@
     <!-- Secondary action: no background ("Salir", "Cancelar"). -->
     <Style x:Key="Button.Ghost" TargetType="Button" BasedOn="{StaticResource Button.Primary}">
         <Setter Property="Background" Value="Transparent" />
-        <Setter Property="Foreground" Value="{StaticResource TextSecondary}" />
+        <Setter Property="Foreground" Value="{DynamicResource TextSecondary}" />
         <Setter Property="FontWeight" Value="Normal" />
         <Setter Property="Padding" Value="12,8" />
         <Setter Property="Template">
@@ -69,11 +69,11 @@
                     </Border>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True">
-                            <Setter TargetName="Root" Property="Background" Value="{StaticResource HoverBackground}" />
-                            <Setter Property="Foreground" Value="{StaticResource TextPrimary}" />
+                            <Setter TargetName="Root" Property="Background" Value="{DynamicResource HoverBackground}" />
+                            <Setter Property="Foreground" Value="{DynamicResource TextPrimary}" />
                         </Trigger>
                         <Trigger Property="IsKeyboardFocused" Value="True">
-                            <Setter TargetName="Root" Property="BorderBrush" Value="{StaticResource AccentPrimary}" />
+                            <Setter TargetName="Root" Property="BorderBrush" Value="{DynamicResource AccentPrimary}" />
                         </Trigger>
                         <Trigger Property="IsEnabled" Value="False">
                             <Setter TargetName="Root" Property="Opacity" Value="0.45" />
@@ -86,9 +86,33 @@
 
     <!-- Between both: a quiet filled button ("Adjuntar…", "Nuevo oficio"). -->
     <Style x:Key="Button.Secondary" TargetType="Button" BasedOn="{StaticResource Button.Ghost}">
-        <Setter Property="Background" Value="{StaticResource NavSelectedBackground}" />
-        <Setter Property="Foreground" Value="{StaticResource TextPrimary}" />
+        <Setter Property="Background" Value="{DynamicResource SelectedBackground}" />
+        <Setter Property="Foreground" Value="{DynamicResource TextPrimary}" />
         <Setter Property="Padding" Value="16,9" />
+    </Style>
+
+    <!-- Action inside the sidebar, which is guinda in both themes. -->
+    <Style x:Key="Button.Sidebar" TargetType="Button" BasedOn="{StaticResource Button.Ghost}">
+        <Setter Property="Foreground" Value="{DynamicResource SidebarTextSecondary}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border x:Name="Root" Background="Transparent" BorderBrush="Transparent" BorderThickness="1"
+                            CornerRadius="{StaticResource ControlRadius}" Padding="{TemplateBinding Padding}">
+                        <ContentPresenter VerticalAlignment="Center" />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Root" Property="Background" Value="{DynamicResource SidebarHover}" />
+                            <Setter Property="Foreground" Value="{DynamicResource SidebarText}" />
+                        </Trigger>
+                        <Trigger Property="IsKeyboardFocused" Value="True">
+                            <Setter TargetName="Root" Property="BorderBrush" Value="{DynamicResource SidebarAccent}" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
     </Style>
 
 </ResourceDictionary>

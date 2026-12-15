@@ -21,6 +21,7 @@ public sealed partial class ShellViewModel : ViewModelBase,
     private readonly IViewModelFactory _factory;
     private readonly CatalogCache _catalogs;
     private readonly IMessenger _messenger;
+    private readonly IThemeService _theme;
 
     // While the form is open: the page to go back to (keeps its filters and page number),
     // and whether something was saved meanwhile.
@@ -30,12 +31,14 @@ public sealed partial class ShellViewModel : ViewModelBase,
     // True while putting the sidebar selection back after "stay here".
     private bool _restoringSelection;
 
-    public ShellViewModel(SessionContext session, IViewModelFactory factory, CatalogCache catalogs, IMessenger messenger)
+    public ShellViewModel(
+        SessionContext session, IViewModelFactory factory, CatalogCache catalogs, IMessenger messenger, IThemeService theme)
     {
         Session = session;
         _factory = factory;
         _catalogs = catalogs;
         _messenger = messenger;
+        _theme = theme;
         messenger.RegisterAll(this);
         NavItems.Add(new NavItem(UiText.NavDashboard, "", typeof(DashboardPageViewModel)));
         NavItems.Add(new NavItem(UiText.NavDocuments, "", typeof(DocumentsPageViewModel)));
@@ -140,6 +143,18 @@ public sealed partial class ShellViewModel : ViewModelBase,
         {
             _ = list.RefreshAsync();
         }
+    }
+
+    // ---- light / dark mode ----
+
+    // Names what the button will do, not the current state.
+    public string ThemeText => _theme.IsDark ? UiText.LightMode : UiText.DarkMode;
+
+    [RelayCommand]
+    private void ToggleTheme()
+    {
+        _theme.SetDark(!_theme.IsDark);
+        OnPropertyChanged(nameof(ThemeText));
     }
 
     // Called when this shell is replaced by the login screen: an old shell must not keep

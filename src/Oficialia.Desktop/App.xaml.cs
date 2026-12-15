@@ -40,7 +40,11 @@ public partial class App : Application
         _services = ConfigureServices(settings).BuildServiceProvider();
 
         var main = _services.GetRequiredService<MainViewModel>();
+        var theme = _services.GetRequiredService<ThemeService>();
+        theme.Restore();
         var window = new MainWindow { DataContext = main };
+        window.SetDarkTitleBar(theme.IsDark);
+        theme.Changed += window.SetDarkTitleBar;
         // Closing the window also asks before losing unsaved changes.
         window.Closing += (_, args) => args.Cancel = !main.CanClose();
         main.Start();
@@ -66,6 +70,8 @@ public partial class App : Application
         services.AddSingleton<CatalogCache>();
         services.AddSingleton<IViewModelFactory, ServiceProviderViewModelFactory>();
         services.AddSingleton(TimeProvider.System);
+        services.AddSingleton<ThemeService>();
+        services.AddSingleton<IThemeService>(s => s.GetRequiredService<ThemeService>());
         services.AddSingleton<IDialogService, DialogService>();
         services.AddSingleton<IPdfService, PdfService>();
         services.AddSingleton<MainViewModel>();
