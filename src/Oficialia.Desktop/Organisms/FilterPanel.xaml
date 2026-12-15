@@ -1,0 +1,50 @@
+<!--
+  Organism: search box + filters of the document list.
+  DataContext = DocumentsPageViewModel (inherited from the page). Every control is bound
+  two-way, so changing one reloads the list; there is no "Apply" button.
+-->
+<UserControl x:Class="Oficialia.Desktop.Organisms.FilterPanel"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <UserControl.Resources>
+        <!-- Filters share one width and wrap to a second line on narrow windows. -->
+        <Style x:Key="Filter" TargetType="HeaderedContentControl" BasedOn="{StaticResource FormField}">
+            <Setter Property="Width" Value="150" />
+            <Setter Property="Margin" Value="0,0,12,12" />
+        </Style>
+    </UserControl.Resources>
+    <StackPanel>
+        <DockPanel Margin="0,0,0,12">
+            <Button DockPanel.Dock="Right" Style="{StaticResource Button.Ghost}" Margin="12,0,0,0"
+                    Command="{Binding ClearFiltersCommand}" Content="{StaticResource Documents.ClearFilters}" />
+            <TextBox Style="{StaticResource SearchBox}" Tag="{StaticResource Documents.SearchHint}"
+                     Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}"
+                     AutomationProperties.Name="{StaticResource Documents.SearchHint}" />
+        </DockPanel>
+
+        <!-- Right margin -12 compensates the last filter's own margin. -->
+        <WrapPanel Margin="0,0,-12,0">
+            <HeaderedContentControl Style="{StaticResource Filter}" Header="{StaticResource Documents.From}">
+                <DatePicker SelectedDate="{Binding From}" />
+            </HeaderedContentControl>
+            <HeaderedContentControl Style="{StaticResource Filter}" Header="{StaticResource Documents.To}">
+                <DatePicker SelectedDate="{Binding To}" />
+            </HeaderedContentControl>
+            <HeaderedContentControl Style="{StaticResource Filter}" Header="{StaticResource Documents.Status}">
+                <ComboBox ItemsSource="{Binding Statuses}" SelectedItem="{Binding SelectedStatus}" DisplayMemberPath="Name" />
+            </HeaderedContentControl>
+            <HeaderedContentControl Style="{StaticResource Filter}" Header="{StaticResource Documents.Unit}">
+                <ComboBox ItemsSource="{Binding Units}" SelectedItem="{Binding SelectedUnit}" DisplayMemberPath="Name" />
+            </HeaderedContentControl>
+            <HeaderedContentControl Style="{StaticResource Filter}" Header="{StaticResource Documents.Sector}">
+                <ComboBox ItemsSource="{Binding Sectors}" SelectedItem="{Binding SelectedSector}" DisplayMemberPath="Name" />
+            </HeaderedContentControl>
+            <HeaderedContentControl Style="{StaticResource Filter}" Header="{StaticResource Documents.Municipality}">
+                <ComboBox ItemsSource="{Binding Municipalities}" SelectedItem="{Binding SelectedMunicipality}" DisplayMemberPath="Name" />
+            </HeaderedContentControl>
+            <HeaderedContentControl Style="{StaticResource Filter}" Header="{StaticResource Documents.Priority}">
+                <ComboBox ItemsSource="{Binding Priorities}" SelectedItem="{Binding SelectedPriority}" DisplayMemberPath="Name" />
+            </HeaderedContentControl>
+        </WrapPanel>
+    </StackPanel>
+</UserControl>

@@ -1,6 +1,7 @@
 using System.IO;
 using System.Net.Http;
 using System.Windows;
+using System.Windows.Markup;
 using System.Windows.Threading;
 using CommunityToolkit.Mvvm.Messaging;
 using Microsoft.Extensions.DependencyInjection;
@@ -22,6 +23,11 @@ public partial class App : Application
         base.OnStartup(e);
         // Any unexpected error shows a friendly message instead of closing the app.
         DispatcherUnhandledException += OnUnhandledException;
+
+        // WPF formats dates and numbers as en-US unless told otherwise. This makes every
+        // window use Mexican Spanish: 14/12/2026, calendar months in Spanish.
+        FrameworkElement.LanguageProperty.OverrideMetadata(typeof(FrameworkElement),
+            new FrameworkPropertyMetadata(XmlLanguage.GetLanguage("es-MX")));
 
         var settings = AppSettings.Load(Path.Combine(AppContext.BaseDirectory, "appsettings.json"));
         _services = ConfigureServices(settings).BuildServiceProvider();

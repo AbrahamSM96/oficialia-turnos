@@ -5,6 +5,7 @@ using Oficialia.Desktop.Core.Services;
 using Oficialia.Shared.Auth;
 using Oficialia.Shared.Catalogs;
 using Oficialia.Shared.Dashboard;
+using Oficialia.Shared.Documents;
 
 namespace Oficialia.Desktop.Tests;
 
@@ -42,6 +43,26 @@ public sealed class FakeApi : IApiClient
 
     public Task<DashboardDto> GetDashboardAsync(int? year, CancellationToken ct = default) =>
         Task.FromResult(new DashboardDto { ReceivedToday = 3 });
+
+    // Every document search received, in order, and what to answer (default: 120 documents).
+    public List<DocumentQuery> DocumentQueries { get; } = [];
+    public Func<DocumentQuery, Task<PagedResult<DocumentListItemDto>>> OnGetDocuments { get; set; } =
+        q => Task.FromResult(Documents(q, total: 120));
+
+    public Task<PagedResult<DocumentListItemDto>> GetDocumentsAsync(DocumentQuery query, CancellationToken ct = default)
+    {
+        DocumentQueries.Add(query);
+        return OnGetDocuments(query);
+    }
+
+    // One-row page that remembers the requested page and the given total.
+    public static PagedResult<DocumentListItemDto> Documents(DocumentQuery q, int total, string folio = "0001-2026") => new()
+    {
+        Items = total == 0 ? [] : [new() { Id = 1, Folio = folio, Status = DocumentStatus.Received }],
+        Page = q.Page ?? 1,
+        PageSize = q.PageSize ?? 50,
+        TotalCount = total,
+    };
 
     // A typical successful login answer.
     public static LoginResponse Login(string role, bool mustChangePassword = false) => new()

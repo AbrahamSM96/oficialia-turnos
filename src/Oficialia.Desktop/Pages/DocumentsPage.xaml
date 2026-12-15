@@ -1,0 +1,16 @@
+<!--
+  Page: Oficios. DataContext = DocumentsPageViewModel.
+  Filters on top; the table takes the remaining height (a DockPanel gives its last child
+  all the space left, which the table needs to scroll and virtualize its rows).
+-->
+<UserControl x:Class="Oficialia.Desktop.Pages.DocumentsPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:organisms="clr-namespace:Oficialia.Desktop.Organisms">
+    <DockPanel>
+        <organisms:FilterPanel DockPanel.Dock="Top" Margin="0,0,0,4" />
+        <TextBlock DockPanel.Dock="Top" Style="{StaticResource Text.Error}" Text="{Binding ErrorMessage}"
+                   Margin="{StaticResource GapMedium}" />
+        <organisms:DocumentGrid />
+    </DockPanel>
+</UserControl>

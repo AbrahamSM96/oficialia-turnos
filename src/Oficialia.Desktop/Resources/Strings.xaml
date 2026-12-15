@@ -35,6 +35,26 @@
     <sys:String x:Key="Dashboard.Year">Este año</sys:String>
     <sys:String x:Key="Dashboard.Pending">Por turnar</sys:String>
 
+    <!-- Document list -->
+    <sys:String x:Key="Documents.SearchHint">Buscar por folio, remitente, asunto o número de oficio</sys:String>
+    <sys:String x:Key="Documents.ClearFilters">Limpiar filtros</sys:String>
+    <sys:String x:Key="Documents.From">Recibido desde</sys:String>
+    <sys:String x:Key="Documents.To">Recibido hasta</sys:String>
+    <sys:String x:Key="Documents.Status">Estado</sys:String>
+    <sys:String x:Key="Documents.Unit">Área</sys:String>
+    <sys:String x:Key="Documents.Sector">Sector</sys:String>
+    <sys:String x:Key="Documents.Municipality">Municipio</sys:String>
+    <sys:String x:Key="Documents.Priority">Prioridad</sys:String>
+    <sys:String x:Key="Documents.TableName">Lista de oficios</sys:String>
+    <sys:String x:Key="Documents.Folio">Folio</sys:String>
+    <sys:String x:Key="Documents.Received">Recibido</sys:String>
+    <sys:String x:Key="Documents.Number">No. de oficio</sys:String>
+    <sys:String x:Key="Documents.Sender">Remitente</sys:String>
+    <sys:String x:Key="Documents.Summary">Asunto</sys:String>
+    <sys:String x:Key="Documents.Empty">No se encontraron oficios.</sys:String>
+    <sys:String x:Key="Common.Previous">Anterior</sys:String>
+    <sys:String x:Key="Common.Next">Siguiente</sys:String>
+
     <!-- Pages not built yet -->
     <sys:String x:Key="Placeholder.Text">Esta sección estará disponible en la siguiente fase.</sys:String>
 

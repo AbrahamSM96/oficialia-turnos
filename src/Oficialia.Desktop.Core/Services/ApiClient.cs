@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.Net;
 using System.Net.Http.Headers;
 using System.Net.Http.Json;
@@ -7,6 +8,7 @@ using Oficialia.Desktop.Core.Messages;
 using Oficialia.Shared.Auth;
 using Oficialia.Shared.Catalogs;
 using Oficialia.Shared.Dashboard;
+using Oficialia.Shared.Documents;
 
 namespace Oficialia.Desktop.Core.Services;
 
@@ -18,6 +20,7 @@ public interface IApiClient
     Task<LoginResponse> ChangePasswordAsync(ChangePasswordRequest request, CancellationToken ct = default);
     Task<Dictionary<string, List<CatalogItemDto>>> GetCatalogsAsync(CancellationToken ct = default);
     Task<DashboardDto> GetDashboardAsync(int? year, CancellationToken ct = default);
+    Task<PagedResult<DocumentListItemDto>> GetDocumentsAsync(DocumentQuery query, CancellationToken ct = default);
 }
 
 // Talks to the API over HTTP/JSON. Singleton: one HttpClient for the whole app (creating
@@ -38,6 +41,45 @@ public sealed class ApiClient(HttpClient http, SessionContext session, IMessenge
 
     public Task<DashboardDto> GetDashboardAsync(int? year, CancellationToken ct = default) =>
         SendAsync<DashboardDto>(HttpMethod.Get, year is null ? "api/dashboard" : $"api/dashboard?year={year}", null, ct);
+
+    public Task<PagedResult<DocumentListItemDto>> GetDocumentsAsync(DocumentQuery query, CancellationToken ct = default) =>
+        SendAsync<PagedResult<DocumentListItemDto>>(HttpMethod.Get, "api/documents" + ToQueryString(query), null, ct);
+
+    // "?search=agua%20potable&page=2": only filters that have a value. Names match the
+    // properties of DocumentQuery, which the API fills from the URL.
+    private static string ToQueryString(DocumentQuery q)
+    {
+        var parts = new List<string>();
+        void Add(string name, object? value)
+        {
+            var text = value switch
+            {
+                null => null,
+                DateTime date => date.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture),
+                _ => Convert.ToString(value, CultureInfo.InvariantCulture),
+            };
+            if (!string.IsNullOrEmpty(text))
+            {
+                parts.Add($"{name}={Uri.EscapeDataString(text)}");
+            }
+        }
+
+        Add("search", q.Search);
+        Add("from", q.From);
+        Add("to", q.To);
+        Add("year", q.Year);
+        Add("organizationalUnitId", q.OrganizationalUnitId);
+        Add("sectorId", q.SectorId);
+        Add("municipalityId", q.MunicipalityId);
+        Add("priorityId", q.PriorityId);
+        Add("status", q.Status);
+        Add("needsReview", q.NeedsReview);
+        Add("sortBy", q.SortBy);
+        Add("sortDescending", q.SortDescending);
+        Add("page", q.Page);
+        Add("pageSize", q.PageSize);
+        return parts.Count == 0 ? "" : "?" + string.Join("&", parts);
+    }
 
     // One place for every request: adds the token, sends, and turns any failure into
     // an ApiException with a Spanish message the screen can show as is.

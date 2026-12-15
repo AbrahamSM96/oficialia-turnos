@@ -27,10 +27,11 @@
         <pages:DashboardPage />
     </DataTemplate>
 
-    <!-- Same placeholder for the three pages built in phase 5. -->
     <DataTemplate DataType="{x:Type pagesVm:DocumentsPageViewModel}">
-        <pages:PlaceholderPage />
+        <pages:DocumentsPage />
     </DataTemplate>
+
+    <!-- Same placeholder for the pages not built yet. -->
     <DataTemplate DataType="{x:Type pagesVm:CatalogsPageViewModel}">
         <pages:PlaceholderPage />
     </DataTemplate>

@@ -1,0 +1,56 @@
+<!--
+  Organism: table of documents + paging bar. DataContext = DocumentsPageViewModel.
+  SortMemberPath holds the column name the API understands; only columns with one can be
+  sorted. Star widths ("*") share the space left by the fixed columns.
+-->
+<UserControl x:Class="Oficialia.Desktop.Organisms.DocumentGrid"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Border Background="{StaticResource PanelBackground}" BorderBrush="{StaticResource Border}" BorderThickness="1"
+            CornerRadius="{StaticResource CardRadius}">
+        <DockPanel>
+            <!-- Paging bar -->
+            <Border DockPanel.Dock="Bottom" BorderBrush="{StaticResource Border}" BorderThickness="0,1,0,0" Padding="12,6">
+                <DockPanel>
+                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                        <Button Style="{StaticResource Button.Ghost}" Command="{Binding PreviousPageCommand}"
+                                Content="{StaticResource Common.Previous}" />
+                        <Button Style="{StaticResource Button.Ghost}" Command="{Binding NextPageCommand}"
+                                Content="{StaticResource Common.Next}" />
+                    </StackPanel>
+                    <TextBlock Style="{StaticResource Text.Caption}" VerticalAlignment="Center" Text="{Binding PageText}" />
+                    <TextBlock Style="{StaticResource Text.Caption}" VerticalAlignment="Center" Margin="12,0,0,0"
+                               Text="{StaticResource Common.Loading}"
+                               Visibility="{Binding IsBusy, Converter={StaticResource BoolToVisibility}}" />
+                </DockPanel>
+            </Border>
+
+            <Grid>
+                <DataGrid x:Name="Table" Style="{StaticResource Table}" ItemsSource="{Binding Rows, NotifyOnTargetUpdated=True}"
+                          Sorting="OnSorting" TargetUpdated="OnRowsUpdated"
+                          AutomationProperties.Name="{StaticResource Documents.TableName}">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="{StaticResource Documents.Folio}" Width="104" MinWidth="104" SortMemberPath="folio"
+                                            Binding="{Binding Folio, Mode=OneTime}" ElementStyle="{StaticResource TableText}" />
+                        <DataGridTextColumn Header="{StaticResource Documents.Received}" Width="112" MinWidth="112" SortMemberPath="receivedAt"
+                                            Binding="{Binding ReceivedDate, Mode=OneTime}" ElementStyle="{StaticResource TableText}" />
+                        <DataGridTextColumn Header="{StaticResource Documents.Number}" Width="140" MinWidth="100" CanUserSort="False"
+                                            Binding="{Binding DocumentNumber, Mode=OneTime}" ElementStyle="{StaticResource TableText}" />
+                        <DataGridTextColumn Header="{StaticResource Documents.Sender}" Width="3*" MinWidth="130" CanUserSort="False"
+                                            Binding="{Binding Sender, Mode=OneTime}" ElementStyle="{StaticResource TableText}" />
+                        <DataGridTextColumn Header="{StaticResource Documents.Summary}" Width="5*" MinWidth="170" CanUserSort="False"
+                                            Binding="{Binding Summary, Mode=OneTime}" ElementStyle="{StaticResource TableText}" />
+                        <DataGridTextColumn Header="{StaticResource Documents.Unit}" Width="3*" MinWidth="120" CanUserSort="False"
+                                            Binding="{Binding Units, Mode=OneTime}" ElementStyle="{StaticResource TableText}" />
+                        <DataGridTemplateColumn Header="{StaticResource Documents.Status}" Width="116" MinWidth="116" CanUserSort="False"
+                                                CellTemplate="{StaticResource StatusBadge}" />
+                    </DataGrid.Columns>
+                </DataGrid>
+
+                <TextBlock Style="{StaticResource Text.Subtitle}" Text="{StaticResource Documents.Empty}"
+                           HorizontalAlignment="Center" VerticalAlignment="Center"
+                           Visibility="{Binding IsEmpty, Converter={StaticResource BoolToVisibility}}" />
+            </Grid>
+        </DockPanel>
+    </Border>
+</UserControl>

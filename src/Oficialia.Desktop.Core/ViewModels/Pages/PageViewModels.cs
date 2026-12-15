@@ -25,11 +25,6 @@ public sealed partial class DashboardPageViewModel(IApiClient api) : PageViewMod
 }
 
 // Placeholders: their content is built in phase 5.
-public sealed class DocumentsPageViewModel : PageViewModel
-{
-    public override string Title => UiText.NavDocuments;
-}
-
 public sealed class CatalogsPageViewModel : PageViewModel
 {
     public override string Title => UiText.NavCatalogs;

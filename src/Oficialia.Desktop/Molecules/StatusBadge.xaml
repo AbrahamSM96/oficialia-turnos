@@ -1,0 +1,30 @@
+<!--
+  Molecule: document status as a colored dot + text. The text is always present, so the
+  meaning never depends on color alone. The data needs Status (code) and StatusText.
+  Usage: <DataGridTemplateColumn CellTemplate="{StaticResource StatusBadge}" />
+-->
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:docs="clr-namespace:Oficialia.Shared.Documents;assembly=Oficialia.Shared">
+
+    <DataTemplate x:Key="StatusBadge">
+        <StackPanel Orientation="Horizontal">
+            <Ellipse x:Name="Dot" Width="8" Height="8" Margin="0,1,8,0" VerticalAlignment="Center"
+                     Fill="{StaticResource TextSecondary}" />
+            <TextBlock Text="{Binding StatusText}" VerticalAlignment="Center" />
+        </StackPanel>
+        <!-- Cancelled keeps the default gray dot. -->
+        <DataTemplate.Triggers>
+            <DataTrigger Binding="{Binding Status}" Value="{x:Static docs:DocumentStatus.Received}">
+                <Setter TargetName="Dot" Property="Fill" Value="{StaticResource Warning}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding Status}" Value="{x:Static docs:DocumentStatus.Assigned}">
+                <Setter TargetName="Dot" Property="Fill" Value="{StaticResource ChartSeries1}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding Status}" Value="{x:Static docs:DocumentStatus.Closed}">
+                <Setter TargetName="Dot" Property="Fill" Value="{StaticResource Success}" />
+            </DataTrigger>
+        </DataTemplate.Triggers>
+    </DataTemplate>
+
+</ResourceDictionary>

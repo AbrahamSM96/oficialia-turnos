@@ -20,9 +20,14 @@
                 <ResourceDictionary Source="Atoms/Text.xaml" />
                 <ResourceDictionary Source="Atoms/Buttons.xaml" />
                 <ResourceDictionary Source="Atoms/Inputs.xaml" />
+                <ResourceDictionary Source="Atoms/Pickers.xaml" />
+                <ResourceDictionary Source="Atoms/ScrollBars.xaml" />
+                <ResourceDictionary Source="Atoms/Tables.xaml" />
                 <!-- Molecules -->
                 <ResourceDictionary Source="Molecules/FormField.xaml" />
                 <ResourceDictionary Source="Molecules/NavItem.xaml" />
+                <ResourceDictionary Source="Molecules/SearchBox.xaml" />
+                <ResourceDictionary Source="Molecules/StatusBadge.xaml" />
                 <!-- Templates -->
                 <ResourceDictionary Source="Templates/CardLayout.xaml" />
                 <!-- ViewModel -> view mapping (navigation) -->
