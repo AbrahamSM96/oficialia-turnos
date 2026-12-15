@@ -8,6 +8,11 @@ la publicación falla si no existe. Usa solo estas secciones: `Nuevo`, `Mejorado
 `Corregido`, `Diseño`, y escribe cada punto en **una sola línea** (el programa no une
 líneas partidas). Guía completa: `docs/releasing.md`.
 
+## [0.9.1] - 2026-12-15
+
+### Mejorado
+- Prueba de las actualizaciones automáticas: si estás leyendo esto dentro del programa, se actualizó solo.
+
 ## [0.9.0] - 2026-12-15
 
 Versión piloto: se usa junto con el Access mientras se confirma que todo funciona.

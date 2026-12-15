@@ -54,6 +54,8 @@ PATCH version with the fix (or the previous code).
   `appsettings.json`.
 - Per-PC override (rare, e.g. a test PC): `C:\ProgramData\Oficialia\appsettings.json` with only
   the keys to change, e.g. `{ "ApiBaseUrl": "http://otro-servidor:5102/" }`. Updates never touch it.
+  Notepad adds `.txt` by default: save with "Tipo: Todos los archivos" and check the real name
+  with `Get-ChildItem C:\ProgramData\Oficialia`. The client reads it only when it starts.
 
 ## Installing on a new PC
 
