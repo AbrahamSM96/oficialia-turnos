@@ -43,7 +43,11 @@ param(
     [string] $AdminFullName = 'Administrador',
 
     # Only if PostgreSQL 17 was installed before (by hand): password of its "postgres" user.
-    [string] $PostgresSuperPassword
+    [string] $PostgresSuperPassword,
+
+    # Repeat an installation that stopped halfway: removes the service and installs again.
+    # The database and its data are kept.
+    [switch] $Reinstall
 )
 
 $ErrorActionPreference = 'Stop'
@@ -107,8 +111,15 @@ Step 'Revisando requisitos'
 $isAdmin = ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).
     IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)
 if (-not $isAdmin) { throw 'Abre PowerShell como Administrador y vuelve a ejecutar el script.' }
-if (Get-Service -Name $ServiceName -ErrorAction SilentlyContinue) {
-    throw "El servicio $ServiceName ya existe: este script es solo para la primera instalación. Para versiones nuevas usa update-api.ps1."
+$existing = Get-Service -Name $ServiceName -ErrorAction SilentlyContinue
+if ($existing -and -not $Reinstall) {
+    throw "El servicio $ServiceName ya existe. Para versiones nuevas usa update-api.ps1; para repetir una instalación que quedó a medias, agrega -Reinstall (los datos se conservan)."
+}
+if ($existing) {
+    Write-Host 'Quitando el servicio de la instalación anterior (los datos se conservan)...'
+    if ($existing.Status -ne 'Stopped') { Stop-Service -Name $ServiceName -Force }
+    sc.exe delete $ServiceName | Out-Null
+    Start-Sleep -Seconds 2
 }
 if (-not (Test-Path $ApiPackage)) { throw "No existe $ApiPackage" }
 if (-not (Test-Path $FilesRoot)) { throw "No existe la carpeta de PDFs $FilesRoot" }

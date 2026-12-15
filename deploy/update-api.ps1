@@ -67,8 +67,14 @@ function Copy-Mirror($from, $to) {
 
 # ---- 1. unzip --------------------------------------------------------------------------
 Step 'Descomprimiendo la nueva versión'
-$staging = Join-Path $env:TEMP ("oficialia-api-" + [Guid]::NewGuid().ToString('N'))
-Expand-Archive -Path $ZipPath -DestinationPath $staging
+# A folder with the published API is accepted too (e.g. a build copied by USB).
+$isFolder = (Get-Item $ZipPath).PSIsContainer
+if ($isFolder) {
+    $staging = (Resolve-Path $ZipPath).Path
+} else {
+    $staging = Join-Path $env:TEMP ("oficialia-api-" + [Guid]::NewGuid().ToString('N'))
+    Expand-Archive -Path $ZipPath -DestinationPath $staging
+}
 if (-not (Test-Path (Join-Path $staging 'Oficialia.Api.exe'))) { throw 'El zip no contiene Oficialia.Api.exe' }
 
 # ---- 2. stop + backup ------------------------------------------------------------------
@@ -100,7 +106,7 @@ if (-not $health) {
     throw 'ATENCIÓN: ni la nueva ni la versión anterior responden. Revisa el Visor de eventos.'
 }
 
-Remove-Item $staging -Recurse -Force
+if (-not $isFolder) { Remove-Item $staging -Recurse -Force }
 
 # Keep only the 3 most recent backups.
 Get-ChildItem -Path (Split-Path $InstallDir) -Directory -Filter "$(Split-Path $InstallDir -Leaf).backup-*" |

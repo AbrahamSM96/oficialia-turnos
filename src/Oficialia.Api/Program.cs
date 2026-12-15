@@ -9,6 +9,7 @@
 
 using System.Reflection;
 using System.Threading.RateLimiting;
+using Microsoft.Extensions.Hosting.WindowsServices;
 using Dapper;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
@@ -23,11 +24,16 @@ using Oficialia.Api.Features.Users;
 using Oficialia.Api.Infrastructure;
 using Oficialia.Shared.Auth;
 
-var builder = WebApplication.CreateBuilder(args);
-
-// On the server the API runs as the Windows service "OficialiaApi" (see deploy/). Outside a
-// service (dotnet run, tests) this line does nothing.
-builder.Host.UseWindowsService(options => options.ServiceName = "OficialiaApi");
+// On the server the API runs as the Windows service "OficialiaApi" (see deploy/). Windows
+// starts services in C:\Windows\System32, so the folder with appsettings*.json must be given
+// HERE: the content root cannot be changed after the builder exists (doing it later stops
+// the service at start). Outside a service (dotnet run, tests) nothing changes.
+var builder = WebApplication.CreateBuilder(new WebApplicationOptions
+{
+    Args = args,
+    ContentRootPath = WindowsServiceHelpers.IsWindowsService() ? AppContext.BaseDirectory : null,
+});
+builder.Services.AddWindowsService(options => options.ServiceName = "OficialiaApi");
 
 // ---------------------------------------------------------------------------
 // 1. Services (Dependency Injection). "Register" = tell ASP.NET Core how to create
