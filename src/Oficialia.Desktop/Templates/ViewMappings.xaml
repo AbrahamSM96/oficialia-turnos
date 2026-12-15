@@ -36,12 +36,11 @@
         <pages:DocumentFormPage />
     </DataTemplate>
 
-    <!-- Same placeholder for the pages not built yet. -->
     <DataTemplate DataType="{x:Type pagesVm:CatalogsPageViewModel}">
-        <pages:PlaceholderPage />
+        <pages:CatalogsPage />
     </DataTemplate>
     <DataTemplate DataType="{x:Type pagesVm:UsersPageViewModel}">
-        <pages:PlaceholderPage />
+        <pages:UsersPage />
     </DataTemplate>
 
 </ResourceDictionary>

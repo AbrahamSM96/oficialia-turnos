@@ -1,0 +1,39 @@
+<!--
+  Organism: titled panel with one column per month. DataContext = list of 12 ChartBar.
+  The number sits on top of each column, so no vertical axis is needed.
+-->
+<UserControl x:Class="Oficialia.Desktop.Organisms.MonthChart"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:atoms="clr-namespace:Oficialia.Desktop.Atoms"
+             x:Name="Root">
+    <HeaderedContentControl Style="{StaticResource FormSection}" Header="{Binding Tag, ElementName=Root}">
+        <Grid Margin="{StaticResource GapMedium}" Height="190">
+            <TextBlock Style="{StaticResource ChartEmpty}" />
+            <ItemsControl ItemsSource="{Binding}" Focusable="False">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <UniformGrid Rows="1" />
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <DockPanel Background="Transparent" ToolTip="{Binding Detail}">
+                            <TextBlock DockPanel.Dock="Bottom" Style="{StaticResource Text.Caption}" Text="{Binding Label}"
+                                       TextAlignment="Center" Margin="0,6,0,0" />
+                            <!-- Base line, shared by the 12 columns. -->
+                            <Border BorderBrush="{DynamicResource Border}" BorderThickness="0,0,0,1">
+                                <StackPanel VerticalAlignment="Bottom">
+                                    <TextBlock Style="{StaticResource Text.Caption}" Foreground="{DynamicResource TextPrimary}"
+                                               Text="{Binding CountText, Mode=OneWay}" TextAlignment="Center" Margin="0,0,0,4" />
+                                    <atoms:Bar Orientation="Vertical" FullHeight="135" MaxWidth="36" Margin="6,0" Fill="{DynamicResource ChartBar}"
+                                               Value="{Binding Count, Mode=OneWay}" Maximum="{Binding Max, Mode=OneWay}" />
+                                </StackPanel>
+                            </Border>
+                        </DockPanel>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </Grid>
+    </HeaderedContentControl>
+</UserControl>

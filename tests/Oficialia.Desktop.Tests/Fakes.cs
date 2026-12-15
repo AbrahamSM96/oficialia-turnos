@@ -6,6 +6,7 @@ using Oficialia.Shared.Auth;
 using Oficialia.Shared.Catalogs;
 using Oficialia.Shared.Dashboard;
 using Oficialia.Shared.Documents;
+using Oficialia.Shared.Users;
 
 namespace Oficialia.Desktop.Tests;
 
@@ -47,7 +48,42 @@ public sealed class FakeApi : IApiClient
     }
 
     public Task<DashboardDto> GetDashboardAsync(int? year, CancellationToken ct = default) =>
-        Task.FromResult(new DashboardDto { ReceivedToday = 3 });
+        Task.FromResult(Dashboard);
+
+    public DashboardDto Dashboard { get; set; } = new() { ReceivedToday = 3 };
+
+    // ---- administration ----
+    public (string Catalog, int? Id, SaveCatalogItemRequest Request)? SavedItem { get; private set; }
+    public List<UserDto> Users { get; } = [];
+    public CreateUserRequest? CreatedUser { get; private set; }
+    public UpdateUserRequest? UpdatedUser { get; private set; }
+    public string? ResetPassword { get; private set; }
+
+    public Task<CatalogItemDto> SaveCatalogItemAsync(string catalog, int? id, SaveCatalogItemRequest request, CancellationToken ct = default)
+    {
+        SavedItem = (catalog, id, request);
+        return Task.FromResult(new CatalogItemDto { Id = id ?? 50, Name = request.Name });
+    }
+
+    public Task<List<UserDto>> GetUsersAsync(CancellationToken ct = default) => Task.FromResult(Users.ToList());
+
+    public Task<UserDto> CreateUserAsync(CreateUserRequest request, CancellationToken ct = default)
+    {
+        CreatedUser = request;
+        return Task.FromResult(new UserDto());
+    }
+
+    public Task<UserDto> UpdateUserAsync(int id, UpdateUserRequest request, CancellationToken ct = default)
+    {
+        UpdatedUser = request;
+        return Task.FromResult(new UserDto());
+    }
+
+    public Task ResetPasswordAsync(int id, ResetPasswordRequest request, CancellationToken ct = default)
+    {
+        ResetPassword = request.TemporaryPassword;
+        return Task.CompletedTask;
+    }
 
     // Every document search received, in order, and what to answer (default: 120 documents).
     public List<DocumentQuery> DocumentQueries { get; } = [];

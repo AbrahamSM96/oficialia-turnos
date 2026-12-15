@@ -59,7 +59,8 @@ public sealed class ThemeTests
             .Select(r => $"{r.p.Text} on {r.p.Back}: {r.Ratio:F2}");
         Assert.Empty(failing);
 
-        // Borders that show where to type need 3:1.
+        // Chart bars and borders that show where to type need 3:1.
+        Assert.True(Contrast(colors["ChartBar"], colors["PanelBackground"]) >= 3);
         Assert.True(Contrast(colors["InputBorder"], colors["InputBackground"]) >= 3);
     }
 }

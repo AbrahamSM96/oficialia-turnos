@@ -123,8 +123,30 @@
     <sys:String x:Key="Volante.Privacy">El presente documento contiene o puede contener datos personales y/o datos personales sensibles, por lo que amablemente se solicita sean tratados conforme lo establece la Ley General de Protección de Datos Personales en Posesión de Sujetos Obligados y demás normatividad aplicable.</sys:String>
     <sys:String x:Key="Volante.Address">Calle José María Iglesias 202, Col. Centro, C.P. 42000, Pachuca de Soto, Hidalgo · www.gob.mx/bienestar</sys:String>
 
-    <!-- Pages not built yet -->
-    <sys:String x:Key="Placeholder.Text">Esta sección estará disponible en la siguiente fase.</sys:String>
+    <!-- Charts -->
+    <sys:String x:Key="Dashboard.ByMonth">Oficios recibidos por mes</sys:String>
+    <sys:String x:Key="Dashboard.ByUnit">Oficios por área a la que se turnaron</sys:String>
+    <sys:String x:Key="Dashboard.BySector">Oficios por sector</sys:String>
+    <sys:String x:Key="Dashboard.Empty">Todavía no hay datos este año.</sys:String>
+
+    <!-- Administration: catalogs and users -->
+    <sys:String x:Key="Admin.Catalog">Catálogo</sys:String>
+    <sys:String x:Key="Admin.Users">Usuarios</sys:String>
+    <sys:String x:Key="Admin.New">Nuevo</sys:String>
+    <sys:String x:Key="Admin.NewUser">Nuevo usuario</sys:String>
+    <sys:String x:Key="Admin.Cancel">Cancelar</sys:String>
+    <sys:String x:Key="Admin.Name">Nombre</sys:String>
+    <sys:String x:Key="Admin.Order">Orden</sys:String>
+    <sys:String x:Key="Admin.OrderHint">Orden en la lista (menor aparece primero)</sys:String>
+    <sys:String x:Key="Admin.Active">Activo</sys:String>
+    <sys:String x:Key="Admin.Inactive">Inactivo</sys:String>
+    <sys:String x:Key="Admin.IsActive">Se puede elegir en oficios nuevos</sys:String>
+    <sys:String x:Key="Admin.CatalogNote">Si cambias un nombre, también cambia en los oficios anteriores. Para dejar de usar un elemento sin afectarlos, desmarca la casilla.</sys:String>
+    <sys:String x:Key="Admin.FullName">Nombre completo</sys:String>
+    <sys:String x:Key="Admin.Role">Rol</sys:String>
+    <sys:String x:Key="Admin.LastLogin">Último acceso</sys:String>
+    <sys:String x:Key="Admin.CanEnter">Puede entrar al sistema</sys:String>
+    <sys:String x:Key="Admin.UserNote">La contraseña es temporal: el sistema pedirá cambiarla la próxima vez que la persona entre.</sys:String>
 
     <!-- Global error dialog -->
     <sys:String x:Key="Error.Title">Oficialía de Partes</sys:String>

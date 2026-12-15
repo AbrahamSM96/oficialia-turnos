@@ -9,6 +9,7 @@ using Oficialia.Shared.Auth;
 using Oficialia.Shared.Catalogs;
 using Oficialia.Shared.Dashboard;
 using Oficialia.Shared.Documents;
+using Oficialia.Shared.Users;
 
 namespace Oficialia.Desktop.Core.Services;
 
@@ -29,6 +30,13 @@ public interface IApiClient
     Task<DocumentFileDto> UploadFileAsync(long documentId, string kind, string fileName, Stream content, CancellationToken ct = default);
     Task DownloadFileAsync(long documentId, long fileId, Stream target, CancellationToken ct = default);
     Task RemoveFileAsync(long documentId, long fileId, CancellationToken ct = default);
+
+    // Administration (admin role). id null = create.
+    Task<CatalogItemDto> SaveCatalogItemAsync(string catalog, int? id, SaveCatalogItemRequest request, CancellationToken ct = default);
+    Task<List<UserDto>> GetUsersAsync(CancellationToken ct = default);
+    Task<UserDto> CreateUserAsync(CreateUserRequest request, CancellationToken ct = default);
+    Task<UserDto> UpdateUserAsync(int id, UpdateUserRequest request, CancellationToken ct = default);
+    Task ResetPasswordAsync(int id, ResetPasswordRequest request, CancellationToken ct = default);
 }
 
 // Talks to the API over HTTP/JSON. Singleton: one HttpClient for the whole app (creating
@@ -86,6 +94,25 @@ public sealed class ApiClient(HttpClient http, SessionContext session, IMessenge
     public async Task RemoveFileAsync(long documentId, long fileId, CancellationToken ct = default)
     {
         using var response = await SendAsync(HttpMethod.Delete, $"api/documents/{documentId}/files/{fileId}", null, ct);
+    }
+
+    public Task<CatalogItemDto> SaveCatalogItemAsync(string catalog, int? id, SaveCatalogItemRequest request, CancellationToken ct = default) =>
+        id is null
+            ? SendAsync<CatalogItemDto>(HttpMethod.Post, $"api/catalogs/{catalog}", request, ct)
+            : SendAsync<CatalogItemDto>(HttpMethod.Put, $"api/catalogs/{catalog}/{id}", request, ct);
+
+    public Task<List<UserDto>> GetUsersAsync(CancellationToken ct = default) =>
+        SendAsync<List<UserDto>>(HttpMethod.Get, "api/users", null, ct);
+
+    public Task<UserDto> CreateUserAsync(CreateUserRequest request, CancellationToken ct = default) =>
+        SendAsync<UserDto>(HttpMethod.Post, "api/users", request, ct);
+
+    public Task<UserDto> UpdateUserAsync(int id, UpdateUserRequest request, CancellationToken ct = default) =>
+        SendAsync<UserDto>(HttpMethod.Put, $"api/users/{id}", request, ct);
+
+    public async Task ResetPasswordAsync(int id, ResetPasswordRequest request, CancellationToken ct = default)
+    {
+        using var response = await SendAsync(HttpMethod.Post, $"api/users/{id}/reset-password", request, ct);
     }
 
     // "?search=agua%20potable&page=2": only filters that have a value. Names match the

@@ -1,0 +1,76 @@
+<!--
+  Page: Usuarios (admin). DataContext = UsersPageViewModel.
+  [ table | editor ]. The temporary password is shown as plain text on purpose: the admin
+  has to tell it to the person, who must replace it at the first login.
+-->
+<UserControl x:Class="Oficialia.Desktop.Pages.UsersPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="320" />
+        </Grid.ColumnDefinitions>
+
+        <DockPanel Margin="0,0,16,0">
+            <TextBlock DockPanel.Dock="Top" Style="{StaticResource Text.Error}" Text="{Binding ErrorMessage}" Margin="{StaticResource GapMedium}" />
+            <TextBlock DockPanel.Dock="Top" Style="{StaticResource Text.Success}" Text="{Binding SuccessMessage}" Margin="{StaticResource GapMedium}" />
+            <ContentControl DockPanel.Dock="Top" Style="{StaticResource BusyIndicator}" Margin="{StaticResource GapMedium}" />
+            <Button DockPanel.Dock="Top" HorizontalAlignment="Right" Style="{StaticResource Button.Secondary}" Margin="{StaticResource GapMedium}"
+                    Command="{Binding NewCommand}" Content="{StaticResource Admin.NewUser}" />
+            <Border Style="{StaticResource TableCard}">
+                <DataGrid Style="{StaticResource Table}" ItemsSource="{Binding Users}" SelectedItem="{Binding SelectedUser}"
+                          AutomationProperties.Name="{StaticResource Admin.Users}">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="{StaticResource Admin.FullName}" Width="3*" MinWidth="150" CanUserSort="False"
+                                            Binding="{Binding FullName, Mode=OneWay}" ElementStyle="{StaticResource TableText}" />
+                        <DataGridTextColumn Header="{StaticResource Login.Username}" Width="2*" MinWidth="96" CanUserSort="False"
+                                            Binding="{Binding Username, Mode=OneWay}" ElementStyle="{StaticResource TableText}" />
+                        <DataGridTextColumn Header="{StaticResource Admin.Role}" Width="2*" MinWidth="112" CanUserSort="False"
+                                            Binding="{Binding RoleText, Mode=OneWay}" ElementStyle="{StaticResource TableText}" />
+                        <DataGridTextColumn Header="{StaticResource Documents.Status}" Width="84" CanUserSort="False"
+                                            Binding="{Binding ActiveText, Mode=OneWay}" ElementStyle="{StaticResource TableText}" />
+                        <DataGridTextColumn Header="{StaticResource Admin.LastLogin}" Width="112" CanUserSort="False"
+                                            Binding="{Binding LastLoginText, Mode=OneWay}" ElementStyle="{StaticResource TableText}" />
+                    </DataGrid.Columns>
+                </DataGrid>
+            </Border>
+        </DockPanel>
+
+        <ScrollViewer Grid.Column="1" VerticalScrollBarVisibility="Auto" Focusable="False">
+            <HeaderedContentControl Style="{StaticResource FormSection}" VerticalAlignment="Top" Header="{Binding EditorTitle}">
+                <StackPanel>
+                    <HeaderedContentControl Style="{StaticResource FormField}" Header="{StaticResource Admin.FullName}" Tag="{Binding Errors[FullName]}">
+                        <TextBox Text="{Binding FullName, UpdateSourceTrigger=PropertyChanged}" MaxLength="200" />
+                    </HeaderedContentControl>
+                    <!-- The username identifies the person in the history, so it cannot change. -->
+                    <HeaderedContentControl Style="{StaticResource FormField}" Header="{StaticResource Login.Username}" Tag="{Binding Errors[Username]}">
+                        <TextBox Text="{Binding Username, UpdateSourceTrigger=PropertyChanged}" MaxLength="50" IsEnabled="{Binding IsNew}" />
+                    </HeaderedContentControl>
+                    <HeaderedContentControl Style="{StaticResource FormField}" Header="{StaticResource Admin.Role}" Tag="{Binding Errors[Role]}">
+                        <ComboBox ItemsSource="{Binding RoleChoices}" SelectedItem="{Binding Role}" DisplayMemberPath="Name" />
+                    </HeaderedContentControl>
+                    <HeaderedContentControl Style="{StaticResource FormField}" Header="{Binding PasswordLabel}" Tag="{Binding Errors[TemporaryPassword]}">
+                        <TextBox Text="{Binding Password, UpdateSourceTrigger=PropertyChanged}" MaxLength="100" />
+                    </HeaderedContentControl>
+                    <CheckBox IsChecked="{Binding IsActive}" Content="{StaticResource Admin.CanEnter}" Margin="{StaticResource GapMedium}">
+                        <CheckBox.Style>
+                            <Style TargetType="CheckBox" BasedOn="{StaticResource {x:Type CheckBox}}">
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding IsNew}" Value="True">
+                                        <Setter Property="Visibility" Value="Collapsed" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </CheckBox.Style>
+                    </CheckBox>
+                    <StackPanel Orientation="Horizontal" Margin="{StaticResource GapMedium}">
+                        <Button Style="{StaticResource Button.Primary}" IsDefault="True" Command="{Binding SaveCommand}" Content="{StaticResource Form.Save}" />
+                        <Button Style="{StaticResource Button.Ghost}" Margin="8,0,0,0" Command="{Binding NewCommand}" Content="{StaticResource Admin.Cancel}" />
+                    </StackPanel>
+                    <TextBlock Style="{StaticResource Text.Caption}" Text="{StaticResource Admin.UserNote}" Margin="{StaticResource GapMedium}" />
+                </StackPanel>
+            </HeaderedContentControl>
+        </ScrollViewer>
+    </Grid>
+</UserControl>

@@ -50,6 +50,9 @@
     <SolidColorBrush x:Key="Info" Color="#1F5FA8" po:Freeze="True" />
     <SolidColorBrush x:Key="DangerText" Color="#C1121F" po:Freeze="True" />
 
+    <!-- Chart bars (one series per chart) -->
+    <SolidColorBrush x:Key="ChartBar" Color="#9B2247" po:Freeze="True" />
+
     <!-- Dashboard number cards: background + its text -->
     <SolidColorBrush x:Key="Kpi1Background" Color="#611232" po:Freeze="True" />
     <SolidColorBrush x:Key="Kpi1Text" Color="#FFFFFF" po:Freeze="True" />

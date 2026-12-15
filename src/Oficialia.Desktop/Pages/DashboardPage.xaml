@@ -1,29 +1,41 @@
 <!--
   Page: Inicio. DataContext = DashboardPageViewModel.
-  Four KPI cards (molecules). Charts per area/sector/month come in phase 5.
+  Number cards, then charts: per month (full width), per area and per sector (side by side).
 -->
 <UserControl x:Class="Oficialia.Desktop.Pages.DashboardPage"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:molecules="clr-namespace:Oficialia.Desktop.Molecules">
-    <StackPanel>
-        <TextBlock Style="{StaticResource Text.Error}" Text="{Binding ErrorMessage}" Margin="{StaticResource GapMedium}" />
+             xmlns:molecules="clr-namespace:Oficialia.Desktop.Molecules"
+             xmlns:organisms="clr-namespace:Oficialia.Desktop.Organisms">
+    <DockPanel>
+        <TextBlock DockPanel.Dock="Top" Style="{StaticResource Text.Error}" Text="{Binding ErrorMessage}" Margin="{StaticResource GapMedium}" />
+        <ContentControl DockPanel.Dock="Top" Style="{StaticResource BusyIndicator}" Margin="{StaticResource GapMedium}" />
 
-        <!-- 4 equal columns that grow with the window. Each card has 8 px on both sides
-             (16 px between cards); the -8 margin lines the outer cards up with the title. -->
-        <UniformGrid Columns="4" Margin="-8,0">
-            <molecules:KpiCard Margin="8,0" Title="{StaticResource Dashboard.Today}"
-                               Value="{Binding Dashboard.ReceivedToday, StringFormat=N0, FallbackValue='–'}"
-                               Foreground="{DynamicResource Kpi1Text}" CardBackground="{DynamicResource Kpi1Background}" />
-            <molecules:KpiCard Margin="8,0" Title="{StaticResource Dashboard.Month}"
-                               Value="{Binding Dashboard.ReceivedThisMonth, StringFormat=N0, FallbackValue='–'}"
-                               Foreground="{DynamicResource Kpi2Text}" CardBackground="{DynamicResource Kpi2Background}" />
-            <molecules:KpiCard Margin="8,0" Title="{StaticResource Dashboard.Year}"
-                               Value="{Binding Dashboard.ReceivedThisYear, StringFormat=N0, FallbackValue='–'}"
-                               Foreground="{DynamicResource Kpi3Text}" CardBackground="{DynamicResource Kpi3Background}" />
-            <molecules:KpiCard Margin="8,0" Title="{StaticResource Dashboard.Pending}"
-                               Value="{Binding Dashboard.PendingAssignment, StringFormat=N0, FallbackValue='–'}"
-                               Foreground="{DynamicResource Kpi4Text}" CardBackground="{DynamicResource Kpi4Background}" />
-        </UniformGrid>
-    </StackPanel>
+        <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False" Margin="0,0,-16,0">
+            <StackPanel Margin="0,0,16,0">
+                <!-- 4 equal columns that grow with the window. Each card has 8 px on both sides
+                     (16 px between cards); the -8 margin lines the outer cards up with the title. -->
+                <UniformGrid Columns="4" Margin="-8,0,-8,16">
+                    <molecules:KpiCard Margin="8,0" Title="{StaticResource Dashboard.Today}"
+                                       Value="{Binding Dashboard.ReceivedToday, StringFormat=N0, FallbackValue='–'}"
+                                       Foreground="{DynamicResource Kpi1Text}" CardBackground="{DynamicResource Kpi1Background}" />
+                    <molecules:KpiCard Margin="8,0" Title="{StaticResource Dashboard.Month}"
+                                       Value="{Binding Dashboard.ReceivedThisMonth, StringFormat=N0, FallbackValue='–'}"
+                                       Foreground="{DynamicResource Kpi2Text}" CardBackground="{DynamicResource Kpi2Background}" />
+                    <molecules:KpiCard Margin="8,0" Title="{StaticResource Dashboard.Year}"
+                                       Value="{Binding Dashboard.ReceivedThisYear, StringFormat=N0, FallbackValue='–'}"
+                                       Foreground="{DynamicResource Kpi3Text}" CardBackground="{DynamicResource Kpi3Background}" />
+                    <molecules:KpiCard Margin="8,0" Title="{StaticResource Dashboard.Pending}"
+                                       Value="{Binding Dashboard.PendingAssignment, StringFormat=N0, FallbackValue='–'}"
+                                       Foreground="{DynamicResource Kpi4Text}" CardBackground="{DynamicResource Kpi4Background}" />
+                </UniformGrid>
+
+                <organisms:MonthChart DataContext="{Binding ByMonth}" Tag="{StaticResource Dashboard.ByMonth}" />
+                <UniformGrid Columns="2" Margin="-8,0">
+                    <organisms:BarList Margin="8,0" DataContext="{Binding ByUnit}" Tag="{StaticResource Dashboard.ByUnit}" />
+                    <organisms:BarList Margin="8,0" DataContext="{Binding BySector}" Tag="{StaticResource Dashboard.BySector}" />
+                </UniformGrid>
+            </StackPanel>
+        </ScrollViewer>
+    </DockPanel>
 </UserControl>

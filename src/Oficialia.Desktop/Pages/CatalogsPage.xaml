@@ -1,0 +1,69 @@
+<!--
+  Page: Catálogos (admin). DataContext = CatalogsPageViewModel.
+  [ choose catalog + table | editor ]
+-->
+<UserControl x:Class="Oficialia.Desktop.Pages.CatalogsPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="320" />
+        </Grid.ColumnDefinitions>
+
+        <DockPanel Margin="0,0,16,0">
+            <TextBlock DockPanel.Dock="Top" Style="{StaticResource Text.Error}" Text="{Binding ErrorMessage}" Margin="{StaticResource GapMedium}" />
+            <TextBlock DockPanel.Dock="Top" Style="{StaticResource Text.Success}" Text="{Binding SuccessMessage}" Margin="{StaticResource GapMedium}" />
+            <ContentControl DockPanel.Dock="Top" Style="{StaticResource BusyIndicator}" Margin="{StaticResource GapMedium}" />
+            <DockPanel DockPanel.Dock="Top" Margin="{StaticResource GapMedium}">
+                <Button DockPanel.Dock="Right" Style="{StaticResource Button.Secondary}" Margin="12,0,0,0" Command="{Binding NewCommand}"
+                        Content="{StaticResource Admin.New}" />
+                <ComboBox ItemsSource="{Binding Catalogs}" SelectedItem="{Binding SelectedCatalog}" DisplayMemberPath="Name"
+                          AutomationProperties.Name="{StaticResource Admin.Catalog}" />
+            </DockPanel>
+            <Border Style="{StaticResource TableCard}">
+                <DataGrid Style="{StaticResource Table}" ItemsSource="{Binding Items}" SelectedItem="{Binding SelectedItem}"
+                          AutomationProperties.Name="{StaticResource Admin.Catalog}">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="{StaticResource Admin.Name}" Width="*" CanUserSort="False"
+                                            Binding="{Binding Name, Mode=OneWay}" ElementStyle="{StaticResource TableText}" />
+                        <DataGridTextColumn Header="{StaticResource Admin.Order}" Width="72" CanUserSort="False"
+                                            Binding="{Binding SortOrder, Mode=OneWay}" ElementStyle="{StaticResource TableText}" />
+                        <DataGridTemplateColumn Header="{StaticResource Documents.Status}" Width="96" CanUserSort="False">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock x:Name="State" Text="{StaticResource Admin.Active}" />
+                                    <DataTemplate.Triggers>
+                                        <DataTrigger Binding="{Binding IsActive}" Value="False">
+                                            <Setter TargetName="State" Property="Text" Value="{StaticResource Admin.Inactive}" />
+                                            <Setter TargetName="State" Property="Foreground" Value="{DynamicResource TextSecondary}" />
+                                        </DataTrigger>
+                                    </DataTemplate.Triggers>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </Border>
+        </DockPanel>
+
+        <ScrollViewer Grid.Column="1" VerticalScrollBarVisibility="Auto" Focusable="False">
+            <HeaderedContentControl Style="{StaticResource FormSection}" VerticalAlignment="Top" Header="{Binding EditorTitle}">
+                <StackPanel>
+                    <HeaderedContentControl Style="{StaticResource FormField}" Header="{StaticResource Admin.Name}" Tag="{Binding Errors[Name]}">
+                        <TextBox Text="{Binding Name, UpdateSourceTrigger=PropertyChanged}" MaxLength="200" />
+                    </HeaderedContentControl>
+                    <HeaderedContentControl Style="{StaticResource FormField}" Header="{StaticResource Admin.OrderHint}" Tag="{Binding Errors[SortOrder]}">
+                        <TextBox Text="{Binding SortOrder, UpdateSourceTrigger=PropertyChanged}" MaxLength="5" />
+                    </HeaderedContentControl>
+                    <CheckBox IsChecked="{Binding IsActive}" Content="{StaticResource Admin.IsActive}" Margin="{StaticResource GapMedium}" />
+                    <StackPanel Orientation="Horizontal" Margin="{StaticResource GapMedium}">
+                        <Button Style="{StaticResource Button.Primary}" IsDefault="True" Command="{Binding SaveCommand}" Content="{StaticResource Form.Save}" />
+                        <Button Style="{StaticResource Button.Ghost}" Margin="8,0,0,0" Command="{Binding NewCommand}" Content="{StaticResource Admin.Cancel}" />
+                    </StackPanel>
+                    <TextBlock Style="{StaticResource Text.Caption}" Text="{StaticResource Admin.CatalogNote}" Margin="{StaticResource GapMedium}" />
+                </StackPanel>
+            </HeaderedContentControl>
+        </ScrollViewer>
+    </Grid>
+</UserControl>

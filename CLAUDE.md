@@ -195,6 +195,7 @@ gray `#F3F3F3` / `#DEE2E6`. The rest are derived for contrast.
 | `Warning` | `#8A5A00` | `#F2B84B` |
 | `Info` | `#1F5FA8` | `#8FB8E8` |
 | `DangerText` | `#C1121F` | `#FF9A9A` |
+| `ChartBar` | `#9B2247` | `#E6D194` |
 | `Kpi1Background` | `#611232` | `#611232` |
 | `Kpi1Text` | `#FFFFFF` | `#FFFFFF` |
 | `Kpi2Background` | `#1E5B4F` | `#1E5B4F` |

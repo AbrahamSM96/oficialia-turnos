@@ -23,6 +23,8 @@ public sealed record Volante
     public required string Annexes { get; init; }
     public required IReadOnlyList<VolanteUnit> Units { get; init; }
 
+    public required int Year { get; init; }
+
     // Official phrase of the year ("2026, Año de…"); "" for years without one configured.
     public required string Motto { get; init; }
 }
@@ -59,6 +61,7 @@ public sealed class VolanteBuilder(CatalogCache catalogs, YearMottos mottos)
         Summary = d.Summary ?? "",
         Annexes = UiText.Join(" · ", d.AnnexPages is { } pages ? string.Format(CultureInfo.InvariantCulture, UiText.Pages, pages) : null, d.AnnexNote),
         Units = d.Assignments.ConvertAll(a => new VolanteUnit(a.OrganizationalUnitName, a.Instruction ?? "")),
+        Year = d.Year,
         Motto = mottos.ByYear.GetValueOrDefault(d.Year.ToString(CultureInfo.InvariantCulture)) ?? "",
     };
 }

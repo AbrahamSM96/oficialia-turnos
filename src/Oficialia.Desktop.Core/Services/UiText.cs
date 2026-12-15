@@ -31,6 +31,24 @@ public static class UiText
     public const string DarkMode = "Modo oscuro";
     public const string LightMode = "Modo claro";
 
+    // Dashboard charts.
+    public const string OtherUnits = "Otras {0} áreas";
+    public const string OtherSectors = "Otros {0} sectores";
+    public const string BarDetail = "{0}: {1:N0} oficios";
+    public const string BarDetailOne = "{0}: 1 oficio";
+
+    // Administration.
+    public const string NewItem = "Nuevo elemento";
+    public const string EditItem = "Editar elemento";
+    public const string NewUser = "Nuevo usuario";
+    public const string EditUser = "Editar usuario";
+    public const string TemporaryPassword = "Contraseña temporal (mínimo 8 caracteres)";
+    public const string NewTemporaryPassword = "Nueva contraseña temporal (vacío = no cambiarla)";
+    public const string ItemSaved = "Se guardó «{0}».";
+    public const string Active = "Activo";
+    public const string Inactive = "Inactivo";
+    public const string Never = "Nunca";
+
     // Document list. "Todos"/"Todas" agrees with the filter's noun (sector / área).
     public const string AllMasculine = "Todos";
     public const string AllFeminine = "Todas";

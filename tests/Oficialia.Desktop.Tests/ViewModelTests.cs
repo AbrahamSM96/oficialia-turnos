@@ -25,8 +25,8 @@ public sealed class ViewModelTests
             .Register(() => new ShellViewModel(_session, _factory, _catalogs, _messenger, new FakeTheme()))
             .Register(() => new DashboardPageViewModel(_api))
             .Register(() => new DocumentsPageViewModel(_api, _catalogs, _messenger))
-            .Register(() => new CatalogsPageViewModel())
-            .Register(() => new UsersPageViewModel());
+            .Register(() => new CatalogsPageViewModel(_api, _catalogs, new FakeDialogs()))
+            .Register(() => new UsersPageViewModel(_api, new FakeDialogs()));
     }
 
     private MainViewModel StartApp()

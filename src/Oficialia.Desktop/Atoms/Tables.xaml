@@ -107,4 +107,13 @@
         <Setter Property="VirtualizingPanel.VirtualizationMode" Value="Recycling" />
     </Style>
 
+    <!-- Rounded panel around a table. -->
+    <Style x:Key="TableCard" TargetType="Border">
+        <Setter Property="Background" Value="{DynamicResource PanelBackground}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource Border}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="{StaticResource CardRadius}" />
+        <Setter Property="Padding" Value="0,0,0,8" />
+    </Style>
+
 </ResourceDictionary>
