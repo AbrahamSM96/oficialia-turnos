@@ -39,7 +39,8 @@ public sealed class DocumentQueryBuilder
         .OrderBy(query.SortBy, query.SortDescending ?? true)
         .Paging(query.Page ?? 1, query.PageSize ?? 50);
 
-    // Free text over folio, document number, summary, sender and entity, ignoring
+    // Free text over folio, document number, summary, sender (with position and area: many
+    // legacy rows name the institution only there) and entity, ignoring
     // accents and case (unaccent, see V003).
     public DocumentQueryBuilder Search(string? text)
     {
@@ -55,7 +56,7 @@ public sealed class DocumentQueryBuilder
         _conditions.Add(
             """
             unaccent(lower(concat_ws(' ', d.folio, d.document_number, d.summary,
-                s.first_name, s.paternal_surname, s.maternal_surname, e.name)))
+                s.first_name, s.paternal_surname, s.maternal_surname, s.position, s.area, e.name)))
             LIKE unaccent(lower(@search))
             """);
         return this;

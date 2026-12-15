@@ -203,6 +203,25 @@ public sealed class DocumentTests(PostgresFixture db) : ApiTestBase(db)
         Assert.Equal("Persona Ficticia", page1.Items[0].SenderName);
     }
 
+    // Many real documents name the institution only in the sender's area or position.
+    [Fact]
+    public async Task Search_also_covers_the_sender_area_and_position()
+    {
+        using var client = await LoggedInClientAsync(Roles.Capturista);
+        var token = Unique("tribunal");
+        var byArea = NewDocument(NewYear());
+        byArea.Sender.Area = $"Área {token}";
+        var byPosition = NewDocument(NewYear());
+        byPosition.Sender.Position = $"Secretario {token}";
+        await CreateAsync(client, byArea);
+        await CreateAsync(client, byPosition);
+
+        var result = await client.GetFromJsonAsync<PagedResult<DocumentListItemDto>>(
+            $"/api/documents?search={Uri.EscapeDataString(token)}");
+
+        Assert.Equal(2, result!.TotalCount);
+    }
+
     [Fact]
     public async Task List_can_be_filtered_by_area_and_year()
     {

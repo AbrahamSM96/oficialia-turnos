@@ -38,7 +38,10 @@ for the analysis of the legacy database.
 
 ## Migrating the Access data
 
-Needs mdbtools (`brew install mdbtools`) and an **empty** database (run `./db/reset-dev.sh` first).
+Needs an **empty** database (run `./db/reset-dev.sh` first) and a way to read the Access file:
+
+- Windows: 64-bit Microsoft Access, or the free "Access Database Engine 2016 Redistributable" (x64).
+- macOS/Linux: mdbtools (`brew install mdbtools`).
 
 ```
 dotnet run --project src/Oficialia.Migrator -- \

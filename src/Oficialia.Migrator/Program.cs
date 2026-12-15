@@ -30,7 +30,11 @@ var loader = new PostgresLoader(options.Connection);
 var officeTimeZone = TimeZoneInfo.FindSystemTimeZoneById("America/Mexico_City");
 
 Console.WriteLine($"Reading {options.Accdb}...");
-var legacyRows = await new MdbExportSource(options.Accdb).ReadRowsAsync(cancel.Token);
+// Strategy pattern: same rows, read with the tool each operating system has.
+ILegacySource source = OperatingSystem.IsWindows()
+    ? new AccessDriverSource(options.Accdb)
+    : new MdbExportSource(options.Accdb);
+var legacyRows = await source.ReadRowsAsync(cancel.Token);
 Console.WriteLine($"  {legacyRows.Count} rows.");
 
 Console.WriteLine("Cleaning...");

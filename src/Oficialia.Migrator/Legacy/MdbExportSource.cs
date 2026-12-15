@@ -49,45 +49,7 @@ public sealed class MdbExportSource(string accdbPath) : ILegacySource
                     index.TryGetValue(column, out var i) ? (i < record.Length ? record[i] : "")
                     : throw new InvalidOperationException($"Column '{column}' not found in Principal.");
 
-                rows.Add(new LegacyRow
-                {
-                    RowNumber = rows.Count + 1,
-                    Folio = Get("Folio"),
-                    Turno = Get("Turno"),
-                    Paterno = Get("Paterno"),
-                    Materno = Get("Materno"),
-                    Nombre = Get("Nombre"),
-                    CargoEnvia = Get("Cargo envía"),
-                    UaEnvia = Get("UA Envía"),
-                    AreaEnvia = Get("Area envía"),
-                    Telefono = Get("Teléfono"),
-                    NumDocumento = Get("Num Documento"),
-                    FechaDocumento = Get("Fecha Documento"),
-                    FechaRecibido = Get("Fecha Recibido"),
-                    FechaTurnado = Get("Fecha turnado"),
-                    ResumenAsunto = Get("Resumen asunto"),
-                    InformacionComplementaria = Get("Informacion Complementaria"),
-                    TipoAsunto = Get("Tipo asunto"),
-                    Anexos = Get("Anexos"),
-                    Prioridad = Get("Prioridad"),
-                    Destinatario = Get("Destinatario"),
-                    Region = Get("Región"),
-                    Municipio = Get("Municipio"),
-                    Sector = Get("Sector"),
-                    Area = Get("Área"),
-                    Especificar = Get("Especificar"),
-                    Localidad = Get("Localidad"),
-                    RemitidoA = Get("Remitido a"),
-                    AreaRemitido = Get("Area remitido"),
-                    Instruccion = Get("Instrucción"),
-                    Hipervinculo = Get("Hipervinculo"),
-                    LinkAVolante = Get("Link a volante"),
-                    FechaLim = Get("Fecha Lim"),
-                    QuienRecibe = Get("Quíen Recibe"),
-                    FechaDeEntrega = Get("Fecha de Entrega"),
-                    EntregoRespuesta = Get("Entregó Respuesta"),
-                    Recibe = Get("Recibe"),
-                });
+                rows.Add(LegacyRow.FromColumns(rows.Count + 1, Get));
             }
         }
 

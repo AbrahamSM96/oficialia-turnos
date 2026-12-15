@@ -61,4 +61,46 @@ public sealed class LegacyRow
     public string FechaDeEntrega { get; init; } = "";
     public string EntregoRespuesta { get; init; } = "";
     public string Recibe { get; init; } = "";
+
+    // Access column names -> properties, in one place for every reader.
+    // "get" returns the raw text of a column given its Access name.
+    public static LegacyRow FromColumns(int rowNumber, Func<string, string> get) => new()
+    {
+        RowNumber = rowNumber,
+        Folio = get("Folio"),
+        Turno = get("Turno"),
+        Paterno = get("Paterno"),
+        Materno = get("Materno"),
+        Nombre = get("Nombre"),
+        CargoEnvia = get("Cargo envía"),
+        UaEnvia = get("UA Envía"),
+        AreaEnvia = get("Area envía"),
+        Telefono = get("Teléfono"),
+        NumDocumento = get("Num Documento"),
+        FechaDocumento = get("Fecha Documento"),
+        FechaRecibido = get("Fecha Recibido"),
+        FechaTurnado = get("Fecha turnado"),
+        ResumenAsunto = get("Resumen asunto"),
+        InformacionComplementaria = get("Informacion Complementaria"),
+        TipoAsunto = get("Tipo asunto"),
+        Anexos = get("Anexos"),
+        Prioridad = get("Prioridad"),
+        Destinatario = get("Destinatario"),
+        Region = get("Región"),
+        Municipio = get("Municipio"),
+        Sector = get("Sector"),
+        Area = get("Área"),
+        Especificar = get("Especificar"),
+        Localidad = get("Localidad"),
+        RemitidoA = get("Remitido a"),
+        AreaRemitido = get("Area remitido"),
+        Instruccion = get("Instrucción"),
+        Hipervinculo = get("Hipervinculo"),
+        LinkAVolante = get("Link a volante"),
+        FechaLim = get("Fecha Lim"),
+        QuienRecibe = get("Quíen Recibe"),
+        FechaDeEntrega = get("Fecha de Entrega"),
+        EntregoRespuesta = get("Entregó Respuesta"),
+        Recibe = get("Recibe"),
+    };
 }
