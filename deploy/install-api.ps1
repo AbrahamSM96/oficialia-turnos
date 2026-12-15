@@ -205,8 +205,10 @@ if ($LASTEXITCODE -ne 0) { throw "No se pudieron dar permisos en $FilesRoot" }
 
 Step 'Guardando la configuración privada del servidor'
 $config = [ordered]@{
+    # SSL and GSS (Kerberos) encryption off: the database is on this same PC, and as a service
+    # Windows waits for a Kerberos attempt until the connection times out.
     ConnectionStrings = [ordered]@{
-        Oficialia = "Host=localhost;Port=5432;Database=oficialia;Username=oficialia;Password=$dbPassword"
+        Oficialia = "Host=localhost;Port=5432;Database=oficialia;Username=oficialia;Password=$dbPassword;SSL Mode=Disable;GSS Encryption Mode=Disable"
     }
     Jwt = [ordered]@{ SigningKey = (New-Secret 64) }
     Files = [ordered]@{
