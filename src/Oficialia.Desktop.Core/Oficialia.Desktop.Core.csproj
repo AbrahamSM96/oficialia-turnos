@@ -1,0 +1,23 @@
+﻿<!-- Everything of the desktop client that is NOT drawing pixels: ViewModels, the API
+     client, the session and the catalog cache. Plain net10.0 (no WPF), so it builds,
+     runs and is tested on macOS too. The WPF project (Oficialia.Desktop) only adds
+     the XAML views on top of it. -->
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>Oficialia.Desktop.Core</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Oficialia.Shared\Oficialia.Shared.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- MVVM helpers: ObservableObject (INotifyPropertyChanged), [ObservableProperty],
+         [RelayCommand] and the messenger (Observer pattern between screens). -->
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+  </ItemGroup>
+
+</Project>

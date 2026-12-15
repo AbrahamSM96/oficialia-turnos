@@ -1,0 +1,28 @@
+<!--
+  Molecule: label + input, stacked. Combines atoms (caption text + any input).
+  Usage:
+    <HeaderedContentControl Style="{StaticResource FormField}" Header="Usuario">
+        <TextBox Text="{Binding Username}" />
+    </HeaderedContentControl>
+-->
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <Style x:Key="FormField" TargetType="HeaderedContentControl">
+        <Setter Property="Margin" Value="{StaticResource GapMedium}" />
+        <Setter Property="Focusable" Value="False" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="HeaderedContentControl">
+                    <StackPanel>
+                        <TextBlock Style="{StaticResource Text.Caption}"
+                                   Text="{TemplateBinding Header}"
+                                   Margin="{StaticResource GapSmall}" />
+                        <ContentPresenter />
+                    </StackPanel>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+</ResourceDictionary>

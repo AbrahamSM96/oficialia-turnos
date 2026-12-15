@@ -1,0 +1,61 @@
+<!--
+  Design tokens: every color of the app, defined ONCE (CLAUDE.md "UI design system").
+  Views never write hex values; they use these keys, e.g. Background="{StaticResource PanelBackground}".
+
+  po:Freeze="True" freezes each brush: WPF then skips change tracking for it, which saves
+  CPU and memory on the old office PCs.
+-->
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:po="http://schemas.microsoft.com/winfx/2006/xaml/presentation/options"
+                    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+                    mc:Ignorable="po">
+
+    <!-- Surfaces -->
+    <SolidColorBrush x:Key="WindowBackground" Color="#180B3B" po:Freeze="True" />
+    <SolidColorBrush x:Key="SidebarBackground" Color="#1E0D48" po:Freeze="True" />
+    <SolidColorBrush x:Key="PanelBackground" Color="#1E0D46" po:Freeze="True" />
+    <SolidColorBrush x:Key="NavSelectedBackground" Color="#260D62" po:Freeze="True" />
+    <!-- Derived (not in the original palette): input fields and hover, a step darker/lighter. -->
+    <SolidColorBrush x:Key="InputBackground" Color="#150838" po:Freeze="True" />
+    <SolidColorBrush x:Key="HoverBackground" Color="#2A1670" po:Freeze="True" />
+
+    <!-- Accent and text -->
+    <SolidColorBrush x:Key="AccentPrimary" Color="#DA73D8" po:Freeze="True" />
+    <SolidColorBrush x:Key="TextPrimary" Color="#F2F0FA" po:Freeze="True" />
+    <SolidColorBrush x:Key="TextSecondary" Color="#9A93C4" po:Freeze="True" />
+    <SolidColorBrush x:Key="Border" Color="#2E1C66" po:Freeze="True" />
+
+    <!-- Status -->
+    <SolidColorBrush x:Key="Success" Color="#3DDC97" po:Freeze="True" />
+    <SolidColorBrush x:Key="Warning" Color="#FBB040" po:Freeze="True" />
+    <SolidColorBrush x:Key="Danger" Color="#F2367D" po:Freeze="True" />
+    <!-- Derived: Danger is too dark for small text on these backgrounds (WCAG AA needs 4.5:1),
+         so error messages use this lighter pink (~7:1). -->
+    <SolidColorBrush x:Key="DangerText" Color="#FF8FB3" po:Freeze="True" />
+
+    <!-- KPI card gradients (top-left to bottom-right) -->
+    <LinearGradientBrush x:Key="GradientViolet" StartPoint="0,0" EndPoint="1,1" po:Freeze="True">
+        <GradientStop Color="#6D5AF1" Offset="0" />
+        <GradientStop Color="#6C8EF3" Offset="1" />
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="GradientCyan" StartPoint="0,0" EndPoint="1,1" po:Freeze="True">
+        <GradientStop Color="#61A9F0" Offset="0" />
+        <GradientStop Color="#48D2E7" Offset="1" />
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="GradientPink" StartPoint="0,0" EndPoint="1,1" po:Freeze="True">
+        <GradientStop Color="#FA5495" Offset="0" />
+        <GradientStop Color="#FA779D" Offset="1" />
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="GradientMagenta" StartPoint="0,0" EndPoint="1,1" po:Freeze="True">
+        <GradientStop Color="#E277CC" Offset="0" />
+        <GradientStop Color="#EF84B5" Offset="1" />
+    </LinearGradientBrush>
+
+    <!-- Chart series, in order (used in phase 5) -->
+    <SolidColorBrush x:Key="ChartSeries1" Color="#44D8E5" po:Freeze="True" />
+    <SolidColorBrush x:Key="ChartSeries2" Color="#F2367D" po:Freeze="True" />
+    <SolidColorBrush x:Key="ChartSeries3" Color="#FBB040" po:Freeze="True" />
+    <SolidColorBrush x:Key="ChartSeries4" Color="#7B4CF5" po:Freeze="True" />
+
+</ResourceDictionary>

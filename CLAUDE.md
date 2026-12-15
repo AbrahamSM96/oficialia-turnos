@@ -67,11 +67,13 @@ Keep ASP.NET/Microsoft.Extensions packages on 10.0.x (11.x targets .NET 11).
 /src
   Oficialia.Shared/      net10.0         DTOs, enums, validation rules
   Oficialia.Api/         net10.0         HTTP API, auth, folio generation, audit, file serving
-  Oficialia.Desktop/     net10.0-windows WPF client (MVVM)
+  Oficialia.Desktop.Core/ net10.0        Client logic: ViewModels, ApiClient, session, catalog cache (no WPF, testable on macOS)
+  Oficialia.Desktop/     net10.0-windows WPF views only: themes, atoms..pages (atomic design), composition root
   Oficialia.Migrator/    net10.0         One-off Access -> PostgreSQL migration + data cleaning
 /tests
   Oficialia.Api.Tests/
   Oficialia.Migrator.Tests/
+  Oficialia.Desktop.Tests/   ViewModels + ApiClient (run on macOS)
 /db/migrations/          V001__init.sql, V002__..., applied in order
 /docs/                   analysis, decisions (ADRs), user guide
 /legacy/                 the .accdb file — GITIGNORED, never commit

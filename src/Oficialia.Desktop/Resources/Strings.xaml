@@ -1,0 +1,45 @@
+<!--
+  Fixed texts of the screens, in Spanish (es-MX). CLAUDE.md: UI text lives in resource
+  dictionaries, never hardcoded in views. Usage: Text="{StaticResource Login.Title}".
+  Texts produced by ViewModels (errors, menu titles) are in Desktop.Core/Services/UiText.cs.
+-->
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=System.Runtime">
+
+    <sys:String x:Key="App.Title">Oficialía de Partes</sys:String>
+    <sys:String x:Key="App.Subtitle">Secretaría de Bienestar · Hidalgo</sys:String>
+
+    <!-- Login -->
+    <sys:String x:Key="Login.Title">Iniciar sesión</sys:String>
+    <sys:String x:Key="Login.Username">Usuario</sys:String>
+    <sys:String x:Key="Login.Password">Contraseña</sys:String>
+    <sys:String x:Key="Login.Submit">Entrar</sys:String>
+    <sys:String x:Key="Common.Loading">Cargando…</sys:String>
+
+    <!-- Change password -->
+    <sys:String x:Key="ChangePassword.Title">Cambia tu contraseña</sys:String>
+    <sys:String x:Key="ChangePassword.Hint">Tu contraseña es temporal. Elige una nueva de al menos 8 caracteres.</sys:String>
+    <sys:String x:Key="ChangePassword.Current">Contraseña actual</sys:String>
+    <sys:String x:Key="ChangePassword.New">Nueva contraseña</sys:String>
+    <sys:String x:Key="ChangePassword.Confirm">Confirma la nueva contraseña</sys:String>
+    <sys:String x:Key="ChangePassword.Submit">Guardar contraseña</sys:String>
+    <sys:String x:Key="Common.Exit">Salir</sys:String>
+
+    <!-- Shell -->
+    <sys:String x:Key="Shell.Logout">Cerrar sesión</sys:String>
+
+    <!-- Dashboard -->
+    <sys:String x:Key="Dashboard.Today">Recibidos hoy</sys:String>
+    <sys:String x:Key="Dashboard.Month">Este mes</sys:String>
+    <sys:String x:Key="Dashboard.Year">Este año</sys:String>
+    <sys:String x:Key="Dashboard.Pending">Por turnar</sys:String>
+
+    <!-- Pages not built yet -->
+    <sys:String x:Key="Placeholder.Text">Esta sección estará disponible en la siguiente fase.</sys:String>
+
+    <!-- Global error dialog -->
+    <sys:String x:Key="Error.Title">Oficialía de Partes</sys:String>
+    <sys:String x:Key="Error.Unexpected">Ocurrió un error inesperado. Si se repite, avisa al administrador.</sys:String>
+
+</ResourceDictionary>

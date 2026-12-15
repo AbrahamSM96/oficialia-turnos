@@ -1,0 +1,28 @@
+<!--
+  Page: Inicio. DataContext = DashboardPageViewModel.
+  Four KPI cards (molecules). Charts per area/sector/month come in phase 5.
+-->
+<UserControl x:Class="Oficialia.Desktop.Pages.DashboardPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:molecules="clr-namespace:Oficialia.Desktop.Molecules">
+    <StackPanel>
+        <TextBlock Style="{StaticResource Text.Error}" Text="{Binding ErrorMessage}" Margin="{StaticResource GapMedium}" />
+
+        <!-- 4 equal columns that grow with the window -->
+        <UniformGrid Columns="4">
+            <molecules:KpiCard Margin="0,0,12,0" Title="{StaticResource Dashboard.Today}"
+                               Value="{Binding Dashboard.ReceivedToday, FallbackValue='–'}"
+                               CardBackground="{StaticResource GradientViolet}" />
+            <molecules:KpiCard Margin="6,0" Title="{StaticResource Dashboard.Month}"
+                               Value="{Binding Dashboard.ReceivedThisMonth, FallbackValue='–'}"
+                               CardBackground="{StaticResource GradientCyan}" />
+            <molecules:KpiCard Margin="6,0" Title="{StaticResource Dashboard.Year}"
+                               Value="{Binding Dashboard.ReceivedThisYear, FallbackValue='–'}"
+                               CardBackground="{StaticResource GradientPink}" />
+            <molecules:KpiCard Margin="12,0,0,0" Title="{StaticResource Dashboard.Pending}"
+                               Value="{Binding Dashboard.PendingAssignment, FallbackValue='–'}"
+                               CardBackground="{StaticResource GradientMagenta}" />
+        </UniformGrid>
+    </StackPanel>
+</UserControl>

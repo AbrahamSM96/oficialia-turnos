@@ -1,0 +1,17 @@
+<!-- Design tokens: font and text sizes. Segoe UI is built into Windows. -->
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=System.Runtime">
+
+    <FontFamily x:Key="AppFont">Segoe UI</FontFamily>
+    <!-- Icon font built into Windows 10: menu icons are characters, not image files. -->
+    <FontFamily x:Key="IconFont">Segoe MDL2 Assets</FontFamily>
+
+    <sys:Double x:Key="FontSizeCaption">12</sys:Double>
+    <sys:Double x:Key="FontSizeBody">14</sys:Double>
+    <sys:Double x:Key="FontSizeSubtitle">16</sys:Double>
+    <sys:Double x:Key="FontSizeTitle">22</sys:Double>
+    <sys:Double x:Key="FontSizeDisplay">32</sys:Double>
+    <sys:Double x:Key="FontSizeIcon">16</sys:Double>
+
+</ResourceDictionary>

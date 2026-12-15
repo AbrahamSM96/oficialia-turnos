@@ -1,10 +1,17 @@
-<!-- Main window layout, written in XAML (an XML language that describes the UI).
-     It will hold the sidebar and the content area of each screen in phase 4. -->
+<!--
+  The only window. It shows MainViewModel.Current (login, change password or the shell);
+  ViewMappings.xaml decides which view draws each one.
+  TextFormattingMode="Display" renders crisper text on the office monitors.
+-->
 <Window x:Class="Oficialia.Desktop.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="Oficialía de Partes"
-        Width="1280" Height="800"
-        WindowStartupLocation="CenterScreen">
-    <Grid />
+        Title="{StaticResource App.Title}"
+        Width="1280" Height="800" MinWidth="1024" MinHeight="640"
+        WindowStartupLocation="CenterScreen"
+        Background="{StaticResource WindowBackground}"
+        FontFamily="{StaticResource AppFont}"
+        UseLayoutRounding="True"
+        TextOptions.TextFormattingMode="Display">
+    <ContentControl Content="{Binding Current}" Focusable="False" />
 </Window>

@@ -1,0 +1,19 @@
+<!-- Design tokens: spacing and corner radius, so every screen uses the same rhythm. -->
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- Rounded corners: 10–12 px on cards (CLAUDE.md), smaller on inputs and buttons. -->
+    <CornerRadius x:Key="CardRadius">12</CornerRadius>
+    <CornerRadius x:Key="ControlRadius">8</CornerRadius>
+
+    <!-- Inner padding -->
+    <Thickness x:Key="CardPadding">24</Thickness>
+    <Thickness x:Key="ControlPadding">12,8</Thickness>
+    <Thickness x:Key="PagePadding">32,24</Thickness>
+
+    <!-- Space below a block (label, field, section) -->
+    <Thickness x:Key="GapSmall">0,0,0,4</Thickness>
+    <Thickness x:Key="GapMedium">0,0,0,16</Thickness>
+    <Thickness x:Key="GapLarge">0,0,0,24</Thickness>
+
+</ResourceDictionary>

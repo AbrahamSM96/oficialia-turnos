@@ -51,6 +51,15 @@ dotnet run --project src/Oficialia.Migrator -- \
 Remove it to load the data; everything is inserted in one transaction. Names typed in different
 ways are unified in `src/Oficialia.Migrator/Cleaning/NameAliases.cs`.
 
+## Trying the desktop client on Windows
+
+The WPF client builds and publishes on macOS, but only runs on Windows (a VM or an office PC).
+
+1. Find your Mac's IP: `ipconfig getifaddr en0` (e.g. `192.168.1.20`).
+2. Run the API reachable from other machines: `dotnet run --project src/Oficialia.Api --launch-profile lan`.
+3. Build the client pointing to it: `./scripts/publish-desktop.sh http://192.168.1.20:5102/`.
+4. Copy `artifacts/Oficialia-win-x64.zip` to Windows, unzip, run `Oficialia.exe`.
+
 The Desktop project **builds** on any OS, but the WPF client only **runs** on Windows
 (a Windows VM or PC is needed to try it).
 

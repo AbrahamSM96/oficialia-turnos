@@ -1,0 +1,21 @@
+<!--
+  Molecule: dashboard number card (gradient background, caption + big number).
+  Usage: <molecules:KpiCard Title="Recibidos hoy" Value="{Binding ...}" CardBackground="{StaticResource GradientViolet}" />
+  Depth comes from the gradient, not from a shadow effect (cheaper on old PCs).
+-->
+<UserControl x:Class="Oficialia.Desktop.Molecules.KpiCard"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Name="Self">
+    <Border Background="{Binding CardBackground, ElementName=Self}"
+            CornerRadius="{StaticResource CardRadius}"
+            Padding="20,16"
+            MinHeight="110">
+        <StackPanel VerticalAlignment="Center">
+            <TextBlock Style="{StaticResource Text.Body}" Opacity="0.9"
+                       Text="{Binding Title, ElementName=Self}" />
+            <TextBlock Style="{StaticResource Text.Display}" Margin="0,6,0,0"
+                       Text="{Binding Value, ElementName=Self}" />
+        </StackPanel>
+    </Border>
+</UserControl>

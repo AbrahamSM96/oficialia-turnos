@@ -1,0 +1,41 @@
+<!--
+  Which view displays which ViewModel. When a ContentControl's Content is, for example,
+  a LoginViewModel, WPF finds the DataTemplate for that type here and shows LoginPage
+  with the ViewModel as its DataContext. This is how navigation works without the
+  ViewModels knowing anything about views.
+-->
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:vm="clr-namespace:Oficialia.Desktop.Core.ViewModels;assembly=Oficialia.Desktop.Core"
+                    xmlns:pagesVm="clr-namespace:Oficialia.Desktop.Core.ViewModels.Pages;assembly=Oficialia.Desktop.Core"
+                    xmlns:pages="clr-namespace:Oficialia.Desktop.Pages"
+                    xmlns:templates="clr-namespace:Oficialia.Desktop.Templates">
+
+    <DataTemplate DataType="{x:Type vm:LoginViewModel}">
+        <pages:LoginPage />
+    </DataTemplate>
+
+    <DataTemplate DataType="{x:Type vm:ChangePasswordViewModel}">
+        <pages:ChangePasswordPage />
+    </DataTemplate>
+
+    <DataTemplate DataType="{x:Type vm:ShellViewModel}">
+        <templates:ShellLayout />
+    </DataTemplate>
+
+    <DataTemplate DataType="{x:Type pagesVm:DashboardPageViewModel}">
+        <pages:DashboardPage />
+    </DataTemplate>
+
+    <!-- Same placeholder for the three pages built in phase 5. -->
+    <DataTemplate DataType="{x:Type pagesVm:DocumentsPageViewModel}">
+        <pages:PlaceholderPage />
+    </DataTemplate>
+    <DataTemplate DataType="{x:Type pagesVm:CatalogsPageViewModel}">
+        <pages:PlaceholderPage />
+    </DataTemplate>
+    <DataTemplate DataType="{x:Type pagesVm:UsersPageViewModel}">
+        <pages:PlaceholderPage />
+    </DataTemplate>
+
+</ResourceDictionary>

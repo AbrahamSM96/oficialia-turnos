@@ -1,6 +1,7 @@
+<!-- WPF desktop client for the office PCs (Windows 10): XAML views and styles only.
+     The logic lives in Oficialia.Desktop.Core. -->
 <Project Sdk="Microsoft.NET.Sdk">
 
-  <!-- WPF desktop client for the office PCs (Windows 10). -->
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
     <!-- "-windows": WPF only exists on Windows. It still BUILDS on macOS thanks to
@@ -14,6 +15,17 @@
 
   <ItemGroup>
     <ProjectReference Include="..\Oficialia.Shared\Oficialia.Shared.csproj" />
+    <ProjectReference Include="..\Oficialia.Desktop.Core\Oficialia.Desktop.Core.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Dependency injection container: App.xaml.cs registers services and ViewModels. -->
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="10.0.16" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Client settings (API address), copied next to Oficialia.exe so IT can edit it. -->
+    <None Update="appsettings.json" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
 </Project>

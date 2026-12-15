@@ -1,0 +1,35 @@
+<!--
+  Page: login. DataContext = LoginViewModel.
+  Enter submits (IsDefault on the button). The cursor starts in the username box.
+-->
+<UserControl x:Class="Oficialia.Desktop.Pages.LoginPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:b="clr-namespace:Oficialia.Desktop.Behaviors"
+             FocusManager.FocusedElement="{Binding ElementName=UsernameBox}">
+    <ContentControl Style="{StaticResource CenteredCard}">
+        <StackPanel>
+            <TextBlock Style="{StaticResource Text.Title}" Text="{StaticResource App.Title}" />
+            <TextBlock Style="{StaticResource Text.Caption}" Text="{StaticResource App.Subtitle}" Margin="{StaticResource GapLarge}" />
+
+            <TextBlock Style="{StaticResource Text.Info}" Text="{Binding InfoMessage}" Margin="{StaticResource GapMedium}" />
+
+            <HeaderedContentControl Style="{StaticResource FormField}" Header="{StaticResource Login.Username}">
+                <TextBox x:Name="UsernameBox" Text="{Binding Username, UpdateSourceTrigger=PropertyChanged}" />
+            </HeaderedContentControl>
+
+            <HeaderedContentControl Style="{StaticResource FormField}" Header="{StaticResource Login.Password}">
+                <PasswordBox b:PasswordBoxAssistant.BoundPassword="{Binding Password, Mode=TwoWay}" />
+            </HeaderedContentControl>
+
+            <TextBlock Style="{StaticResource Text.Error}" Text="{Binding ErrorMessage}" Margin="{StaticResource GapMedium}" />
+
+            <Button Style="{StaticResource Button.Primary}" IsDefault="True" HorizontalAlignment="Stretch"
+                    Command="{Binding LoginCommand}" Content="{StaticResource Login.Submit}" />
+
+            <TextBlock Style="{StaticResource Text.Caption}" HorizontalAlignment="Center" Margin="0,12,0,0"
+                       Text="{StaticResource Common.Loading}"
+                       Visibility="{Binding IsBusy, Converter={StaticResource BoolToVisibility}}" />
+        </StackPanel>
+    </ContentControl>
+</UserControl>
