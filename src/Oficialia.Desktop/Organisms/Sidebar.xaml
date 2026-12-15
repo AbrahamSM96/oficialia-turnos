@@ -19,7 +19,8 @@
                 <StackPanel>
                     <TextBlock Style="{StaticResource Text.Body}" Text="{Binding Session.User.FullName}" />
                     <TextBlock Style="{StaticResource Text.Caption}" Text="{Binding Session.RoleDisplayName}" Margin="{StaticResource GapMedium}" />
-                    <Button Style="{StaticResource Button.Ghost}" HorizontalAlignment="Left"
+                    <!-- -13 = the button's padding + border: its text lines up with the name above. -->
+                    <Button Style="{StaticResource Button.Ghost}" HorizontalAlignment="Left" Margin="-13,0,0,0"
                             Command="{Binding LogoutCommand}" Content="{StaticResource Shell.Logout}" />
                 </StackPanel>
             </Border>

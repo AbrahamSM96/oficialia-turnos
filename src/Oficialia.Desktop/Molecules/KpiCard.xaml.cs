@@ -11,8 +11,10 @@ public partial class KpiCard : UserControl
     public static readonly DependencyProperty TitleProperty =
         DependencyProperty.Register(nameof(Title), typeof(string), typeof(KpiCard), new PropertyMetadata(""));
 
+    // Must be string, not object: a binding's StringFormat (e.g. N0 -> 1,387) is only applied
+    // when the target property is a string.
     public static readonly DependencyProperty ValueProperty =
-        DependencyProperty.Register(nameof(Value), typeof(object), typeof(KpiCard), new PropertyMetadata(null));
+        DependencyProperty.Register(nameof(Value), typeof(string), typeof(KpiCard), new PropertyMetadata(null));
 
     public static readonly DependencyProperty CardBackgroundProperty =
         DependencyProperty.Register(nameof(CardBackground), typeof(Brush), typeof(KpiCard), new PropertyMetadata(null));
@@ -25,9 +27,9 @@ public partial class KpiCard : UserControl
         set => SetValue(TitleProperty, value);
     }
 
-    public object? Value
+    public string? Value
     {
-        get => GetValue(ValueProperty);
+        get => (string?)GetValue(ValueProperty);
         set => SetValue(ValueProperty, value);
     }
 

@@ -6,15 +6,17 @@
 <UserControl x:Class="Oficialia.Desktop.Molecules.KpiCard"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             x:Name="Self">
+             x:Name="Self"
+             Foreground="{StaticResource TextPrimary}">
+    <!-- Foreground is light by default; bright cards override it with TextOnBright. -->
     <Border Background="{Binding CardBackground, ElementName=Self}"
             CornerRadius="{StaticResource CardRadius}"
             Padding="20,16"
             MinHeight="110">
         <StackPanel VerticalAlignment="Center">
-            <TextBlock Style="{StaticResource Text.Body}" Opacity="0.9"
+            <TextBlock Style="{StaticResource Text.Body}" Foreground="{Binding Foreground, ElementName=Self}"
                        Text="{Binding Title, ElementName=Self}" />
-            <TextBlock Style="{StaticResource Text.Display}" Margin="0,6,0,0"
+            <TextBlock Style="{StaticResource Text.Display}" Foreground="{Binding Foreground, ElementName=Self}" Margin="0,6,0,0"
                        Text="{Binding Value, ElementName=Self}" />
         </StackPanel>
     </Border>

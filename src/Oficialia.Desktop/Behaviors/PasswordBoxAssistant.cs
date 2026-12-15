@@ -9,17 +9,20 @@ namespace Oficialia.Desktop.Behaviors;
 //   <PasswordBox b:PasswordBoxAssistant.BoundPassword="{Binding Password, Mode=TwoWay}" />
 public static class PasswordBoxAssistant
 {
+    // The default must be null, NOT "": WPF only calls OnBoundPasswordChanged when the value
+    // changes. ViewModels start with "", so null -> "" triggers the first call, which is what
+    // subscribes to PasswordChanged. With a "" default the typed password was never read.
     public static readonly DependencyProperty BoundPasswordProperty =
         DependencyProperty.RegisterAttached("BoundPassword", typeof(string), typeof(PasswordBoxAssistant),
-            new FrameworkPropertyMetadata("", FrameworkPropertyMetadataOptions.BindsTwoWayByDefault, OnBoundPasswordChanged));
+            new FrameworkPropertyMetadata(null, FrameworkPropertyMetadataOptions.BindsTwoWayByDefault, OnBoundPasswordChanged));
 
     // Guards against an endless loop: box -> property -> box -> ...
     private static readonly DependencyProperty IsUpdatingProperty =
         DependencyProperty.RegisterAttached("IsUpdating", typeof(bool), typeof(PasswordBoxAssistant));
 
-    public static string GetBoundPassword(DependencyObject d) => (string)d.GetValue(BoundPasswordProperty);
+    public static string? GetBoundPassword(DependencyObject d) => (string?)d.GetValue(BoundPasswordProperty);
 
-    public static void SetBoundPassword(DependencyObject d, string value) => d.SetValue(BoundPasswordProperty, value);
+    public static void SetBoundPassword(DependencyObject d, string? value) => d.SetValue(BoundPasswordProperty, value);
 
     // ViewModel -> box (e.g. the ViewModel cleared the password after login).
     private static void OnBoundPasswordChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)

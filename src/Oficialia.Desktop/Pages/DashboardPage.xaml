@@ -9,20 +9,21 @@
     <StackPanel>
         <TextBlock Style="{StaticResource Text.Error}" Text="{Binding ErrorMessage}" Margin="{StaticResource GapMedium}" />
 
-        <!-- 4 equal columns that grow with the window -->
-        <UniformGrid Columns="4">
-            <molecules:KpiCard Margin="0,0,12,0" Title="{StaticResource Dashboard.Today}"
-                               Value="{Binding Dashboard.ReceivedToday, FallbackValue='–'}"
+        <!-- 4 equal columns that grow with the window. Each card has 8 px on both sides
+             (16 px between cards); the -8 margin lines the outer cards up with the title. -->
+        <UniformGrid Columns="4" Margin="-8,0">
+            <molecules:KpiCard Margin="8,0" Title="{StaticResource Dashboard.Today}"
+                               Value="{Binding Dashboard.ReceivedToday, StringFormat=N0, FallbackValue='–'}"
                                CardBackground="{StaticResource GradientViolet}" />
-            <molecules:KpiCard Margin="6,0" Title="{StaticResource Dashboard.Month}"
-                               Value="{Binding Dashboard.ReceivedThisMonth, FallbackValue='–'}"
-                               CardBackground="{StaticResource GradientCyan}" />
-            <molecules:KpiCard Margin="6,0" Title="{StaticResource Dashboard.Year}"
-                               Value="{Binding Dashboard.ReceivedThisYear, FallbackValue='–'}"
-                               CardBackground="{StaticResource GradientPink}" />
-            <molecules:KpiCard Margin="12,0,0,0" Title="{StaticResource Dashboard.Pending}"
-                               Value="{Binding Dashboard.PendingAssignment, FallbackValue='–'}"
-                               CardBackground="{StaticResource GradientMagenta}" />
+            <molecules:KpiCard Margin="8,0" Title="{StaticResource Dashboard.Month}"
+                               Value="{Binding Dashboard.ReceivedThisMonth, StringFormat=N0, FallbackValue='–'}"
+                               Foreground="{StaticResource TextOnBright}" CardBackground="{StaticResource GradientCyan}" />
+            <molecules:KpiCard Margin="8,0" Title="{StaticResource Dashboard.Year}"
+                               Value="{Binding Dashboard.ReceivedThisYear, StringFormat=N0, FallbackValue='–'}"
+                               Foreground="{StaticResource TextOnBright}" CardBackground="{StaticResource GradientPink}" />
+            <molecules:KpiCard Margin="8,0" Title="{StaticResource Dashboard.Pending}"
+                               Value="{Binding Dashboard.PendingAssignment, StringFormat=N0, FallbackValue='–'}"
+                               Foreground="{StaticResource TextOnBright}" CardBackground="{StaticResource GradientMagenta}" />
         </UniformGrid>
     </StackPanel>
 </UserControl>

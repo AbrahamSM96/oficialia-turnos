@@ -19,14 +19,17 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="Button">
-                    <Border x:Name="Root"
-                            Background="{TemplateBinding Background}"
-                            CornerRadius="{StaticResource ControlRadius}"
-                            BorderThickness="2"
-                            BorderBrush="Transparent"
-                            Padding="{TemplateBinding Padding}">
-                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
-                    </Border>
+                    <!-- The focus ring is a separate Border drawn on top, so the colored
+                         background reaches the edges and lines up with the inputs. -->
+                    <Grid x:Name="Root">
+                        <Border Background="{TemplateBinding Background}"
+                                CornerRadius="{StaticResource ControlRadius}"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <Border x:Name="FocusRing" BorderThickness="2" BorderBrush="Transparent"
+                                CornerRadius="{StaticResource ControlRadius}" IsHitTestVisible="False" />
+                    </Grid>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True">
                             <Setter TargetName="Root" Property="Opacity" Value="0.9" />
@@ -36,7 +39,7 @@
                         </Trigger>
                         <!-- Keyboard focus (Tab key) must be visible. -->
                         <Trigger Property="IsKeyboardFocused" Value="True">
-                            <Setter TargetName="Root" Property="BorderBrush" Value="{StaticResource AccentPrimary}" />
+                            <Setter TargetName="FocusRing" Property="BorderBrush" Value="{StaticResource AccentPrimary}" />
                         </Trigger>
                         <Trigger Property="IsEnabled" Value="False">
                             <Setter TargetName="Root" Property="Opacity" Value="0.45" />

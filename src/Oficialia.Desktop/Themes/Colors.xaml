@@ -24,6 +24,9 @@
     <SolidColorBrush x:Key="AccentPrimary" Color="#DA73D8" po:Freeze="True" />
     <SolidColorBrush x:Key="TextPrimary" Color="#F2F0FA" po:Freeze="True" />
     <SolidColorBrush x:Key="TextSecondary" Color="#9A93C4" po:Freeze="True" />
+    <!-- Derived: dark text for bright surfaces (cyan, pink and magenta cards), where light
+         text does not reach the WCAG AA contrast of 4.5:1. -->
+    <SolidColorBrush x:Key="TextOnBright" Color="#180B3B" po:Freeze="True" />
     <SolidColorBrush x:Key="Border" Color="#2E1C66" po:Freeze="True" />
 
     <!-- Status -->

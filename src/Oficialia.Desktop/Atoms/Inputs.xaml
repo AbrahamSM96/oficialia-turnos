@@ -6,13 +6,14 @@
 <ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
+    <!-- The Border has no Padding on purpose: WPF already applies the control's Padding to
+         PART_ContentHost, so setting it here too would add it twice. -->
     <ControlTemplate x:Key="InputTemplate" TargetType="Control">
         <Border x:Name="Root"
                 Background="{TemplateBinding Background}"
                 BorderBrush="{TemplateBinding BorderBrush}"
                 BorderThickness="1"
-                CornerRadius="{StaticResource ControlRadius}"
-                Padding="{TemplateBinding Padding}">
+                CornerRadius="{StaticResource ControlRadius}">
             <ScrollViewer x:Name="PART_ContentHost" Focusable="False" VerticalAlignment="Center" />
         </Border>
         <ControlTemplate.Triggers>
